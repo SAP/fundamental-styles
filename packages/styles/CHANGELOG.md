@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.42.1-rc.22](https://github.com/SAP/fundamental-styles/compare/v0.42.1-rc.21...v0.42.1-rc.22) (2026-12-01)
+
+### Features
+
+- **styles:** add readonly state for Switch component [ci visual] ([#6447](https://github.com/SAP/fundamental-styles/issues/6447)) ([7d56389](https://github.com/SAP/fundamental-styles/commit/7d56389cbb410727dd98d2c76a1c834f0d245a54))
+
 ## [0.42.1-rc.21](https://github.com/SAP/fundamental-styles/compare/v0.42.1-rc.20...v0.42.1-rc.21) (2026-11-25)
 
 **Note:** Version bump only for package fundamental-styles
