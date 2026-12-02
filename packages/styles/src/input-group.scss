@@ -172,18 +172,24 @@ $fd-input-border-radius: var(--sapField_BorderCornerRadius);
     }
   }
 
-  &[readonly],
-  &.is-readonly {
+  @include fd-readonly() {
     overflow: visible;
     
     .#{$block}__addon {
       overflow: hidden;
     }
+
+    .#{$block}__input::placeholder {
+      opacity: 0;
+      color: transparent;
+    }
+
+    .#{$block}__addon--button {
+      display: none;
+    }
   }
 
-  &--display,
-  &[display],
-  &.is-display {
+  @include fd-display() {
     overflow: visible;
     box-shadow: none;
     background: transparent;
