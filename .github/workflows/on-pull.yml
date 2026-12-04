@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: ./.github/actions/nodejs
         name: Install dependencies
+      - name: Test release Pages deployment contract
+        run: node --test .github/workflows/__tests__/create-release-pages.contract.mjs
       - name: Test documentation extraction
         run: yarn vitest packages/styles/tests/docs-extractor.test.ts --run --reporter=verbose
       - name: Generate documentation
