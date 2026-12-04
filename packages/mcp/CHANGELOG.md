@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.42.2-rc.0](https://github.com/SAP/fundamental-styles/compare/v0.42.1...v0.42.2-rc.0) (2026-12-04)
+
+**Note:** Version bump only for package @fundamental-styles/mcp
+
 ## [0.42.1](https://github.com/SAP/fundamental-styles/compare/v0.42.1-rc.23...v0.42.1) (2026-12-04)
 
 **Note:** Version bump only for package @fundamental-styles/mcp
