@@ -167,6 +167,15 @@
   }
 }
 
+// DISPLAY state 
+@mixin fd-display {
+  &--display,
+  &.is-display,
+  &[display] {
+    @content;
+  }
+}
+
 // SELECTED state (current item in nav)
 @mixin fd-selected {
   &[aria-selected="true"],
