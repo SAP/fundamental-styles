@@ -1,6 +1,6 @@
 import { SAPContext } from '../contexts/SAPContext';
 import { useContext, useMemo } from 'react';
-import { ActionList, Button, PopoverProvider } from 'storybook/internal/components';
+import { ActionList, Button, PopoverProvider } from '../storybook-adapter';
 import IconButtonLabel from './IconButtonLabel';
 import { ParagraphIcon } from '@storybook/icons';
 

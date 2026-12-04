@@ -2,7 +2,7 @@
 import type { StorybookConfig } from '@storybook/html-vite';
 import { readFileSync } from 'fs';
 import { mergeConfig } from 'vite';
-import { loadCsf } from 'storybook/internal/csf-tools';
+import { loadCsf } from './custom/addons/utilities/storybook-csf.js';
 import { getOwner } from './custom/addons/utilities/get-owner.js';
 import { relative, dirname, join } from 'path';
 import remarkGfm from 'remark-gfm';

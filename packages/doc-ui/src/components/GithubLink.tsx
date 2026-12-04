@@ -1,5 +1,5 @@
 import lernaJson from '../../../../lerna.json';
-import { Button } from 'storybook/internal/components';
+import { Button } from '../storybook-adapter';
 import { styled } from 'storybook/theming/emotion';
 import { GithubIcon } from '@storybook/icons';
 

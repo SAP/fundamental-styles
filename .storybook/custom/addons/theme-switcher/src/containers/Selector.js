@@ -1,7 +1,7 @@
 import { getOwner } from '../../../utilities/get-owner.js';
 import IconButtonLabel from './IconButtonLabel.js';
 import React, { useState, useEffect } from 'react';
-import { ActionList, Button, PopoverProvider } from 'storybook/internal/components';
+import { ActionList, Button, PopoverProvider } from './storybook-ui.js';
 import { PaintBrushIcon } from '@storybook/icons';
 
 const Selector = ({ api }) => {
