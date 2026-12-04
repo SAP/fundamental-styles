@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "version": "0.42.0",
+  "version": "0.42.2",
   "description": "Machine-readable catalog of Fundamental Library Styles components",
   "generatedBy": "scripts/generate-ai-metadata.js",
   "relatedFiles": {
@@ -4419,17 +4419,18 @@
             {
               "class": "fd-input-group--control",
               "description": "control variant"
-            },
-            {
-              "class": "fd-input-group--display",
-              "description": "display variant"
             }
           ],
           "elements": [
             {
               "class": "fd-input-group__addon",
               "description": "addon element",
-              "modifiers": []
+              "modifiers": [
+                {
+                  "class": "fd-input-group__addon--button",
+                  "description": "button variant of addon"
+                }
+              ]
             },
             {
               "class": "fd-input-group__sr-only",
@@ -8318,9 +8319,12 @@
             "custom-icons",
             "different-values",
             "disabled",
-            "display-mode",
+            "display-only",
             "half-values",
-            "sizes"
+            "readonly",
+            "required",
+            "sizes",
+            "tooltip"
           ],
           "category": "form-inputs",
           "subcategory": "numeric",
@@ -9968,6 +9972,7 @@
           "tags": [],
           "examples": [
             "basic",
+            "readonly",
             "semantic-switch",
             "with-text"
           ],
