@@ -30,35 +30,14 @@ export default {
             }
         },
         options: {
-            /**
-             * We want to sort the stories in the following order:
-             * 1. Introduction
-             * 2. Docs of Stories in alphabetical order
-             *
-             * This function can not use `typescript` or anything from outer scope
-             * because during compilation it will be extracted into separate chunk
-             * as-is and executed in the browser! Only `javascript` is allowed
-             * and it has to be self-contained.
-             */
-            storySort: (a, b) => {
-                const introductionName = 'Introduction',
-                    aIsIntroduction = a.title.includes(introductionName),
-                    bIsIntroduction = b.title.includes(introductionName);
-                if (aIsIntroduction && bIsIntroduction) {
-                    return 0;
-                }
-                if (aIsIntroduction) {
-                    return -1;
-                }
-                if (bIsIntroduction) {
-                    return 1;
-                }
-                return a.title.localeCompare(b.title);
-            },
             initialActive: 'docs'
         }
     },
 
+    initialGlobals: {
+        directionality: 'ltr',
+        contentDensity: 'cozy'
+    },
     globalTypes : {
         ['styles-theme']: {},
         ['cx-theme']: {},
@@ -66,7 +45,6 @@ export default {
         directionality: {
             title: 'Directionality',
             description: 'Directionality of components',
-            defaultValue: 'ltr',
             toolbar: {
                 icon: 'paragraph',
                 items: directionalities,
@@ -76,7 +54,6 @@ export default {
         contentDensity: {
             title: 'Content Density',
             description: 'Content Density of components',
-            defaultValue: 'cozy',
             toolbar: {
                 icon: 'zoom',
                 items: contentDensities,

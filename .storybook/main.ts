@@ -45,6 +45,22 @@ const config: StorybookConfig = {
     staticDirs: staticDirs,
     addons: storybookAddons,
 
+    storySorts: [(a, b) => {
+        const introductionName = 'Introduction';
+        const aIsIntroduction = a.title.includes(introductionName);
+        const bIsIntroduction = b.title.includes(introductionName);
+        if (aIsIntroduction && bIsIntroduction) {
+            return 0;
+        }
+        if (aIsIntroduction) {
+            return -1;
+        }
+        if (bIsIntroduction) {
+            return 1;
+        }
+        return a.title.localeCompare(b.title);
+    }],
+
     core: {
         disableTelemetry: true,
     },
