@@ -18,8 +18,7 @@ jobs:
         runs-on: ubuntu-latest
         environment: ci
         env:
-            NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_AUTH_TOKEN }}
-            NX_CLOUD_AUTH_TOKEN: ${{ secrets.NX_CLOUD_AUTH_TOKEN }}
+            NX_NO_CLOUD: 'true'
         permissions:
             contents: write
             id-token: write
@@ -220,6 +219,8 @@ jobs:
         name: Build GitHub Pages artifact
         runs-on: ubuntu-latest
         environment: ci
+        env:
+            NX_NO_CLOUD: 'true'
         permissions:
             contents: read
             pages: read
@@ -235,9 +236,6 @@ jobs:
               uses: ./.github/actions/nodejs
 
             - name: Run storybook:static build
-              env:
-                  NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_AUTH_TOKEN }}
-                  NX_CLOUD_AUTH_TOKEN: ${{ secrets.NX_CLOUD_AUTH_TOKEN }}
               run: npx cross-env STORYBOOK_BASE_HREF=fundamental-styles yarn run storybook:static
 
             - name: Regenerate component catalog with release version
