@@ -20,8 +20,17 @@ const Toc = () => {
         }
 
         let cleanupScrollSpy: (() => void) | null = null;
+        let tocBuilt = false;
+        let buildTimer: ReturnType<typeof setTimeout> | null = null;
 
         const buildToc = () => {
+            if (tocBuilt) return;
+            tocBuilt = true;
+            if (buildTimer !== null) {
+                clearTimeout(buildTimer);
+                buildTimer = null;
+            }
+
             // Use tocbot only to generate the TOC HTML, then immediately destroy
             // it to remove its buggy scroll handler that crashes on stale refs.
             tocbot.init({
@@ -121,13 +130,13 @@ const Toc = () => {
 
         mutationObserver.observe(wrapper, { childList: true, subtree: true });
 
-        const timer = setTimeout(() => {
+        buildTimer = setTimeout(() => {
             mutationObserver.disconnect();
             buildToc();
         }, 2000);
 
         return () => {
-            clearTimeout(timer);
+            if (buildTimer !== null) clearTimeout(buildTimer);
             mutationObserver.disconnect();
             if (cleanupScrollSpy) cleanupScrollSpy();
             try { tocbot.destroy(); } catch { /* noop */ }
