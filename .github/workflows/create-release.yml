@@ -220,6 +220,9 @@ jobs:
         name: Github Pages deploy
         runs-on: ubuntu-latest
         environment: ci
+        env:
+            NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_AUTH_TOKEN }}
+            NX_CLOUD_AUTH_TOKEN: ${{ secrets.NX_CLOUD_AUTH_TOKEN }}
         permissions:
             contents: write
         needs: create_release
