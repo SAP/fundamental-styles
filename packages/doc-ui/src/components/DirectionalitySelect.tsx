@@ -1,6 +1,6 @@
 import { SAPContext } from '../contexts/SAPContext';
 import { useContext, useMemo } from 'react';
-import { IconButton, TooltipLinkList, WithTooltip } from 'storybook/internal/components';
+import { ActionList, Button, PopoverProvider } from 'storybook/internal/components';
 import IconButtonLabel from './IconButtonLabel';
 import { ParagraphIcon } from '@storybook/icons';
 
@@ -11,35 +11,38 @@ export default () => {
         [sapContext.directionalities, sapContext.directionality]
     );
     return (
-        <WithTooltip
+        <PopoverProvider
+            ariaLabel="Select directionality"
             placement="top"
-            trigger="click"
-            tooltip={({ onHide }) => {
-                const directionalities = sapContext.directionalities.map((dir) => {
-                    return {
-                        id: dir.value,
-                        title: dir.title,
-                        active: dir.value === sapContext.directionality,
-                        onClick: () => {
-                            sapContext.setDirectionality(dir.value);
-                            onHide();
-                        }
-                    };
-                });
-                return <TooltipLinkList links={directionalities} />;
+            padding={0}
+            popover={({ onHide }) => {
+                return (
+                    <ActionList>
+                        {sapContext.directionalities.map((directionality) => {
+                            const isActive = directionality.value === sapContext.directionality;
+                            return (
+                                <ActionList.Item active={isActive} key={directionality.value}>
+                                    <ActionList.Action
+                                        ariaLabel={false}
+                                        aria-current={isActive ? 'true' : undefined}
+                                        onClick={() => {
+                                            sapContext.setDirectionality(directionality.value);
+                                            onHide();
+                                        }}
+                                    >
+                                        <ActionList.Text>{directionality.title}</ActionList.Text>
+                                    </ActionList.Action>
+                                </ActionList.Item>
+                            );
+                        })}
+                    </ActionList>
+                );
             }}
         >
-            <IconButton
-                title={'Directionality'}
-                active={!!sapContext.directionality}
-                rel={undefined}
-                content={undefined}
-                autoFocus={false}
-                rev={undefined}
-            >
+            <Button variant="ghost" padding="small" ariaLabel={currentDirectionality ? false : 'Directionality'}>
                 <ParagraphIcon />
                 {!!currentDirectionality && <IconButtonLabel>{currentDirectionality.title}</IconButtonLabel>}
-            </IconButton>
-        </WithTooltip>
+            </Button>
+        </PopoverProvider>
     );
 };
