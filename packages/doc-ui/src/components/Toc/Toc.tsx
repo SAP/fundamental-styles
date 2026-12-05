@@ -11,14 +11,6 @@ const Toc = () => {
         const wrapper = document.querySelector('.sbdocs-wrapper');
         if (!wrapper || !tocRef.current) return;
 
-        // Reset scroll position when component mounts (new page loaded)
-        const scrollContainer = wrapper.closest('.os-viewport') as HTMLElement;
-        if (scrollContainer) {
-            scrollContainer.scrollTop = 0;
-        } else {
-            window.scrollTo(0, 0);
-        }
-
         let cleanupScrollSpy: (() => void) | null = null;
         let tocBuilt = false;
         let buildTimer: ReturnType<typeof setTimeout> | null = null;

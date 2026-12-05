@@ -43,7 +43,6 @@ const storybookAddons = [
             },
         }
     },
-    getAbsolutePath("./custom/addons/theme-switcher/register"),
     ...(process.env.STORYBOOK_ENV === "docs" ? [] : [getAbsolutePath("@chromatic-com/storybook")])
 ];
 const config: StorybookConfig = {

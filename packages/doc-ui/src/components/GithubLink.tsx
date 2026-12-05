@@ -9,13 +9,8 @@ const StyledSpan = styled.span(({ theme }) => ({
 }));
 
 const StyledGhButtonContainer = styled.div`
-    display: inline-block;
-
-    > a {
-        padding-top: 0;
-        padding-bottom: 0;
-        margin-top: 6px;
-    }
+    display: inline-flex;
+    align-items: center;
 `;
 
 export default () => (
