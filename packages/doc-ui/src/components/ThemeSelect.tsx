@@ -4,13 +4,10 @@ import { ActionList, Button, PopoverProvider } from '../storybook-adapter';
 import { PaintBrushIcon } from '@storybook/icons';
 import { IfBlock } from './IfBlock';
 import IconButtonLabel from './IconButtonLabel';
-import { packageValueToPackageThemesMapMap } from 'fundamental-styles/configuration';
 
 export default () => {
     const sapContext = useContext(SAPContext);
-    const currentTheme = packageValueToPackageThemesMapMap
-        .get(sapContext.storyPackage?.value || '')
-        ?.get(sapContext.theme || '');
+    const currentTheme = sapContext.storyPackage?.themes.find((theme) => theme.id === sapContext.theme);
 
     return (
         <PopoverProvider

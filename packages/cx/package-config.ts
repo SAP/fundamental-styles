@@ -1,38 +1,17 @@
 import {PackageConfigInterface} from "fundamental-styles/storybook";
 
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-
-// @ts-ignore
-import sap_horizon from '../styles/theming/sap_horizon.scss?inline';
-// @ts-ignore
-import sap_horizon_dark from '../styles/theming/sap_horizon_dark.scss?inline';
-// @ts-ignore
-import sap_horizon_hcb from '../styles/theming/sap_horizon_hcb.scss?inline';
-// @ts-ignore
-import sap_horizon_hcw from '../styles/theming/sap_horizon_hcw.scss?inline';
-// @ts-ignore
-import sap_fiori_3 from '../styles/theming/sap_fiori_3.scss?inline';
-// @ts-ignore
-import sap_fiori_3_dark from '../styles/theming/sap_fiori_3_dark.scss?inline';
-// @ts-ignore
-import sap_fiori_3_light_dark from '../styles/theming/sap_fiori_3_light_dark.scss?inline';
-// @ts-ignore
-import sap_fiori_3_hcw from '../styles/theming/sap_fiori_3_hcw.scss?inline';
-// @ts-ignore
-import sap_fiori_3_hcb from '../styles/theming/sap_fiori_3_hcb.scss?inline';
-
 import {projects} from '../../projects';
 
 const themesVariables = {
-    sap_horizon,
-    sap_horizon_dark,
-    sap_horizon_hcb,
-    sap_horizon_hcw,
-    sap_fiori_3,
-    sap_fiori_3_dark,
-    sap_fiori_3_light_dark,
-    sap_fiori_3_hcw,
-    sap_fiori_3_hcb
+    sap_horizon: () => import('../styles/theming/sap_horizon.scss?inline').then((module) => module.default),
+    sap_horizon_dark: () => import('../styles/theming/sap_horizon_dark.scss?inline').then((module) => module.default),
+    sap_horizon_hcb: () => import('../styles/theming/sap_horizon_hcb.scss?inline').then((module) => module.default),
+    sap_horizon_hcw: () => import('../styles/theming/sap_horizon_hcw.scss?inline').then((module) => module.default),
+    sap_fiori_3: () => import('../styles/theming/sap_fiori_3.scss?inline').then((module) => module.default),
+    sap_fiori_3_dark: () => import('../styles/theming/sap_fiori_3_dark.scss?inline').then((module) => module.default),
+    sap_fiori_3_light_dark: () => import('../styles/theming/sap_fiori_3_light_dark.scss?inline').then((module) => module.default),
+    sap_fiori_3_hcw: () => import('../styles/theming/sap_fiori_3_hcw.scss?inline').then((module) => module.default),
+    sap_fiori_3_hcb: () => import('../styles/theming/sap_fiori_3_hcb.scss?inline').then((module) => module.default)
 };
 
 export const packageConfig: PackageConfigInterface = {
@@ -42,7 +21,7 @@ export const packageConfig: PackageConfigInterface = {
         return {
             id: theme.value,
             name: theme.title,
-            variables: themesVariables[theme.value]
+            loadVariables: themesVariables[theme.value]
         }
     })
 }
