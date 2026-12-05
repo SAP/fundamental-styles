@@ -51,6 +51,52 @@ export function ViewOptions({ api }) {
     }, [api]);
 
     useEffect(() => {
+        let handledDocsStoryId;
+        const syncDocsPanel = () => {
+            const { viewMode, storyId } = api.getUrlState();
+            const docsStoryId = viewMode === 'docs' || storyId?.endsWith('--docs') ? (storyId ?? 'docs') : undefined;
+
+            if (docsStoryId) {
+                if (handledDocsStoryId !== docsStoryId && api.getIsPanelShown()) {
+                    api.togglePanel(false);
+                }
+                handledDocsStoryId = docsStoryId;
+            } else {
+                handledDocsStoryId = undefined;
+            }
+        };
+
+        syncDocsPanel();
+        api.on('storyChanged', syncDocsPanel);
+        return () => api.off('storyChanged', syncDocsPanel);
+    }, [api]);
+
+    useEffect(() => {
+        const toolbar = document.querySelector('[data-testid="sb-preview-toolbar"]');
+        if (!toolbar) return;
+
+        const updateScrollCue = () => {
+            const canScrollRight = toolbar.scrollLeft + toolbar.clientWidth < toolbar.scrollWidth - 1;
+            toolbar.toggleAttribute('data-overflow-right', canScrollRight);
+        };
+
+        const resizeObserver = new ResizeObserver(updateScrollCue);
+        const contentObserver = new MutationObserver(updateScrollCue);
+        toolbar.addEventListener('scroll', updateScrollCue, { passive: true });
+        window.addEventListener('resize', updateScrollCue);
+        resizeObserver.observe(toolbar);
+        contentObserver.observe(toolbar, { childList: true, subtree: true });
+        updateScrollCue();
+
+        return () => {
+            toolbar.removeEventListener('scroll', updateScrollCue);
+            window.removeEventListener('resize', updateScrollCue);
+            resizeObserver.disconnect();
+            contentObserver.disconnect();
+        };
+    }, []);
+
+    useEffect(() => {
         const compactViewport = window.matchMedia('(max-width: 56.25rem)');
         const syncNavigation = () => {
             if (compactViewport.matches && api.getIsNavShown()) {

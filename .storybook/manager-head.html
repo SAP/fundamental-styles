@@ -20,4 +20,46 @@
     .sidebar-item[data-nodetype='root'] {
         font-weight: 600 !important;
     }
+
+    @media (max-width: 40rem) {
+        [data-testid='sb-preview-toolbar'] {
+            scrollbar-width: thin;
+            scrollbar-color: #89919a #eaecee;
+        }
+
+        [data-testid='sb-preview-toolbar']::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        [data-testid='sb-preview-toolbar']::-webkit-scrollbar-track {
+            background: #eaecee;
+        }
+
+        [data-testid='sb-preview-toolbar']::-webkit-scrollbar-thumb {
+            background: #89919a;
+            border-radius: 4px;
+        }
+
+        [data-testid='sb-preview-toolbar'] button[aria-label^='Theme:'] > span,
+        [data-testid='sb-preview-toolbar'] button[aria-label='View options'] > span {
+            display: none;
+        }
+
+        [data-testid='sb-preview-toolbar'][data-overflow-right]::after {
+            position: sticky;
+            inset-inline-end: 0;
+            z-index: 1;
+            display: flex;
+            flex: 0 0 2.75rem;
+            align-items: center;
+            justify-content: center;
+            margin-inline-start: -2.75rem;
+            color: #0a6ed1;
+            background: #fff;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            content: 'More';
+            pointer-events: none;
+        }
+    }
 </style>
