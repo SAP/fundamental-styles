@@ -20,6 +20,15 @@
   }
 }
 
+.fddocs-toc__chevron {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-inline-end: 1.5px solid currentcolor;
+  border-block-end: 1.5px solid currentcolor;
+  transform: rotate(45deg) translate(-0.0625rem, -0.0625rem);
+  transition: transform 0.15s ease;
+}
+
 .fddocs-toc__toggle {
   display: inline-flex;
   align-items: center;
@@ -48,15 +57,6 @@
   &[aria-expanded='true'] .fddocs-toc__chevron {
     transform: rotate(225deg) translate(-0.0625rem, -0.0625rem);
   }
-}
-
-.fddocs-toc__chevron {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-inline-end: 1.5px solid currentcolor;
-  border-block-end: 1.5px solid currentcolor;
-  transform: rotate(45deg) translate(-0.0625rem, -0.0625rem);
-  transition: transform 0.15s ease;
 }
 
 .toc.is-open {
