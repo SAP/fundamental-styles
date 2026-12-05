@@ -7,7 +7,6 @@ import {
     loadThemeVariables
 } from 'fundamental-styles/storybook';
 import { MainDocPage } from './MainDocPage';
-import { contentDensities, directionalities } from 'fundamental-styles/configuration';
 import { Preview } from '@storybook/html-vite';
 
 export default {
@@ -45,21 +44,11 @@ export default {
         ['common-css-theme']: {},
         directionality: {
             title: 'Directionality',
-            description: 'Directionality of components',
-            toolbar: {
-                icon: 'paragraph',
-                items: directionalities,
-                dynamicTitle: true
-            }
+            description: 'Directionality of components'
         },
         contentDensity: {
             title: 'Content Density',
-            description: 'Content Density of components',
-            toolbar: {
-                icon: 'zoom',
-                items: contentDensities,
-                dynamicTitle: true
-            }
+            description: 'Content Density of components'
         }
     },
 
