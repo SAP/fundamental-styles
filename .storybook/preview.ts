@@ -3,7 +3,8 @@ import {
     fundamentalTheme,
     withContentDensity,
     withDirectionality,
-    withThemeProvider
+    withThemeProvider,
+    loadThemeVariables
 } from 'fundamental-styles/storybook';
 import { MainDocPage } from './MainDocPage';
 import { contentDensities, directionalities } from 'fundamental-styles/configuration';
@@ -63,5 +64,6 @@ export default {
     },
 
     decorators: [withDirectionality, withThemeProvider, withContentDensity],
+    loaders: [loadThemeVariables],
     tags: ['autodocs']
 } as Preview;

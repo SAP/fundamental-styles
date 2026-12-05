@@ -1,15 +1,9 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
 import { projects } from '../../projects';
 import { PackageConfigInterface } from 'fundamental-styles/storybook';
 
-// @ts-ignore
-import sap_fiori_3 from '@sap-theming/theming-base-content/content/Base/baseLib/sap_fiori_3/css_variables.css?inline';
-// @ts-ignore
-import sap_horizon from '@sap-theming/theming-base-content/content/Base/baseLib/sap_horizon/css_variables.css?inline';
-
 const themingVariables = {
-    sap_fiori_3,
-    sap_horizon
+    sap_fiori_3: () => import('@sap-theming/theming-base-content/content/Base/baseLib/sap_fiori_3/css_variables.css?inline').then((module) => module.default),
+    sap_horizon: () => import('@sap-theming/theming-base-content/content/Base/baseLib/sap_horizon/css_variables.css?inline').then((module) => module.default)
 };
 
 export const packageConfig: PackageConfigInterface = {
@@ -18,6 +12,6 @@ export const packageConfig: PackageConfigInterface = {
     themes: projects['common-css'].themes.map((theme) => ({
         id: theme.value,
         name: theme.title,
-        variables: themingVariables[theme.value]
+        loadVariables: themingVariables[theme.value]
     }))
 };
