@@ -29,17 +29,23 @@ const storiesToInclude = () => {
 const includedStories = storiesToInclude();
 const includedPackages = `(${storybookPackages})`;
 const staticDirs = ['static/', '../node_modules/@sap-theming'];
-const storybookAddons = [getAbsolutePath("@storybook/addon-links"), getAbsolutePath("@storybook/addon-a11y"), {
-    name: getAbsolutePath("@storybook/addon-docs"),
-    options: {
-        transcludeMarkdown: true,
-        mdxPluginOptions: {
-            mdxCompileOptions: {
-                remarkPlugins: [remarkGfm],
+const storybookAddons = [
+    getAbsolutePath("@storybook/addon-links"),
+    getAbsolutePath("@storybook/addon-a11y"),
+    {
+        name: getAbsolutePath("@storybook/addon-docs"),
+        options: {
+            transcludeMarkdown: true,
+            mdxPluginOptions: {
+                mdxCompileOptions: {
+                    remarkPlugins: [remarkGfm],
+                },
             },
-        },
-    }
-}, getAbsolutePath("./custom/addons/theme-switcher/register"), getAbsolutePath("@chromatic-com/storybook")];
+        }
+    },
+    getAbsolutePath("./custom/addons/theme-switcher/register"),
+    ...(process.env.STORYBOOK_ENV === "docs" ? [] : [getAbsolutePath("@chromatic-com/storybook")])
+];
 const config: StorybookConfig = {
     stories: ['../stories/docs/introduction.stories.ts', '../stories/docs/compact-docs.stories.ts', '../stories/docs/skills.stories.ts', `../packages/@${includedPackages}/**/*.@${includedStories}.@(ts|tsx|js|jsx)`, `../stories/**/*.@${includedStories}.@(ts|tsx|js|jsx)`],
     staticDirs: staticDirs,
