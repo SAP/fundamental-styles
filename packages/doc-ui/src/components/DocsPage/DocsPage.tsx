@@ -5,7 +5,6 @@ import { useThemedStoryContainers } from '../../hooks/useThemedStoryContainers';
 import Community from '../Community';
 import Description from '../Description';
 import Footer from '../Footer';
-import Header from '../Header';
 import InfoLabels from '../InfoLabels';
 import Toc from '../Toc/Toc';
 import { SAPContext } from '../../contexts/SAPContext';
@@ -26,8 +25,6 @@ const DocsPage = () => {
 
     return (
         <>
-            <Header />
-
             {/* wrapping intro content in the sb-docs-intro class for appropriate text color in all themes */}
             <div className="sb-docs-intro">
                 <Title />
