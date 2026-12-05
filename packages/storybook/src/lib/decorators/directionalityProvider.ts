@@ -10,7 +10,7 @@ export const withDirectionality = makeDecorator({
             // visual stories return HTMLElements, whereas ordinary stories return html strings
             return `
 <div dir="${directionality}">
-    ${storyFn(context)}
+    ${story}
 </div>`;
         }
         if (story instanceof HTMLElement) {

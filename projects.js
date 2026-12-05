@@ -16,11 +16,12 @@ const projectNames = {
     cx: 'CX'
 };
 
-/** Simple utility to convert text to snake_case */
-const snakeCase = (text) => text ? text.replace(/([A-Z])/g, '_$1').toLowerCase().replace(/^_/, '') : '';
-
-/** Small utility to convert text to dash-case */
-const dashCase = (text) => (text ? snakeCase(text).replace(/_/g, '-') : undefined);
+/** Storybook ID prefixes for package stories. */
+const projectStorySlugs = {
+    styles: 'sap-design',
+    ['common-css']: 'common-css',
+    cx: 'cx'
+};
 
 /** Fundamental-styles project themes */
 const stylesThemes = {
@@ -122,7 +123,7 @@ export const projects = Object.keys(workspaceProjects).reduce((acc, projectName)
     };
     acc[projectName] = {
         value: projectName,
-        storiesSlug: dashCase(projectNames[projectName]),
+        storiesSlug: projectStorySlugs[projectName],
         title: projectNames[projectName] || null,
         pathToPackage: `./${workspaceProjects[projectName]}`,
         defaultTheme: themesConfig.defaultTheme,

@@ -1,6 +1,6 @@
-import { fundamentalTheme as theme, RenderPackageIntroduction } from 'fundamental-styles/storybook';
-import Readme from '../../README.md?raw';
+import { fundamentalTheme as theme } from 'fundamental-styles/storybook';
 import { DocsContainer as container } from '@storybook/addon-docs/blocks';
+import GettingStartedPage from './GettingStartedPage';
 
 export default {
     title: 'Docs / Introduction',
@@ -10,7 +10,7 @@ export default {
     parameters: {
         docs: {
             container,
-            page: RenderPackageIntroduction(Readme),
+            page: GettingStartedPage,
             theme
         },
         previewTabs: {
