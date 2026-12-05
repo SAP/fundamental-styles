@@ -31,10 +31,12 @@ const DocsPage = () => {
                 <Toc />
                 <Subtitle />
                 <InfoLabels />
-                <Description desc={storyContext['parameters']['description']} />
             </div>
 
-            <Stories title={''} />
+            <Stories title={'Examples'} />
+            <div className="sb-docs-intro">
+                <Description desc={storyContext['parameters']['description']} />
+            </div>
             <Community />
             <Footer />
         </>
