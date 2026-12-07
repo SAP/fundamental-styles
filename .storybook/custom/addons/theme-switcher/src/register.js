@@ -1,29 +1,48 @@
 import { addons, types } from 'storybook/manager-api';
 import React from 'react';
-import { ADDON_ID } from './constants.js';
+import { ADDON_ID, RESOURCES_ADDON_ID } from './constants.js';
 
-addons.register(ADDON_ID, (api) => {
-    addons.add(ADDON_ID, {
-        title: ADDON_ID,
-        type: types.TOOL,
-        match: ({ viewMode }) => viewMode === 'story',
-        render: () => {
-            // Dynamically import Selector to avoid SSR issues
-            const [Selector, setSelector] = React.useState(null);
-            
-            React.useEffect(() => {
-                import('./containers/Selector.js').then(module => {
-                    setSelector(() => module.default);
-                });
-            }, []);
-            
-            if (!Selector) {
-                return React.createElement('div', { 
-                    style: { padding: '8px', fontSize: '12px', color: '#666' } 
-                }, 'Loading theme switcher...');
+const registerTool = (id, title, match, loadComponent) => {
+    addons.register(id, (api) => {
+        addons.add(id, {
+            title,
+            type: types.TOOL,
+            match,
+            render: () => {
+                const [Tool, setTool] = React.useState(null);
+
+                React.useEffect(() => {
+                    let mounted = true;
+                    loadComponent().then((module) => {
+                        if (mounted) {
+                            setTool(() => module.default);
+                        }
+                    });
+
+                    return () => {
+                        mounted = false;
+                    };
+                }, [loadComponent]);
+
+                if (!Tool) {
+                    return null;
+                }
+
+                return React.createElement(Tool, { api });
             }
-            
-            return React.createElement(Selector, { api });
-        }
+        });
     });
-});
+};
+
+registerTool(
+    ADDON_ID,
+    ADDON_ID,
+    () => true,
+    () => import('./containers/Selector.js')
+);
+registerTool(
+    RESOURCES_ADDON_ID,
+    'Versions',
+    ({ viewMode }) => viewMode === 'docs',
+    () => import('./containers/Resources.js')
+);

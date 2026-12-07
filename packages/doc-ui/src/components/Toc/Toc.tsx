@@ -1,48 +1,59 @@
-import {useEffect, useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import tocbot from 'tocbot';
 import './toc.scss';
 
-const IGNORE_SELECTOR = '.toc-heading, .fddocs-community *, .fddocs-footer *, .sbdocs-preview *, .docs-story *, .sb-docs-intro *';
+const HEADING_SELECTOR = 'h2, h3, h4';
+const IGNORE_SELECTOR = '.fddocs-community *, .fddocs-footer *, .sbdocs-preview *, .docs-story *';
 
 const Toc = () => {
     const tocRef = useRef<HTMLElement>(null);
+    const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
         const wrapper = document.querySelector('.sbdocs-wrapper');
         if (!wrapper || !tocRef.current) return;
 
-        // Reset scroll position when component mounts (new page loaded)
-        const scrollContainer = wrapper.closest('.os-viewport') as HTMLElement;
-        if (scrollContainer) {
-            scrollContainer.scrollTop = 0;
-        } else {
-            window.scrollTo(0, 0);
-        }
-
         let cleanupScrollSpy: (() => void) | null = null;
+        let buildTimer: ReturnType<typeof setTimeout> | null = null;
+        let linkController: AbortController | null = null;
+        let tocbotInitialized = false;
+
+        const destroyTocbot = () => {
+            if (!tocbotInitialized) return;
+            try { tocbot.destroy(); } catch { /* noop */ }
+            tocbotInitialized = false;
+        };
 
         const buildToc = () => {
-            // Use tocbot only to generate the TOC HTML, then immediately destroy
-            // it to remove its buggy scroll handler that crashes on stale refs.
+            if (buildTimer !== null) {
+                clearTimeout(buildTimer);
+                buildTimer = null;
+            }
+            cleanupScrollSpy?.();
+            linkController?.abort();
+
+            destroyTocbot();
+            if (tocRef.current) tocRef.current.innerHTML = '';
+
             tocbot.init({
                 tocSelector: '.js-toc',
                 contentSelector: '.sbdocs-wrapper',
-                headingSelector: 'h3, h4',
+                headingSelector: HEADING_SELECTOR,
                 ignoreSelector: IGNORE_SELECTOR,
                 orderedList: true,
                 collapseDepth: 2,
                 hasInnerContainers: true
             });
+            tocbotInitialized = true;
             document.querySelectorAll('.toc-link').forEach((x) => x.setAttribute('target', '_self'));
 
-            // Grab the generated HTML before destroying tocbot
             const tocHtml = tocRef.current?.innerHTML || '';
-            try { tocbot.destroy(); } catch { /* noop */ }
+            destroyTocbot();
             if (tocRef.current) {
                 tocRef.current.innerHTML = tocHtml;
             }
 
-            // Add click handlers to TOC links for proper scrolling with offset
+            linkController = new AbortController();
             tocRef.current?.querySelectorAll('.toc-link').forEach(link => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -57,22 +68,27 @@ const Toc = () => {
                                 behavior: 'smooth',
                                 block: 'start'
                             });
+                            setIsOpen(false);
                         }
                     }
-                });
+                }, {signal: linkController?.signal});
             });
 
-            // Set up our own scroll spy
             cleanupScrollSpy = setupScrollSpy(wrapper);
+        };
+
+        const scheduleBuild = () => {
+            if (buildTimer !== null) clearTimeout(buildTimer);
+            buildTimer = setTimeout(buildToc, 200);
         };
 
         const setupScrollSpy = (container: Element) => {
             const getHeadings = () => Array.from(
-                container.querySelectorAll('h3, h4')
+                container.querySelectorAll(HEADING_SELECTOR)
             ).filter(h => !h.matches(IGNORE_SELECTOR) && h.id) as HTMLElement[];
 
             const scrollContainer = container.closest('.os-viewport') || window;
-            const topOffset = 144; // Match scroll-margin-top (9rem = 144px)
+            const topOffset = 64;
 
             const updateActive = () => {
                 const headings = getHeadings();
@@ -110,35 +126,51 @@ const Toc = () => {
             return () => scrollContainer.removeEventListener('scroll', updateActive);
         };
 
-        // Wait for headings to appear, then build TOC
-        const mutationObserver = new MutationObserver(() => {
-            const headings = wrapper.querySelectorAll('h3, h4');
-            if (headings.length > 0) {
-                mutationObserver.disconnect();
-                buildToc();
-            }
+        const mutationObserver = new MutationObserver((mutations) => {
+            const headingsChanged = mutations.some(({target, addedNodes}) => {
+                const targetElement = target instanceof Element ? target : target.parentElement;
+                if (!targetElement || tocRef.current?.contains(targetElement)) return false;
+                if (targetElement.closest(HEADING_SELECTOR)) return true;
+
+                return Array.from(addedNodes).some(node =>
+                    node instanceof Element && (node.matches(HEADING_SELECTOR) || node.querySelector(HEADING_SELECTOR))
+                );
+            });
+
+            if (headingsChanged) scheduleBuild();
         });
 
-        mutationObserver.observe(wrapper, { childList: true, subtree: true });
-
-        const timer = setTimeout(() => {
-            mutationObserver.disconnect();
-            buildToc();
-        }, 2000);
+        mutationObserver.observe(wrapper, { childList: true, subtree: true, characterData: true });
+        scheduleBuild();
 
         return () => {
-            clearTimeout(timer);
+            if (buildTimer !== null) clearTimeout(buildTimer);
             mutationObserver.disconnect();
-            if (cleanupScrollSpy) cleanupScrollSpy();
-            try { tocbot.destroy(); } catch { /* noop */ }
+            linkController?.abort();
+            cleanupScrollSpy?.();
+            destroyTocbot();
         };
     }, []);
 
     return (
-        <>
-            <h2 className="toc-heading">Contents</h2>
-            <nav ref={tocRef} className="js-toc toc"/>
-        </>
+        <div className="fddocs-toc">
+            <button
+                className="fddocs-toc__toggle"
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls="fddocs-page-contents"
+                onClick={() => setIsOpen(open => !open)}
+            >
+                Contents
+                <span className="fddocs-toc__chevron" aria-hidden="true"/>
+            </button>
+            <nav
+                id="fddocs-page-contents"
+                ref={tocRef}
+                className={['js-toc', 'toc', isOpen && 'is-open'].filter(Boolean).join(' ')}
+                aria-label="On this page"
+            />
+        </div>
     );
 };
 
