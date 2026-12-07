@@ -1337,6 +1337,14 @@
       ],
       "requiredAttrs": [
         {
+          "name": "aria-disabled",
+          "purpose": "Disabled state (use with disabled attr)",
+          "exampleValues": [
+            "true"
+          ],
+          "when": "Required for interactive state"
+        },
+        {
           "name": "aria-expanded",
           "purpose": "Indicates expandable state (true/false)",
           "exampleValues": [
