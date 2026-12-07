@@ -84,8 +84,8 @@ publishes that artifact through the github-pages environment. Prereleases and ho
 
 The build job has read-only repository and Pages permissions. The deploy job receives only pages: write and
 id-token: write. actions/configure-pages uses enablement: false; the workflow does not change the repository Pages
-source setting. The Nx Cloud token variables are available only to the Storybook build step, and the Pages checkout uses
-the default read-only workflow token rather than its former GHACTIONS secret.
+source setting. The Pages build sets NX_NO_CLOUD=true and uses Nx's local cache. The Pages checkout uses the default
+read-only workflow token rather than its former GHACTIONS secret; artifact deployment uses the Pages job permissions.
 
 ## Pull Request checks
 
