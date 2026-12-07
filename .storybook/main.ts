@@ -11,6 +11,11 @@ import { resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'node:module';
 
+type StorybookIndexer = Extract<
+    NonNullable<StorybookConfig['experimental_indexers']>,
+    readonly unknown[]
+>[number];
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const require = createRequire(import.meta.url);
@@ -71,7 +76,7 @@ const config: StorybookConfig = {
     },
 
     experimental_indexers: (indexers) => {
-        const createIndex = async (fileName, opts) => {
+        const createIndex: StorybookIndexer['createIndex'] = async (fileName, opts) => {
             const owner = getOwner({ importPath: './' + relative(process.cwd(), fileName).replace(/\\/g, '/') });
             const code = readFileSync(fileName, { encoding: 'utf-8' });
             return loadCsf(code, {
@@ -85,7 +90,7 @@ const config: StorybookConfig = {
             {
                 test: /(visual|stories)\.(js|ts)$/,
                 createIndex
-            } as any,
+            } satisfies StorybookIndexer,
             ...(indexers || [])
         ];
     },
