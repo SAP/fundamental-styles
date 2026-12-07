@@ -22,7 +22,7 @@ const GettingStartedPage = () => (
             <main className="fd-getting-started">
                 <header className="fd-getting-started__hero">
                     <p className="fd-getting-started__eyebrow">Fundamental Library Styles</p>
-                    <h1>Build with SAP Fiori components</h1>
+                    <h1>Build with SAP components</h1>
                     <p>Explore live examples, compare component states, and find the markup and styles you need to get started.</p>
                 </header>
 

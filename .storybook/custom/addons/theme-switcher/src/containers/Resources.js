@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button, PopoverProvider } from './storybook-ui.js';
-import { GithubIcon } from '@storybook/icons';
+import { GithubIcon, TimeIcon } from '@storybook/icons';
 import { styled } from 'storybook/theming/emotion';
 import lernaJson from '../../../../../../lerna.json';
 import { previousVersions } from '../../../../../../packages/configuration/src/lib/previous-versions.ts';
@@ -77,13 +77,14 @@ const Resources = () => {
 
     return (
         <PopoverProvider
-            ariaLabel="Documentation resources"
+            ariaLabel="Versions"
             placement="top"
             padding={0}
             popover={({ onHide }) => renderResources(onHide)}
         >
-            <Button variant="ghost" padding="small" ariaLabel="Documentation resources" title="Documentation resources">
-                Resources
+            <Button variant="ghost" padding="small" ariaLabel="Versions" title="Versions">
+                <TimeIcon />
+                <span>Versions</span>
             </Button>
         </PopoverProvider>
     );

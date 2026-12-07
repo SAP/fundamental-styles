@@ -21,6 +21,21 @@
         font-weight: 600 !important;
     }
 
+    /* Keep the folder icon and disclosure chevron in separate, stable slots. */
+    .sidebar-item button[slot='chevron'] {
+        flex: 0 0 1.75rem !important;
+        justify-content: space-between !important;
+        width: 1.75rem !important;
+    }
+
+    .sidebar-item button[slot='chevron'] > .static-only,
+    .sidebar-item button[slot='chevron'] > .hover-only {
+        display: flex !important;
+        flex: 0 0 0.875rem;
+        justify-content: center;
+        width: 0.875rem;
+    }
+
     @media (max-width: 40rem) {
         [data-testid='sb-preview-toolbar'] {
             scrollbar-width: thin;
@@ -41,25 +56,8 @@
         }
 
         [data-testid='sb-preview-toolbar'] button[aria-label^='Theme:'] > span,
-        [data-testid='sb-preview-toolbar'] button[aria-label='View options'] > span {
+        [data-testid='sb-preview-toolbar'] button[aria-label='Versions'] > span {
             display: none;
-        }
-
-        [data-testid='sb-preview-toolbar'][data-overflow-right]::after {
-            position: sticky;
-            inset-inline-end: 0;
-            z-index: 1;
-            display: flex;
-            flex: 0 0 2.75rem;
-            align-items: center;
-            justify-content: center;
-            margin-inline-start: -2.75rem;
-            color: #0a6ed1;
-            background: #fff;
-            font-size: 0.6875rem;
-            font-weight: 600;
-            content: 'More';
-            pointer-events: none;
         }
     }
 </style>

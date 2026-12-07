@@ -42,7 +42,7 @@ registerTool(
 );
 registerTool(
     RESOURCES_ADDON_ID,
-    'Documentation resources',
+    'Versions',
     ({ viewMode }) => viewMode === 'docs',
     () => import('./containers/Resources.js')
 );

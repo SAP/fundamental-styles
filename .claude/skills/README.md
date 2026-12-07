@@ -222,7 +222,7 @@ How should I implement keyboard navigation for this tab component?
 
 ## Project Context
 
-fundamental-styles is a CSS component library implementing SAP's Fiori Design System. It's framework-agnostic and used across multiple SAP products.
+fundamental-styles is a CSS component library implementing SAP Design System. It's framework-agnostic and used across multiple SAP products.
 
 **Key characteristics:**
 - 120+ UI components

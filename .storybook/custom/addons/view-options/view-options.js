@@ -1,33 +1,51 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Button, PopoverProvider } from 'storybook/internal/components';
+import { DirectionIcon, RulerIcon } from '@storybook/icons';
 import { styled } from 'storybook/theming/emotion';
 import { contentDensities, directionalities } from './options.js';
 
-const OptionsMenu = styled.div(({ theme }) => ({
-    boxSizing: 'border-box',
-    display: 'grid',
+const ToolbarControls = styled.div(({ theme }) => ({
+    display: 'flex',
+    alignItems: 'center',
     gap: '0.75rem',
-    minWidth: '15rem',
-    padding: '0.875rem',
-    border: '1px solid ' + theme.appBorderColor,
-    borderRadius: theme.appBorderRadius,
-    background: theme.background.app,
-    boxShadow: '0 0.25rem 1rem rgb(0 0 0 / 18%)'
+    height: '100%',
+    paddingInline: '0.625rem',
+    borderInlineStart: `1px solid ${theme.appBorderColor}`
 }));
 
 const Setting = styled.label(({ theme }) => ({
-    display: 'grid',
+    display: 'inline-flex',
+    alignItems: 'center',
     gap: '0.375rem',
     color: theme.color.default,
-    fontSize: theme.typography.size.s2,
-    fontWeight: 600
+    fontSize: theme.typography.size.s1,
+    fontWeight: 600,
+    whiteSpace: 'nowrap',
+    '& [data-setting-label]': {
+        display: 'inline'
+    },
+    '& [data-setting-icon]': {
+        display: 'none',
+        alignItems: 'center',
+        justifyContent: 'center',
+        '& svg': {
+            width: '1rem',
+            height: '1rem'
+        }
+    },
+    '@media (max-width: 40rem)': {
+        '& [data-setting-label]': {
+            display: 'none'
+        },
+        '& [data-setting-icon]': {
+            display: 'inline-flex'
+        }
+    }
 }));
 
 const Select = styled.select(({ theme }) => ({
     boxSizing: 'border-box',
-    width: '100%',
-    minHeight: '2rem',
-    padding: '0.25rem 0.5rem',
+    minHeight: '1.75rem',
+    padding: '0.125rem 0.375rem',
     border: '1px solid ' + theme.appBorderColor,
     borderRadius: theme.appBorderRadius,
     background: theme.background.app,
@@ -39,6 +57,14 @@ const Select = styled.select(({ theme }) => ({
         outlineOffset: 2
     }
 }));
+
+const DirectionalitySelect = styled(Select)({
+    width: '4.25rem'
+});
+
+const DensitySelect = styled(Select)({
+    width: '6rem'
+});
 
 export function ViewOptions({ api }) {
     const [globals, setGlobals] = useState(() => api.getGlobals());
@@ -72,31 +98,6 @@ export function ViewOptions({ api }) {
     }, [api]);
 
     useEffect(() => {
-        const toolbar = document.querySelector('[data-testid="sb-preview-toolbar"]');
-        if (!toolbar) return;
-
-        const updateScrollCue = () => {
-            const canScrollRight = toolbar.scrollLeft + toolbar.clientWidth < toolbar.scrollWidth - 1;
-            toolbar.toggleAttribute('data-overflow-right', canScrollRight);
-        };
-
-        const resizeObserver = new ResizeObserver(updateScrollCue);
-        const contentObserver = new MutationObserver(updateScrollCue);
-        toolbar.addEventListener('scroll', updateScrollCue, { passive: true });
-        window.addEventListener('resize', updateScrollCue);
-        resizeObserver.observe(toolbar);
-        contentObserver.observe(toolbar, { childList: true, subtree: true });
-        updateScrollCue();
-
-        return () => {
-            toolbar.removeEventListener('scroll', updateScrollCue);
-            window.removeEventListener('resize', updateScrollCue);
-            resizeObserver.disconnect();
-            contentObserver.disconnect();
-        };
-    }, []);
-
-    useEffect(() => {
         const compactViewport = window.matchMedia('(max-width: 56.25rem)');
         const syncNavigation = () => {
             if (compactViewport.matches && api.getIsNavShown()) {
@@ -119,37 +120,38 @@ export function ViewOptions({ api }) {
         api.updateGlobals({ ...api.getGlobals(), [name]: value });
     };
 
-    const renderMenu = () => (
-        <OptionsMenu aria-label="View options">
+    return (
+        <ToolbarControls role="group" aria-label="Preview settings">
             <Setting>
-                Directionality
-                <Select
+                <span data-setting-label>Directionality</span>
+                <span aria-hidden="true" data-setting-icon title="Directionality">
+                    <DirectionIcon />
+                </span>
+                <DirectionalitySelect
+                    aria-label="Directionality"
+                    title="Directionality"
                     value={globals.directionality || 'ltr'}
                     onChange={(event) => setGlobal('directionality', event.currentTarget.value)}
                 >
-                    {directionalities.map(({ value, title }) => <option key={value} value={value}>{title}</option>)}
-                </Select>
+                    {directionalities.map(({ value, title }) => (
+                        <option key={value} value={value} title={title}>{value.toUpperCase()}</option>
+                    ))}
+                </DirectionalitySelect>
             </Setting>
             <Setting>
-                Content density
-                <Select
+                <span data-setting-label>Content Density</span>
+                <span aria-hidden="true" data-setting-icon title="Content Density">
+                    <RulerIcon />
+                </span>
+                <DensitySelect
+                    aria-label="Content Density"
+                    title="Content Density"
                     value={globals.contentDensity || 'cozy'}
                     onChange={(event) => setGlobal('contentDensity', event.currentTarget.value)}
                 >
                     {contentDensities.map(({ value, title }) => <option key={value} value={value}>{title}</option>)}
-                </Select>
+                </DensitySelect>
             </Setting>
-        </OptionsMenu>
-    );
-
-    return (
-        <PopoverProvider ariaLabel="View options" placement="top" padding={0} popover={renderMenu}>
-            <Button variant="ghost" padding="small" ariaLabel="View options" title="View options">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="14" height="14">
-                    <path d="M3 5h14M3 10h14M3 15h14M7 3v4m6 1v4m-4 1v4" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
-                </svg>
-                <span style={{ marginInlineStart: '0.375rem' }}>View options</span>
-            </Button>
-        </PopoverProvider>
+        </ToolbarControls>
     );
 }
