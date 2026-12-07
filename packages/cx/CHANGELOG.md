@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.42.4-rc.0](https://github.com/SAP/fundamental-styles/compare/v0.42.3...v0.42.4-rc.0) (2026-12-07)
+
+**Note:** Version bump only for package @fundamental-styles/cx
+
 ## [0.42.3](https://github.com/SAP/fundamental-styles/compare/v0.42.3-rc.0...v0.42.3) (2026-12-04)
 
 **Note:** Version bump only for package @fundamental-styles/cx
