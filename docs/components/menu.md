@@ -453,7 +453,7 @@ To remove default box shadow from menu containers use `fd-menu__list--no-shadow`
             </a>
         </li>
         <li class="fd-menu__item" role="presentation">
-            <a class="fd-menu__link is-disabled" href="#" role="menuitem" tabindex="-1">
+            <a class="fd-menu__link is-disabled" href="#" role="menuitem" aria-disabled="true" tabindex="-1">
                 <span class="fd-menu__title">Option 6 - Disabled</span>
             </a>
         </li>
