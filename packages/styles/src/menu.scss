@@ -138,8 +138,13 @@ $block: #{$fd-namespace}-menu;
 
     // Focus ring drawn at __item level for disabled links — the link's opacity
     // would dim a ring drawn on __link itself, so we draw here at full opacity.
-    &:has(> .#{$block}__link:is(.is-disabled, [aria-disabled="true"], :disabled):is(:focus, .is-focus)) {
-      @include fd-internal-pseudo-element-focus(-0.125rem) {
+    &:has(> .#{$block}__link:is(
+      .is-disabled:focus,
+      .is-disabled.is-focus,
+      [aria-disabled="true"]:focus,
+      [aria-disabled="true"].is-focus
+    )) {
+    @include fd-internal-pseudo-element-focus(-0.125rem) {
         border-radius: 0;
       }
     }
