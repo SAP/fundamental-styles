@@ -8,6 +8,7 @@ import test from 'node:test';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const workflowPath = resolve(root, '.github/workflows/create-release.yml');
 const prWorkflowPath = resolve(root, '.github/workflows/on-pull.yml');
+const nxConfigPath = resolve(root, 'nx.json');
 const validatorPath = resolve(root, 'scripts/validate-storybook-pages-artifact.mjs');
 const workflow = readFileSync(workflowPath, 'utf8');
 
@@ -40,18 +41,13 @@ test('Pages build keeps the latest-release gate and narrow build permissions', (
     assert.match(job, /needs: create_release/);
     assert.match(job, /if: .*needs\.create_release\.outputs\.npmTag == 'latest'/);
     assert.match(job, /environment: ci/);
+    assert.match(job, /NX_NO_CLOUD: 'true'/);
     assert.match(job, /contents: read\n {12}pages: read/);
     assert.match(job, /ref: main/);
-    assert.ok(job.includes('NX_CLOUD_ACCESS_TOKEN: $' + '{{ secrets.NX_CLOUD_AUTH_TOKEN }}'));
-    assert.ok(job.includes('NX_CLOUD_AUTH_TOKEN: $' + '{{ secrets.NX_CLOUD_AUTH_TOKEN }}'));
     const storybookStart = job.indexOf('- name: Run storybook:static build');
     const metadataStart = job.indexOf('- name: Regenerate component catalog with release version');
     assert.ok(storybookStart >= 0 && metadataStart > storybookStart);
-    const storybookBuildStep = job.slice(storybookStart, metadataStart);
-    assert.ok(storybookBuildStep.includes('              env:\n                  NX_CLOUD_ACCESS_TOKEN:'));
-    assert.ok(storybookBuildStep.includes('NX_CLOUD_AUTH_TOKEN: $' + '{{ secrets.NX_CLOUD_AUTH_TOKEN }}'));
-    assert.doesNotMatch(job.slice(0, storybookStart), /NX_CLOUD_(ACCESS_TOKEN|AUTH_TOKEN)/);
-    assert.doesNotMatch(job.slice(metadataStart), /NX_CLOUD_(ACCESS_TOKEN|AUTH_TOKEN)/);
+    assert.doesNotMatch(job, /NX_CLOUD_(ACCESS_TOKEN|AUTH_TOKEN)|nxCloudAccessToken/);
     assert.doesNotMatch(job, /contents: write|secrets\.GHACTIONS/);
     assert.match(workflow, /actions\/configure-pages@[a-f0-9]{40} # v6/);
     assert.match(workflow, /actions\/upload-pages-artifact@[a-f0-9]{40} # v5/);
@@ -85,6 +81,11 @@ test('Pages deploy uses the official artifact deployment boundary', () => {
 test('Pages workflow contract test runs in pull-request CI', () => {
     const prWorkflow = readFileSync(prWorkflowPath, 'utf8');
     assert.match(prWorkflow, /node --test \.github\/workflows\/__tests__\/create-release-pages\.contract\.mjs/);
+});
+
+test('workspace does not commit an Nx Cloud access token', () => {
+    const nxConfig = readFileSync(nxConfigPath, 'utf8');
+    assert.doesNotMatch(nxConfig, /nxCloudAccessToken/);
 });
 
 test('artifact validator enforces Storybook entry and generated catalog schema', async (t) => {
