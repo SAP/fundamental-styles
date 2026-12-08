@@ -36574,8 +36574,13 @@ exports[`Check stories > Components/Menu > Story DifferentStates > Should match 
                 </a>
             </li>
             <li class=\\"fd-menu__item\\" role=\\"presentation\\">
-                <a class=\\"fd-menu__link is-disabled\\" href=\\"#\\" role=\\"menuitem\\" tabindex=\\"-1\\">
+                <a class=\\"fd-menu__link is-disabled\\" href=\\"#\\" role=\\"menuitem\\" aria-disabled=\\"true\\" tabindex=\\"-1\\">
                     <span class=\\"fd-menu__title\\">Option 6 - Disabled</span>
+                </a>
+            </li>
+            <li class=\\"fd-menu__item\\" role=\\"presentation\\">
+                <a class=\\"fd-menu__link is-disabled is-focus\\" href=\\"#\\" role=\\"menuitem\\" aria-disabled=\\"true\\" tabindex=\\"0\\">
+                    <span class=\\"fd-menu__title\\">Option 7 - Disabled (Focused)</span>
                 </a>
             </li>
         </ul>

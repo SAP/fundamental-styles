@@ -420,6 +420,7 @@ Simulate different states to show state behaviour between the items.
 - For simulating selected state, use class `is-selected` on the menu item.
 - For simulating selected-hover state, use classes `is-selected is-hover` on the menu item.
 - For simulating disabled state, use class `is-disabled` on the menu item.
+- For simulating disabled + focused state, add `is-disabled` and `is-focus` to the menu link, and set `aria-disabled="true"` and `tabindex="0"` on the same element. The `aria-disabled` attribute keeps the item semantically disabled while `tabindex="0"` preserves keyboard reachability. The focus ring renders on the `fd-menu__item` at full opacity (not dimmed by the link's disabled opacity).
 
 To remove default box shadow from menu containers use `fd-menu__list--no-shadow` or `fd-menu__sublist--no-shadow`.
 
@@ -452,8 +453,13 @@ To remove default box shadow from menu containers use `fd-menu__list--no-shadow`
             </a>
         </li>
         <li class="fd-menu__item" role="presentation">
-            <a class="fd-menu__link is-disabled" href="#" role="menuitem" tabindex="-1">
+            <a class="fd-menu__link is-disabled" href="#" role="menuitem" aria-disabled="true" tabindex="-1">
                 <span class="fd-menu__title">Option 6 - Disabled</span>
+            </a>
+        </li>
+        <li class="fd-menu__item" role="presentation">
+            <a class="fd-menu__link is-disabled is-focus" href="#" role="menuitem" aria-disabled="true" tabindex="0">
+                <span class="fd-menu__title">Option 7 - Disabled (Focused)</span>
             </a>
         </li>
     </ul>
