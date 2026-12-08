@@ -2851,6 +2851,13 @@
             "40",
             "80"
           ]
+        },
+        {
+          "name": "aria-orientation",
+          "purpose": "See WAI-ARIA specification",
+          "exampleValues": [
+            "vertical"
+          ]
         }
       ],
       "keyboardSupport": [
