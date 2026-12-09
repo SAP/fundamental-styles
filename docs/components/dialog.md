@@ -541,7 +541,7 @@ So instead of using popover and dropdown, it should be wrapped in `dialog` and `
 <div class="fd-dialog fd-dialog-docs-static fd-select-docs-max-height fd-dialog--active"
     id="select-dialog-example">
     <section role="dialog" aria-labelledby="mobileDialogHeader" class="fd-dialog__content fd-dialog__content--mobile">
-        <header class="fd-dialog__header fd-bar fd-bar--header-with-subheader">
+        <header class="fd-dialog__header fd-bar fd-bar--header-with-subheader" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h3 id="mobileDialogHeader" class="fd-title fd-title--h5">
@@ -570,7 +570,7 @@ So instead of using popover and dropdown, it should be wrapped in `dialog` and `
                 </div>
             </div>
         </div>
-        <div class="fd-dialog__body fd-dialog__body--no-vertical-padding">
+        <div class="fd-dialog__body fd-dialog__body--no-vertical-padding" role="region">
             <label id="fruitsMobileHeader" class="fd-list__group-header">
                 <span class="fd-list__title">Fruits</span>
             </label>
@@ -606,7 +606,7 @@ So instead of using popover and dropdown, it should be wrapped in `dialog` and `
                 </li>
             </ul>
         </div>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-button fd-button--emphasized fd-dialog__decisive-button">OK</button>
