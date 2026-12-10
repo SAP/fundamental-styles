@@ -106,7 +106,7 @@ npm install fundamental-styles
         aria-labelledby="dialog-title-1"
 
         >
-        <div class="fd-dialog__body fd-settings__dialog-body">
+        <div class="fd-dialog__body fd-settings__dialog-body" role="region">
             <div class="fd-settings__container">
                 <div class="fd-settings__list-area">
                     <div class="fd-bar fd-bar--header">
@@ -194,7 +194,7 @@ npm install fundamental-styles
                     </div>
                 </div>
             </div>
-            <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer">
+            <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer" role="region">
                 <div class="fd-bar__right">
                     <div class="fd-bar__element">
                         <button class="fd-dialog__decisive-button fd-button fd-button--transparent">Close</button>
@@ -247,7 +247,7 @@ This component works with or depends on:
         aria-labelledby="dialog-title-1"
 
         >
-        <div class="fd-dialog__body fd-settings__dialog-body">
+        <div class="fd-dialog__body fd-settings__dialog-body" role="region">
             <div class="fd-settings__container">
                 <div class="fd-settings__list-area">
                     <div class="fd-bar fd-bar--header">
@@ -335,7 +335,7 @@ This component works with or depends on:
                     </div>
                 </div>
             </div>
-            <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer">
+            <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer" role="region">
                 <div class="fd-bar__right">
                     <div class="fd-bar__element">
                         <button class="fd-dialog__decisive-button fd-button fd-button--transparent">Close</button>
@@ -357,7 +357,7 @@ This component works with or depends on:
         aria-labelledby="dialog-title-1"
 
         >
-        <div class="fd-dialog__body fd-settings__dialog-body">
+        <div class="fd-dialog__body fd-settings__dialog-body" role="region">
             <div class="fd-settings__container">
                 <div class="fd-settings__list-area">
                     <div class="fd-bar fd-bar--header">
@@ -701,7 +701,7 @@ This component works with or depends on:
                                                                                         </div>
                                                                                     </div>
                                                                                 </div>
-                                                                                <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer">
+                                                                                <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer" role="region">
                                                                                     <div class="fd-bar__right">
                                                                                         <div class="fd-bar__element">
                                                                                             <button class="fd-dialog__decisive-button fd-button fd-button--transparent">Close</button>
@@ -723,7 +723,7 @@ This component works with or depends on:
         aria-labelledby="dialog-title-1"
 
         >
-        <div class="fd-dialog__body fd-settings__dialog-body">
+        <div class="fd-dialog__body fd-settings__dialog-body" role="region">
             <div class="fd-settings__container">
                 <div class="fd-settings__list-area">
                     <div class="fd-bar fd-bar--header">
@@ -948,7 +948,7 @@ This component works with or depends on:
                         </div>
                     </div>
                 </div>
-                <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer">
+                <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer" role="region">
                     <div class="fd-bar__right">
                         <div class="fd-bar__element">
                             <button class="fd-dialog__decisive-button fd-button fd-button--transparent">Close</button>
@@ -970,7 +970,7 @@ This component works with or depends on:
         aria-labelledby="dialog-title-1"
 
         >
-        <div class="fd-dialog__body fd-settings__dialog-body">
+        <div class="fd-dialog__body fd-settings__dialog-body" role="region">
             <div class="fd-settings__container">
                 <div class="fd-settings__list-area">
                     <div class="fd-bar fd-bar--header">
@@ -1319,7 +1319,7 @@ This component works with or depends on:
                                                                                                                 </div>
                                                                                                             </div>
                                                                                                         </div>
-                                                                                                        <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer">
+                                                                                                        <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer" role="region">
                                                                                                             <div class="fd-bar__right">
                                                                                                                 <div class="fd-bar__element">
                                                                                                                     <button class="fd-dialog__decisive-button fd-button fd-button--transparent fd-list__button">
@@ -1343,7 +1343,7 @@ This component works with or depends on:
         aria-labelledby="dialog-title-1"
 
         >
-        <div class="fd-dialog__body fd-settings__dialog-body">
+        <div class="fd-dialog__body fd-settings__dialog-body" role="region">
             <div class="fd-settings__container">
                 <div class="fd-settings__list-area">
                     <div class="fd-bar fd-bar--header">
@@ -1562,7 +1562,7 @@ This component works with or depends on:
                                                     </div>
                                                 </div>
                                             </div>
-                                            <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer">
+                                            <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer" role="region">
                                                 <div class="fd-bar__right">
                                                     <div class="fd-bar__element">
                                                         <button class="fd-dialog__decisive-button fd-button fd-button--transparent">Close</button>
@@ -1597,7 +1597,7 @@ If the content height exceeds the available space, users can scroll through the 
         aria-labelledby="dialog-title-1"
 
         >
-        <div class="fd-dialog__body fd-settings__dialog-body">
+        <div class="fd-dialog__body fd-settings__dialog-body" role="region">
             <div class="fd-settings__container">
                 <div class="fd-settings__list-area">
                     <div class="fd-bar fd-bar--header fd-bar--header-with-subheader">
@@ -1854,7 +1854,7 @@ If the content height exceeds the available space, users can scroll through the 
                 </div>
             </div>
         </div>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>

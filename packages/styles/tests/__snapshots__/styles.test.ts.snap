@@ -13238,7 +13238,7 @@ exports[`Check stories > Components/Busy Indicator > Story BusyDialog > Should m
 "<section class=\\"fd-dialog-docs-static fd-dialog fd-dialog--active\\">
     <div class=\\"fd-dialog__content fd-dialog__content--s\\" role=\\"dialog\\" aria-modal=\\"true\\"
          aria-labelledby=\\"dialog-title-2\\">
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-2\\">
@@ -13247,7 +13247,7 @@ exports[`Check stories > Components/Busy Indicator > Story BusyDialog > Should m
                 </div>
             </div>
         </header>
-        <div class=\\"fd-dialog__body\\">
+        <div class=\\"fd-dialog__body\\" role=\\"region\\">
             <div class=\\"fd-busy-indicator-dialog\\">
                 <p class=\\"fd-text\\">
                     ... now loading data from a far far away server from far far away.
@@ -13259,7 +13259,7 @@ exports[`Check stories > Components/Busy Indicator > Story BusyDialog > Should m
                 </div>
             </div>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent\\">Cancel</button>
@@ -17905,7 +17905,7 @@ exports[`Check stories > Components/Calendar > Story TwoMonthView > Should match
 <h4>Mobile</h4>
 <div class=\\"fd-dialog-docs-static fd-calendar-mobile-docs-static--portrait fd-dialog fd-dialog--active\\" style=\\"width: fit-content;\\">
     <div class=\\"fd-dialog__content fd-dialog__content--s fd-dialog__content--mobile\\" style=\\"min-height: 600px; width: fit-content;\\">
-      <div class=\\"fd-dialog__header fd-bar fd-bar--header fd-bar--cosy\\">
+      <div class=\\"fd-dialog__header fd-bar fd-bar--header fd-bar--cosy\\" role=\\"region\\">
         <div class=\\"fd-bar__left\\">
           <div class=\\"fd-bar__element\\">
             <h3 class=\\"fd-title fd-title--h5\\">
@@ -17914,7 +17914,7 @@ exports[`Check stories > Components/Calendar > Story TwoMonthView > Should match
           </div>
         </div>
       </div>
-      <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+      <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
         <section class=\\"fd-calendar fd-calendar--mobile\\" role=\\"group\\" aria-roledescription=\\"Calendar\\">
             <header class=\\"fd-calendar__navigation\\">
                 <div class=\\"fd-calendar__action fd-calendar__action--arrow-left\\">
@@ -18397,7 +18397,7 @@ exports[`Check stories > Components/Calendar > Story TwoMonthView > Should match
             <div aria-live=\\"polite\\" class=\\"fd-calendar__content fd-calendar__content--screen-reader-only\\">Use arrow keys to navigate dates</div>
         </section>
       </div>
-      <div class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-bar--cosy\\">
+      <div class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-bar--cosy\\" role=\\"region\\">
         <div class=\\"fd-bar__right\\">
           <div class=\\"fd-bar__element\\">
             <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">
@@ -22694,7 +22694,7 @@ exports[`Check stories > Components/Dialog > Story DefaultDialog > Should match 
         aria-labelledby=\\"dialog-title-1\\"
         aria-describedby=\\"dialog-description-1\\">
         <span class=\\"fd-dialog__resize-handle\\" role=\\"presentation\\" aria-hidden=\\"true\\"></span>
-        <header class=\\"fd-dialog__header fd-bar\\">
+        <header class=\\"fd-dialog__header fd-bar\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-1\\">
@@ -22703,7 +22703,7 @@ exports[`Check stories > Components/Dialog > Story DefaultDialog > Should match 
                 </div>
             </div>
         </header>
-        <section class=\\"fd-dialog__body\\">
+        <section class=\\"fd-dialog__body\\" role=\\"region\\">
             <span id=\\"dialog-description-1\\">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat...
             </span>
@@ -22715,7 +22715,7 @@ exports[`Check stories > Components/Dialog > Story DefaultDialog > Should match 
                 </div><br /><br />
             </div>
         </section>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button\\">
@@ -22744,7 +22744,7 @@ exports[`Check stories > Components/Dialog > Story Draggable > Should match snap
         aria-labelledby=\\"dialog-title-7\\"
         aria-describedby=\\"dialog-description-7\\"
     >
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-7\\">
@@ -22754,11 +22754,11 @@ exports[`Check stories > Components/Dialog > Story Draggable > Should match snap
             </div>
         </header>
 
-        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-7\\">
+        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-7\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
         
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -22783,7 +22783,7 @@ exports[`Check stories > Components/Dialog > Story HorizontalForm > Should match
         aria-labelledby=\\"dialog-title-2\\"
     >
         
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
             <div class=\\"fd-bar__element\\">
                 <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-22\\">
@@ -22793,7 +22793,7 @@ exports[`Check stories > Components/Dialog > Story HorizontalForm > Should match
             </div>
         </header>
         
-        <section class=\\"fd-dialog__body\\">
+        <section class=\\"fd-dialog__body\\" role=\\"region\\">
             <div class=\\"fd-container fd-form-layout-grid-container fd-form-group\\">
                 <div class=\\"fd-row fd-form-item\\">
                     <div class=\\"fd-col fd-col-md--2 fd-col-lg--4\\">
@@ -22866,7 +22866,7 @@ exports[`Check stories > Components/Dialog > Story HorizontalForm > Should match
             </div>
         </section>
         
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -22892,7 +22892,7 @@ exports[`Check stories > Components/Dialog > Story Loading > Should match snapsh
         aria-describedby=\\"dialog-description-9\\"
     >
         
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-9\\">
@@ -22902,7 +22902,7 @@ exports[`Check stories > Components/Dialog > Story Loading > Should match snapsh
             </div>
         </header>
 
-        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-8\\">
+        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-8\\" role=\\"region\\">
             <strong>Status:</strong> Connecting 127.0.0.1
             <div class=\\"fd-dialog__loader fd-busy-indicator--l\\" aria-hidden=\\"false\\" aria-label=\\"Loading\\">
                 <div class=\\"fd-busy-indicator--circle-0\\"></div>
@@ -22911,7 +22911,7 @@ exports[`Check stories > Components/Dialog > Story Loading > Should match snapsh
             </div>
         </section>
 
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent\\">Cancel</button>
@@ -22926,14 +22926,14 @@ exports[`Check stories > Components/Dialog > Story LongTextList > Should match s
 "<h3>Default (truncation)</h3>
 <div class=\\"fd-dialog-docs-static fd-dialog fd-dialog--active\\">
     <div class=\\"fd-dialog__content\\" role=\\"dialog\\" aria-modal=\\"true\\" aria-labelledby=\\"lt-dialog-title-1\\">
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"lt-dialog-title-1\\">Select Items</h2>
                 </div>
             </div>
         </header>
-        <section class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <section class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <ul class=\\"fd-list fd-list--selection fd-list--no-border\\" aria-label=\\"selection list\\" role=\\"listbox\\">
                 <li role=\\"option\\" tabindex=\\"0\\" class=\\"fd-list__item\\">
                     <div class=\\"fd-form-item fd-list__form-item\\">
@@ -22964,7 +22964,7 @@ exports[`Check stories > Components/Dialog > Story LongTextList > Should match s
                 </li>
             </ul>
         </section>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-button fd-button--emphasized fd-button--compact\\">Select</button>
@@ -22981,14 +22981,14 @@ exports[`Check stories > Components/Dialog > Story LongTextList > Should match s
 <h3>With <code>fd-list--wrap</code> and <code>fd-list__item--wrap</code></h3>
 <div class=\\"fd-dialog-docs-static fd-dialog fd-dialog--active\\">
     <div class=\\"fd-dialog__content\\" role=\\"dialog\\" aria-modal=\\"true\\" aria-labelledby=\\"lt-dialog-title-2\\">
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"lt-dialog-title-2\\">Select Items</h2>
                 </div>
             </div>
         </header>
-        <section class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <section class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <ul class=\\"fd-list fd-list--selection fd-list--no-border fd-list--wrap\\" aria-label=\\"selection list\\" role=\\"listbox\\">
                 <li role=\\"option\\" tabindex=\\"0\\" class=\\"fd-list__item fd-list__item--wrap\\">
                     <div class=\\"fd-form-item fd-list__form-item\\">
@@ -23019,7 +23019,7 @@ exports[`Check stories > Components/Dialog > Story LongTextList > Should match s
                 </li>
             </ul>
         </section>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-button fd-button--emphasized fd-button--compact\\">Select</button>
@@ -23046,7 +23046,7 @@ exports[`Check stories > Components/Dialog > Story Resizable > Should match snap
     >
         <span class=\\"fd-dialog__resize-handle\\" role=\\"presentation\\" aria-hidden=\\"true\\"></span>
         
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-6\\">
@@ -23056,11 +23056,11 @@ exports[`Check stories > Components/Dialog > Story Resizable > Should match snap
             </div>
         </header>
         
-        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-6\\">
+        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-6\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
         
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23084,7 +23084,7 @@ exports[`Check stories > Components/Dialog > Story Selectable > Should match sna
         aria-modal=\\"true\\" 
         aria-labelledby=\\"dialog-title-8\\"
     >
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-8\\">
@@ -23112,7 +23112,7 @@ exports[`Check stories > Components/Dialog > Story Selectable > Should match sna
             </div>
         </section>
 
-        <section class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <section class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <ul class=\\"fd-list fd-list--selection fd-list--no-border\\" aria-label=\\"selection list\\" role=\\"listbox\\">
                 <li role=\\"option\\" tabindex=\\"0\\" class=\\"fd-list__item\\">
                     <div class=\\"fd-form-item fd-list__form-item\\">
@@ -23174,7 +23174,7 @@ exports[`Check stories > Components/Dialog > Story Selectable > Should match sna
             </span>
         </section>
 
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Select</button>
@@ -23199,7 +23199,7 @@ exports[`Check stories > Components/Dialog > Story Sizes > Should match snapshot
         aria-describedby=\\"dialog-description-2\\"
     >
         
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-2\\">
@@ -23209,11 +23209,11 @@ exports[`Check stories > Components/Dialog > Story Sizes > Should match snapshot
             </div>
         </header>
         
-        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-2\\">
+        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-2\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
         
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23235,7 +23235,7 @@ exports[`Check stories > Components/Dialog > Story Sizes > Should match snapshot
         aria-describedby=\\"dialog-description-3\\"
     >
         
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-3\\">
@@ -23245,11 +23245,11 @@ exports[`Check stories > Components/Dialog > Story Sizes > Should match snapshot
             </div>
         </header>
         
-        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-3\\">
+        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-3\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
         
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23271,7 +23271,7 @@ exports[`Check stories > Components/Dialog > Story Sizes > Should match snapshot
         aria-describedby=\\"dialog-description-4\\"
     >
         
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-4\\">
@@ -23281,11 +23281,11 @@ exports[`Check stories > Components/Dialog > Story Sizes > Should match snapshot
             </div>
         </header>
         
-        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-4\\">
+        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-4\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
         
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23309,7 +23309,7 @@ exports[`Check stories > Components/Dialog > Story Sizes > Should match snapshot
         aria-describedby=\\"dialog-description-5\\"
     >
         
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-5\\">
@@ -23319,11 +23319,11 @@ exports[`Check stories > Components/Dialog > Story Sizes > Should match snapshot
             </div>
         </header>
         
-        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-5\\">
+        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-5\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
         
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23351,7 +23351,7 @@ exports[`Check stories > Components/Dialog > Story TabletAndHybridDeviceSpecific
         aria-labelledby=\\"dialog-title-12\\"
         aria-describedby=\\"dialog-description-12\\"
     >
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-12\\">
@@ -23370,11 +23370,11 @@ exports[`Check stories > Components/Dialog > Story TabletAndHybridDeviceSpecific
             </div>
         </header>
 
-        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-12\\">
+        <section class=\\"fd-dialog__body\\" id=\\"dialog-description-12\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
 
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23400,7 +23400,7 @@ exports[`Check stories > Components/Dialog > Story TabletAndHybridDeviceSpecific
         aria-labelledby=\\"dialog-title-6\\"
     >
         <span class=\\"fd-dialog__resize-handle\\"></span>
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-6\\">Lorem ipsum</h2>
@@ -23414,10 +23414,10 @@ exports[`Check stories > Components/Dialog > Story TabletAndHybridDeviceSpecific
                 </div>
             </div>
         </header>
-        <div class=\\"fd-dialog__body\\">
+        <div class=\\"fd-dialog__body\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23443,7 +23443,7 @@ exports[`Check stories > Components/Dialog > Story TabletAndHybridDeviceSpecific
         aria-labelledby=\\"dialog-title-6\\"
     >
         <span class=\\"fd-dialog__resize-handle\\"></span>
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header fd-bar--compact\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header fd-bar--compact\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-6\\">Lorem ipsum</h2>
@@ -23457,10 +23457,10 @@ exports[`Check stories > Components/Dialog > Story TabletAndHybridDeviceSpecific
                 </div>
             </div>
         </header>
-        <div class=\\"fd-dialog__body\\">
+        <div class=\\"fd-dialog__body\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--compact fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--compact fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23485,7 +23485,7 @@ exports[`Check stories > Components/Dialog > Story TabletAndHybridDeviceSpecific
         aria-modal=\\"true\\"
         aria-labelledby=\\"dialog-title-6\\"
     >
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-6\\">Lorem ipsum</h2>
@@ -23499,10 +23499,10 @@ exports[`Check stories > Components/Dialog > Story TabletAndHybridDeviceSpecific
                 </div>
             </div>
         </header>
-        <div class=\\"fd-dialog__body\\">
+        <div class=\\"fd-dialog__body\\" role=\\"region\\">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -23525,7 +23525,7 @@ exports[`Check stories > Components/Dialog > Story VerticalForm > Should match s
         aria-modal=\\"true\\" 
         aria-labelledby=\\"dialog-title-2\\">
         
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
             <div class=\\"fd-bar__element\\">
                 <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-223\\">
@@ -23535,7 +23535,7 @@ exports[`Check stories > Components/Dialog > Story VerticalForm > Should match s
             </div>
         </header>
 
-        <section class=\\"fd-dialog__body\\">
+        <section class=\\"fd-dialog__body\\" role=\\"region\\">
             <div class=\\"fd-container fd-form-layout-grid-container fd-form-layout-grid-container--vertical fd-form-group\\">
                 <div class=\\"fd-row fd-form-item\\">
                     <div class=\\"fd-col\\">
@@ -23608,7 +23608,7 @@ exports[`Check stories > Components/Dialog > Story VerticalForm > Should match s
             </div>
         </section>
         
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -36853,14 +36853,14 @@ exports[`Check stories > Components/Menu > Story MobileMode > Should match snaps
     id=\\"select-dialog-example\\"
 >
     <section aria-labelledby=\\"exampleSubMenuHeader\\" class=\\"fd-dialog__content fd-dialog__content--mobile\\" role=\\"dialog\\">
-        <header aria-label=\\"bar-header\\" class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header aria-label=\\"bar-header\\" class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h3 id=\\"exampleSubMenuHeader\\" class=\\"fd-title fd-title--h5\\">Example Submenu</h3>
                 </div>
             </div>
         </header>
-        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <nav
                 aria-label=\\"example sub-menu options\\"
                 class=\\"fd-menu fd-menu--mobile fd-menu--icons\\"
@@ -36919,7 +36919,7 @@ exports[`Check stories > Components/Menu > Story MobileMode > Should match snaps
                 </ul>
             </nav>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button
@@ -36940,7 +36940,7 @@ exports[`Check stories > Components/Menu > Story MobileMode > Should match snaps
     id=\\"select-dialog-example-inner\\"
 >
     <section aria-labelledby=\\"subOptionHeader\\" class=\\"fd-dialog__content fd-dialog__content--mobile\\" role=\\"dialog\\">
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <button aria-label=\\"Show main menu options\\" class=\\"fd-button fd-button--transparent\\">
@@ -36952,7 +36952,7 @@ exports[`Check stories > Components/Menu > Story MobileMode > Should match snaps
                 </div>
             </div>
         </header>
-        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <nav aria-label=\\"option 2 sub-options\\" class=\\"fd-menu fd-menu--mobile\\">
                 <ul class=\\"fd-menu__sublist\\" role=\\"menu\\">
                     <li class=\\"fd-menu__item\\" role=\\"presentation\\">
@@ -36986,7 +36986,7 @@ exports[`Check stories > Components/Menu > Story MobileMode > Should match snaps
                 </ul>
             </nav>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button
@@ -46600,13 +46600,13 @@ exports[`Check stories > Components/Quick View > Story Dialog > Should match sna
 "<section class=\\"fd-dialog-docs-static fd-dialog fd-dialog--active\\">
     <div class=\\"fd-dialog__content\\" role=\\"dialog\\" aria-modal=\\"true\\" aria-labelledby=\\"dialog-title\\">
         <span class=\\"fd-dialog__resize-handle\\"></span>
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
             <div class=\\"fd-bar__middle\\">
                 <div class=\\"fd-bar__element\\" id=\\"dialog-title\\">Company B</div>
             </div>
         </header>
 
-        <div class=\\"fd-dialog__body\\">
+        <div class=\\"fd-dialog__body\\" role=\\"region\\">
             <div class=\\"fd-quick-view\\">
                 <div class=\\"fd-quick-view__content\\">
                     <div class=\\"fd-bar fd-bar--header-with-subheader\\">
@@ -46643,7 +46643,7 @@ exports[`Check stories > Components/Quick View > Story Dialog > Should match sna
             </div>
         </div>
 
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">
@@ -48522,14 +48522,14 @@ exports[`Check stories > Components/Select > Story MatchSelectPopoverBodySize > 
 exports[`Check stories > Components/Select > Story MobileMode > Should match snapshot 1`] = `
 "<div class=\\"fd-dialog fd-dialog-docs-static fd-select-docs-max-height fd-dialog--active\\" id=\\"select-dialog-example\\"  aria-labelledby=\\"mobileHeader mobileNote\\">
     <div class=\\"fd-dialog__content fd-dialog__content--mobile\\">
-        <header class=\\"fd-dialog__header fd-toolbar fd-toolbar--clear\\">
+        <header class=\\"fd-dialog__header fd-toolbar fd-toolbar--clear\\" role=\\"region\\">
             <span class=\\"fd-select__text-content\\" id=\\"mobileHeader\\">Select Ingredient</span>
             <span class=\\"fd-toolbar__spacer\\"></span>
             <button tabindex=\\"-1\\" class=\\"fd-button fd-button--transparent\\" aria-label=\\"close\\">
                 <i class=\\"sap-icon--decline\\"></i>
             </button>
         </header>
-        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <div class=\\"fd-list__message fd-list__message--information\\" role=\\"note\\" id=\\"mobileNote\\">Choose one item</div>
             <ul class=\\"fd-list fd-list--has-message fd-list--dropdown fd-list--mobile\\" role=\\"listbox\\" aria-roledescription=\\"Contains all available items\\">
                 <li
@@ -50133,7 +50133,7 @@ exports[`Check stories > Components/Settings > Story Appearance > Should match s
         aria-labelledby=\\"dialog-title-1\\"
         style=\\"height: 800px\\"
     >
-        <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+        <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
             <div class=\\"fd-settings__container\\">
                 <div class=\\"fd-settings__list-area\\">
                     <div class=\\"fd-bar fd-bar--header\\">
@@ -50486,7 +50486,7 @@ exports[`Check stories > Components/Settings > Story Appearance > Should match s
                 </div>
             </div>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent\\">Close</button>
@@ -50507,7 +50507,7 @@ exports[`Check stories > Components/Settings > Story LanguageRegion > Should mat
         aria-labelledby=\\"dialog-title-1\\"
         style=\\"height: 800px\\"
     >
-        <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+        <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
             <div class=\\"fd-settings__container\\">
                 <div class=\\"fd-settings__list-area\\">
                     <div class=\\"fd-bar fd-bar--header\\">
@@ -50774,7 +50774,7 @@ exports[`Check stories > Components/Settings > Story LanguageRegion > Should mat
                 </div>
             </div>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent\\">Close</button>
@@ -50796,7 +50796,7 @@ exports[`Check stories > Components/Settings > Story Md > Should match snapshot 
             aria-labelledby=\\"dialog-title-1\\"
             style=\\"height: 800px\\"
         >
-            <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+            <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
                 <div class=\\"fd-settings__container fd-settings__container--md\\">
                     <div class=\\"fd-settings__list-area\\">
                         <div class=\\"fd-bar fd-bar--header fd-bar--header-with-subheader\\">
@@ -50888,7 +50888,7 @@ exports[`Check stories > Components/Settings > Story Md > Should match snapshot 
                     </div>
                 </div>
             </div>
-            <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+            <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
                 <div class=\\"fd-bar__right\\">
                     <div class=\\"fd-bar__element\\">
                         <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent\\">Close</button>
@@ -50906,7 +50906,7 @@ exports[`Check stories > Components/Settings > Story Md > Should match snapshot 
             aria-labelledby=\\"dialog-title-1\\"
             style=\\"height: 800px\\"
         >
-            <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+            <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
                 <div class=\\"fd-settings__container fd-settings__container--md\\">
                     <div class=\\"fd-settings__detail-area\\">
                         <div class=\\"fd-bar fd-bar--header fd-settings__header\\">
@@ -51022,7 +51022,7 @@ exports[`Check stories > Components/Settings > Story Md > Should match snapshot 
                     </div>
                 </div>
             </div>
-            <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+            <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
                 <div class=\\"fd-bar__right\\">
                     <div class=\\"fd-bar__element\\">
                         <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -51047,7 +51047,7 @@ exports[`Check stories > Components/Settings > Story Notifications > Should matc
         aria-labelledby=\\"dialog-title-1\\"
         style=\\"height: 800px\\"
     >
-        <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+        <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
             <div class=\\"fd-settings__container\\">
                 <div class=\\"fd-settings__list-area\\">
                     <div class=\\"fd-bar fd-bar--header\\">
@@ -51400,7 +51400,7 @@ exports[`Check stories > Components/Settings > Story Notifications > Should matc
                 </div>
             </div>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent fd-list__button\\">
@@ -51423,7 +51423,7 @@ exports[`Check stories > Components/Settings > Story NotificationsDetails > Shou
         aria-labelledby=\\"dialog-title-1\\"
         style=\\"height: 800px\\"
     >
-        <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+        <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
             <div class=\\"fd-settings__container\\">
                 <div class=\\"fd-settings__list-area\\">
                     <div class=\\"fd-bar fd-bar--header\\">
@@ -51646,7 +51646,7 @@ exports[`Check stories > Components/Settings > Story NotificationsDetails > Shou
                 </div>
             </div>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent\\">Close</button>
@@ -51668,7 +51668,7 @@ exports[`Check stories > Components/Settings > Story Sm > Should match snapshot 
             aria-labelledby=\\"dialog-title-1\\"
             style=\\"height: 800px\\"
         >
-            <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+            <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
                 <div class=\\"fd-settings__container fd-settings__container--sm\\">
                     <div class=\\"fd-settings__list-area\\">
                         <div class=\\"fd-bar fd-bar--header fd-bar--header-with-subheader\\">
@@ -51760,7 +51760,7 @@ exports[`Check stories > Components/Settings > Story Sm > Should match snapshot 
                     </div>
                 </div>
             </div>
-            <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+            <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
                 <div class=\\"fd-bar__right\\">
                     <div class=\\"fd-bar__element\\">
                         <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent\\">Close</button>
@@ -51778,7 +51778,7 @@ exports[`Check stories > Components/Settings > Story Sm > Should match snapshot 
             aria-labelledby=\\"dialog-title-1\\"
             style=\\"height: 800px\\"
         >
-            <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+            <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
                 <div class=\\"fd-settings__container fd-settings__container--sm\\">
                     <div class=\\"fd-settings__detail-area\\">
                         <div class=\\"fd-bar fd-bar--header fd-settings__header\\">
@@ -51816,7 +51816,7 @@ exports[`Check stories > Components/Settings > Story Sm > Should match snapshot 
                     </div>
                 </div>
             </div>
-            <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+            <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
                 <div class=\\"fd-bar__right\\">
                     <div class=\\"fd-bar__element\\">
                         <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -51841,7 +51841,7 @@ exports[`Check stories > Components/Settings > Story UserAccount > Should match 
         aria-labelledby=\\"dialog-title-1\\"
         style=\\"height: 800px\\"
     >
-        <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+        <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
             <div class=\\"fd-settings__container\\">
                 <div class=\\"fd-settings__list-area\\">
                     <div class=\\"fd-bar fd-bar--header\\">
@@ -51938,7 +51938,7 @@ exports[`Check stories > Components/Settings > Story UserAccount > Should match 
                 </div>
             </div>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--transparent\\">Close</button>
@@ -51959,7 +51959,7 @@ exports[`Check stories > Components/Settings > Story Xl > Should match snapshot 
         aria-labelledby=\\"dialog-title-1\\"
         style=\\"height: 800px\\"
     >
-        <div class=\\"fd-dialog__body fd-settings__dialog-body\\">
+        <div class=\\"fd-dialog__body fd-settings__dialog-body\\" role=\\"region\\">
             <div class=\\"fd-settings__container\\">
                 <div class=\\"fd-settings__list-area\\">
                     <div class=\\"fd-bar fd-bar--header fd-bar--header-with-subheader\\">
@@ -52216,7 +52216,7 @@ exports[`Check stories > Components/Settings > Story Xl > Should match snapshot 
                 </div>
             </div>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-settings__dialog-footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">Save</button>
@@ -57533,7 +57533,7 @@ exports[`Check stories > Components/Switch > Story WithText > Should match snaps
 exports[`Check stories > Components/Table > Story AdvancedToolbar > Should match snapshot 1`] = `
 "<div class=\\"fd-dialog\\" id=\\"filter-dialog-example\\">
     <section class=\\"fd-dialog__content\\" role=\\"dialog\\" aria-modal=\\"true\\" aria-labelledby=\\"dialog-filter\\">
-        <header class=\\"fd-dialog__header fd-bar\\">
+        <header class=\\"fd-dialog__header fd-bar\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h3 class=\\"fd-dialog__title\\" id=\\"dialog-filter\\">
@@ -57547,7 +57547,7 @@ exports[`Check stories > Components/Table > Story AdvancedToolbar > Should match
                 </div>
             </div>
         </header>
-        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <ul class=\\"fd-list\\">
                 <li class=\\"fd-list__item\\">
                     <span class=\\"fd-list__title\\">Name</span>
@@ -57563,7 +57563,7 @@ exports[`Check stories > Components/Table > Story AdvancedToolbar > Should match
                 </li>
             </ul>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button aria-label=\\"navigation\\" class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\" onclick=\\"toggleClass('filter-dialog-example', 'fd-dialog--active')\\">OK</button>
@@ -57577,7 +57577,7 @@ exports[`Check stories > Components/Table > Story AdvancedToolbar > Should match
 </div>
 <div class=\\"fd-dialog\\" id=\\"settings-dialog-example\\">
     <section class=\\"fd-dialog__content\\" role=\\"dialog\\" aria-modal=\\"true\\" aria-labelledby=\\"dialog-settings\\">
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h3 class=\\"fd-dialog__title\\" id=\\"dialog-settings\\">
@@ -57610,7 +57610,7 @@ exports[`Check stories > Components/Table > Story AdvancedToolbar > Should match
                 </div>
             </div>
         </div>
-        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <ul aria-labelledby=\\"dialog-settings\\" class=\\"fd-list fd-list--multi-input\\"
                 aria-multiselectable=\\"true\\" role=\\"listbox\\">
                 <li class=\\"fd-list__item is-selected\\" role=\\"option\\">
@@ -57646,7 +57646,7 @@ exports[`Check stories > Components/Table > Story AdvancedToolbar > Should match
                 </li>
             </ul>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button aria-label=\\"navigation\\" class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\" onclick=\\"toggleClass('settings-dialog-example', 'fd-dialog--active')\\">OK</button>
@@ -72632,7 +72632,7 @@ exports[`Check stories > Patterns/Combobox Input > Story Mobile > Should match s
 "<div class=\\"fd-dialog fd-dialog-docs-static fd-select-docs-max-height fd-dialog--active\\"
 id=\\"select-dialog-example\\" style=\\"height:600px\\">
     <section role=\\"dialog\\" aria-labelledby=\\"mobileDialogHeader\\" class=\\"fd-dialog__content fd-dialog__content--mobile\\">
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h3 id=\\"mobileDialogHeader\\" class=\\"fd-title fd-title--h5\\">
@@ -72661,7 +72661,7 @@ id=\\"select-dialog-example\\" style=\\"height:600px\\">
                  </div>
             </div>
         </div>
-        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <label id=\\"fruitsMobileHeader\\" class=\\"fd-list__group-header\\">
                 <span class=\\"fd-list__title\\">Fruits</span>
             </label>
@@ -72697,7 +72697,7 @@ id=\\"select-dialog-example\\" style=\\"height:600px\\">
                 </li>
             </ul>
         </div>
-       <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+       <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-button fd-button--emphasized fd-dialog__decisive-button\\">OK</button>
@@ -72964,7 +72964,7 @@ exports[`Check stories > Patterns/Contextual Menu > Story WithIconAndButton > Sh
 exports[`Check stories > Patterns/Date Picker > Story MobileLandscape > Should match snapshot 1`] = `
 "<div class=\\"fd-dialog-docs-static fd-calendar-mobile-docs-static--landscape fd-dialog fd-dialog--active\\">
 <div class=\\"fd-dialog__content fd-dialog__content--s fd-dialog__content--mobile\\">
-  <header class=\\"fd-dialog__header fd-bar fd-bar--header\\">
+  <header class=\\"fd-dialog__header fd-bar fd-bar--header\\" role=\\"region\\">
     <div class=\\"fd-bar__left\\">
         <div class=\\"fd-bar__element\\">
             <h2 class=\\"fd-title fd-title--h5\\" id=\\"dialog-title-2\\">
@@ -72980,7 +72980,7 @@ exports[`Check stories > Patterns/Date Picker > Story MobileLandscape > Should m
       </div>
     </div>
 </header>
-  <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+  <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
     <section class=\\"fd-calendar fd-calendar--mobile-landscape\\">
       <header class=\\"fd-calendar__navigation fd-calendar__navigation--main\\">
         <div class=\\"fd-calendar__action fd-calendar__action--arrow-left\\">
@@ -73261,7 +73261,7 @@ exports[`Check stories > Patterns/Date Picker > Story MobileLandscape > Should m
       </table>
     </section>
   </div>
-  <div class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-bar--cosy\\">
+  <div class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-bar--cosy\\" role=\\"region\\">
     <div class=\\"fd-bar__right\\">
       <div class=\\"fd-bar__element\\">
         <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">
@@ -73278,7 +73278,7 @@ exports[`Check stories > Patterns/Date Picker > Story MobileLandscape > Should m
 exports[`Check stories > Patterns/Date Picker > Story MobilePortrait > Should match snapshot 1`] = `
 "<div class=\\"fd-dialog-docs-static fd-calendar-mobile-docs-static--portrait fd-dialog fd-dialog--active\\">
 <div class=\\"fd-dialog__content fd-dialog__content--s fd-dialog__content--mobile\\">
-  <div class=\\"fd-dialog__header fd-bar fd-bar--header fd-bar--cosy\\">
+  <div class=\\"fd-dialog__header fd-bar fd-bar--header fd-bar--cosy\\" role=\\"region\\">
     <div class=\\"fd-bar__left\\">
       <div class=\\"fd-bar__element\\">
         <h3 class=\\"fd-title fd-title--h5\\">
@@ -73294,7 +73294,7 @@ exports[`Check stories > Patterns/Date Picker > Story MobilePortrait > Should ma
       </div>
     </div>
   </div>
-  <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+  <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
     <div style=\\"display:flex;justify-content:center;margin: 1rem 0 0 0\\">
       <div class=\\"fd-segmented-button\\" role=\\"group\\" aria-label=\\"Switch Date/Time picker\\">
         <button aria-label=\\"date-button\\" class=\\"fd-button fd-button--toggled\\" aria-pressed=\\"true\\">Date</button>
@@ -73582,7 +73582,7 @@ exports[`Check stories > Patterns/Date Picker > Story MobilePortrait > Should ma
       <div aria-live=\\"polite\\" class=\\"fd-calendar__content fd-calendar__content--screen-reader-only\\">Use arrow keys to navigate dates</div>
     </section>
   </div>
-  <div class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-bar--cosy\\">
+  <div class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-bar--cosy\\" role=\\"region\\">
     <div class=\\"fd-bar__right\\">
       <div class=\\"fd-bar__element\\">
         <button class=\\"fd-dialog__decisive-button fd-button fd-button--emphasized\\">
@@ -74226,7 +74226,7 @@ exports[`Check stories > Patterns/Date Picker > Story TodaySelectionButton > Sho
         </tbody>
       </table>
     </section>
-    <div class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-bar--cosy\\">
+    <div class=\\"fd-dialog__footer fd-bar fd-bar--footer fd-bar--cosy\\" role=\\"region\\">
       <div class=\\"fd-bar__right\\">
         <div class=\\"fd-bar__element\\">
         <button class=\\"fd-dialog__decisive-button fd-button\\"
@@ -75151,7 +75151,7 @@ exports[`Check stories > Patterns/Multi ComboBox > Story MatchPopoverBodySize > 
 exports[`Check stories > Patterns/Multi ComboBox > Story MobileMode > Should match snapshot 1`] = `
 "<div class=\\"fd-dialog fd-dialog-docs-static fd-select-docs-max-height fd-dialog--active\\" id=\\"select-dialog-example\\">
     <div class=\\"fd-dialog__content fd-dialog__content--mobile\\">
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h3 class=\\"fd-title fd-title--h5\\">
@@ -75209,7 +75209,7 @@ exports[`Check stories > Patterns/Multi ComboBox > Story MobileMode > Should mat
                 </div>
             </div>
         </div>
-        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
              <ul class=\\"fd-list fd-list--multi-input fd-list--has-message fd-list--mobile\\"  role=\\"listbox\\" aria-multiselectable=\\"true\\" aria-label=\\"Fruits\\">
 				<li class=\\"fd-list__message fd-list__message--success\\" role=\\"option\\">Success Message</li>
 				<li role=\\"option\\" tabindex=\\"0\\" class=\\"fd-list__item is-selected\\" aria-selected=\\"true\\">
@@ -75259,7 +75259,7 @@ exports[`Check stories > Patterns/Multi ComboBox > Story MobileMode > Should mat
 				</li>
              </ul>
         </div>
-       <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+       <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-button fd-button--emphasized\\">OK</button>
@@ -76107,7 +76107,7 @@ exports[`Check stories > Patterns/Multi Input > Story MobileMode > Should match 
 "<section role=\\"dialog\\" aria-labelledby=\\"mobileModeMultiInputHeader\\"
          class=\\"fd-dialog fd-dialog-docs-static fd-select-docs-max-height fd-dialog--active\\" id=\\"select-dialog-example\\">
     <div class=\\"fd-dialog__content fd-dialog__content--mobile\\">
-        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\">
+        <header class=\\"fd-dialog__header fd-bar fd-bar--header-with-subheader\\" role=\\"region\\">
             <div class=\\"fd-bar__left\\">
                 <div class=\\"fd-bar__element\\">
                     <h3 id=\\"mobileModeMultiInputHeader\\" class=\\"fd-title fd-title--h5\\">
@@ -76167,7 +76167,7 @@ exports[`Check stories > Patterns/Multi Input > Story MobileMode > Should match 
                 </div>
             </div>
         </div>
-        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\">
+        <div class=\\"fd-dialog__body fd-dialog__body--no-vertical-padding\\" role=\\"region\\">
             <span class=\\"fd-list__message fd-list__message--success\\">Success Message</span>
             <ul aria-multiselectable=\\"true\\" role=\\"listbox\\" aria-label=\\"list of fruits\\"
                 class=\\"fd-list fd-list--multi-input fd-list--has-message fd-list--mobile\\">
@@ -76200,7 +76200,7 @@ exports[`Check stories > Patterns/Multi Input > Story MobileMode > Should match 
                 </li>
             </ul>
         </div>
-        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\">
+        <footer class=\\"fd-dialog__footer fd-bar fd-bar--footer\\" role=\\"region\\">
             <div class=\\"fd-bar__right\\">
                 <div class=\\"fd-bar__element\\">
                     <button class=\\"fd-button fd-button--emphasized fd-dialog__decisive-button\\">OK</button>

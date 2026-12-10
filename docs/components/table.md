@@ -1340,7 +1340,7 @@ The table component can be displayed with an advanced **Toolbar**, which allows 
 ```html
 <div class="fd-dialog" id="filter-dialog-example">
     <section class="fd-dialog__content" role="dialog" aria-modal="true" aria-labelledby="dialog-filter">
-        <header class="fd-dialog__header fd-bar">
+        <header class="fd-dialog__header fd-bar" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h3 class="fd-dialog__title" id="dialog-filter">
@@ -1354,7 +1354,7 @@ The table component can be displayed with an advanced **Toolbar**, which allows 
                 </div>
             </div>
         </header>
-        <div class="fd-dialog__body fd-dialog__body--no-vertical-padding">
+        <div class="fd-dialog__body fd-dialog__body--no-vertical-padding" role="region">
             <ul class="fd-list">
                 <li class="fd-list__item">
                     <span class="fd-list__title">Name</span>
@@ -1370,7 +1370,7 @@ The table component can be displayed with an advanced **Toolbar**, which allows 
                 </li>
             </ul>
         </div>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button aria-label="navigation" class="fd-dialog__decisive-button fd-button fd-button--emphasized" onclick="toggleClass('filter-dialog-example', 'fd-dialog--active')">OK</button>
@@ -1384,7 +1384,7 @@ The table component can be displayed with an advanced **Toolbar**, which allows 
 </div>
 <div class="fd-dialog" id="settings-dialog-example">
     <section class="fd-dialog__content" role="dialog" aria-modal="true" aria-labelledby="dialog-settings">
-        <header class="fd-dialog__header fd-bar fd-bar--header-with-subheader">
+        <header class="fd-dialog__header fd-bar fd-bar--header-with-subheader" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h3 class="fd-dialog__title" id="dialog-settings">
@@ -1417,7 +1417,7 @@ The table component can be displayed with an advanced **Toolbar**, which allows 
                 </div>
             </div>
         </div>
-        <div class="fd-dialog__body fd-dialog__body--no-vertical-padding">
+        <div class="fd-dialog__body fd-dialog__body--no-vertical-padding" role="region">
             <ul aria-labelledby="dialog-settings" class="fd-list fd-list--multi-input"
                 aria-multiselectable="true" role="listbox">
                 <li class="fd-list__item is-selected" role="option">
@@ -1453,7 +1453,7 @@ The table component can be displayed with an advanced **Toolbar**, which allows 
                 </li>
             </ul>
         </div>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button aria-label="navigation" class="fd-dialog__decisive-button fd-button fd-button--emphasized" onclick="toggleClass('settings-dialog-example', 'fd-dialog--active')">OK</button>

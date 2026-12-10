@@ -230,10 +230,10 @@ The basic structure of a menu in mobile where it opens as a dialog. Use class `f
     id="select-dialog-example"
     >
     <section aria-labelledby="exampleSubMenuHeader" class="fd-dialog__content fd-dialog__content--mobile" role="dialog">
-        <header aria-label="bar-header" class="fd-dialog__header fd-bar fd-bar--header">
+        <header aria-label="bar-header" class="fd-dialog__header fd-bar fd-bar--header" role="region">
 
         </header>
-        <div class="fd-dialog__body fd-dialog__body--no-vertical-padding">
+        <div class="fd-dialog__body fd-dialog__body--no-vertical-padding" role="region">
             <nav
                 aria-label="example sub-menu options"
                 class="fd-menu fd-menu--mobile fd-menu--icons"
@@ -292,7 +292,7 @@ The basic structure of a menu in mobile where it opens as a dialog. Use class `f
                                             </ul>
                                         </nav>
                                     </div>
-                                    <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+                                    <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
                                         <div class="fd-bar__right">
                                             <div class="fd-bar__element">
                                                 <button
@@ -313,7 +313,7 @@ The basic structure of a menu in mobile where it opens as a dialog. Use class `f
                                 id="select-dialog-example-inner"
                                 >
                                 <section aria-labelledby="subOptionHeader" class="fd-dialog__content fd-dialog__content--mobile" role="dialog">
-                                    <header class="fd-dialog__header fd-bar fd-bar--header">
+                                    <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
                                         <div class="fd-bar__left">
                                             <div class="fd-bar__element">
                                                 <button aria-label="Show main menu options" class="fd-button fd-button--transparent">
@@ -325,7 +325,7 @@ The basic structure of a menu in mobile where it opens as a dialog. Use class `f
                                             </div>
                                         </div>
                                     </header>
-                                    <div class="fd-dialog__body fd-dialog__body--no-vertical-padding">
+                                    <div class="fd-dialog__body fd-dialog__body--no-vertical-padding" role="region">
                                         <nav aria-label="option 2 sub-options" class="fd-menu fd-menu--mobile">
                                             <ul class="fd-menu__sublist" role="menu">
                                                 <li class="fd-menu__item" role="presentation">
@@ -359,7 +359,7 @@ The basic structure of a menu in mobile where it opens as a dialog. Use class `f
                                                 </ul>
                                             </nav>
                                         </div>
-                                        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+                                        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
                                             <div class="fd-bar__right">
                                                 <div class="fd-bar__element">
                                                     <button

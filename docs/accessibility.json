@@ -367,6 +367,7 @@
     "busy-indicator": {
       "roles": [
         "progressbar",
+        "region",
         "dialog"
       ],
       "requiredAttrs": [],
@@ -527,7 +528,8 @@
         "rowgroup",
         "group",
         "grid",
-        "list"
+        "list",
+        "region"
       ],
       "requiredAttrs": [
         {
@@ -923,6 +925,7 @@
     },
     "dialog": {
       "roles": [
+        "region",
         "dialog",
         "option",
         "listbox"
@@ -1333,6 +1336,7 @@
       "roles": [
         "menuitem",
         "menu",
+        "region",
         "dialog"
       ],
       "requiredAttrs": [
@@ -2195,6 +2199,7 @@
     "quick-view": {
       "roles": [
         "group",
+        "region",
         "dialog"
       ],
       "requiredAttrs": [],
@@ -2435,6 +2440,7 @@
         "button",
         "listbox",
         "group",
+        "region",
         "note"
       ],
       "requiredAttrs": [
@@ -2559,6 +2565,7 @@
     "settings": {
       "roles": [
         "listitem",
+        "region",
         "list",
         "img",
         "dialog",
@@ -2920,6 +2927,7 @@
     "table": {
       "roles": [
         "gridcell",
+        "region",
         "img",
         "listitem",
         "option",

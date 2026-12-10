@@ -152,7 +152,7 @@ The busy dialog informs the user about an ongoing operation. During the operatio
 <section class="fd-dialog-docs-static fd-dialog fd-dialog--active">
     <div class="fd-dialog__content fd-dialog__content--s" role="dialog" aria-modal="true"
         aria-labelledby="dialog-title-2">
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-2">
@@ -161,7 +161,7 @@ The busy dialog informs the user about an ongoing operation. During the operatio
                 </div>
             </div>
         </header>
-        <div class="fd-dialog__body">
+        <div class="fd-dialog__body" role="region">
             <div class="fd-busy-indicator-dialog">
                 <p class="fd-text">
                     ... now loading data from a far far away server from far far away.
@@ -169,7 +169,7 @@ The busy dialog informs the user about an ongoing operation. During the operatio
 
             </div>
         </div>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--transparent">Cancel</button>

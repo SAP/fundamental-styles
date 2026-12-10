@@ -186,7 +186,7 @@ Type `/component-docs` to browse component documentation interactively.
 ```html
 <div class="fd-dialog fd-dialog--active">
   <div class="fd-dialog__content">
-    <header class="fd-dialog__header fd-bar fd-bar--header">
+    <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
       <div class="fd-bar__left">
         <div class="fd-bar__element">
           <h3 class="fd-title fd-title--h5">Dialog Title</h3>
@@ -200,8 +200,8 @@ Type `/component-docs` to browse component documentation interactively.
         </div>
       </div>
     </header>
-    <div class="fd-dialog__body">Content here</div>
-    <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+    <div class="fd-dialog__body" role="region">Content here</div>
+    <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
       <div class="fd-bar__right">
         <button class="fd-button fd-button--emphasized">Save</button>
         <button class="fd-button fd-button--transparent">Cancel</button>

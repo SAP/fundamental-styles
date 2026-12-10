@@ -130,7 +130,7 @@ npm install fundamental-styles
         aria-labelledby="dialog-title-1"
         aria-describedby="dialog-description-1">
         <span class="fd-dialog__resize-handle" role="presentation" aria-hidden="true"></span>
-        <header class="fd-dialog__header fd-bar">
+        <header class="fd-dialog__header fd-bar" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-1">
@@ -139,14 +139,14 @@ npm install fundamental-styles
                 </div>
             </div>
         </header>
-        <section class="fd-dialog__body">
+        <section class="fd-dialog__body" role="region">
             <span id="dialog-description-1">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat...
             </span>
             <div class="fd-dialog__loader">
             </div>
         </section>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button">
@@ -227,7 +227,7 @@ The default dialog component displays a container comprising a header, title, an
         aria-labelledby="dialog-title-1"
         aria-describedby="dialog-description-1">
         <span class="fd-dialog__resize-handle" role="presentation" aria-hidden="true"></span>
-        <header class="fd-dialog__header fd-bar">
+        <header class="fd-dialog__header fd-bar" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-1">
@@ -236,14 +236,14 @@ The default dialog component displays a container comprising a header, title, an
                 </div>
             </div>
         </header>
-        <section class="fd-dialog__body">
+        <section class="fd-dialog__body" role="region">
             <span id="dialog-description-1">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat...
             </span>
             <div class="fd-dialog__loader">
             </div>
         </section>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button">
@@ -305,7 +305,7 @@ Note: On mobile devices, the bar component should be used with the `fd-bar--cozy
         aria-describedby="dialog-description-2"
         >
 
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-2">
@@ -315,11 +315,11 @@ Note: On mobile devices, the bar component should be used with the `fd-bar--cozy
             </div>
         </header>
 
-        <section class="fd-dialog__body" id="dialog-description-2">
+        <section class="fd-dialog__body" id="dialog-description-2" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -340,7 +340,7 @@ Note: On mobile devices, the bar component should be used with the `fd-bar--cozy
         aria-describedby="dialog-description-3"
         >
 
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-3">
@@ -350,11 +350,11 @@ Note: On mobile devices, the bar component should be used with the `fd-bar--cozy
             </div>
         </header>
 
-        <section class="fd-dialog__body" id="dialog-description-3">
+        <section class="fd-dialog__body" id="dialog-description-3" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -375,7 +375,7 @@ Note: On mobile devices, the bar component should be used with the `fd-bar--cozy
         aria-describedby="dialog-description-4"
         >
 
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-4">
@@ -385,11 +385,11 @@ Note: On mobile devices, the bar component should be used with the `fd-bar--cozy
             </div>
         </header>
 
-        <section class="fd-dialog__body" id="dialog-description-4">
+        <section class="fd-dialog__body" id="dialog-description-4" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -411,7 +411,7 @@ Note: On mobile devices, the bar component should be used with the `fd-bar--cozy
         aria-describedby="dialog-description-5"
         >
 
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-5">
@@ -421,11 +421,11 @@ Note: On mobile devices, the bar component should be used with the `fd-bar--cozy
             </div>
         </header>
 
-        <section class="fd-dialog__body" id="dialog-description-5">
+        <section class="fd-dialog__body" id="dialog-description-5" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -456,7 +456,7 @@ Note: This feature should be enabled for desktop screens only.
         >
         <span class="fd-dialog__resize-handle" role="presentation" aria-hidden="true"></span>
 
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-6">
@@ -466,11 +466,11 @@ Note: This feature should be enabled for desktop screens only.
             </div>
         </header>
 
-        <section class="fd-dialog__body" id="dialog-description-6">
+        <section class="fd-dialog__body" id="dialog-description-6" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -502,7 +502,7 @@ Dialog can be draggable, enabling the user to drag the container around with the
         aria-labelledby="dialog-title-7"
         aria-describedby="dialog-description-7"
         >
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-7">
@@ -512,11 +512,11 @@ Dialog can be draggable, enabling the user to drag the container around with the
             </div>
         </header>
 
-        <section class="fd-dialog__body" id="dialog-description-7">
+        <section class="fd-dialog__body" id="dialog-description-7" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -542,7 +542,7 @@ The selectable dialog displays list items in the content area that can be select
         aria-modal="true"
         aria-labelledby="dialog-title-8"
         >
-        <header class="fd-dialog__header fd-bar fd-bar--header-with-subheader">
+        <header class="fd-dialog__header fd-bar fd-bar--header-with-subheader" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-8">
@@ -570,7 +570,7 @@ The selectable dialog displays list items in the content area that can be select
             </div>
         </section>
 
-        <section class="fd-dialog__body fd-dialog__body--no-vertical-padding">
+        <section class="fd-dialog__body fd-dialog__body--no-vertical-padding" role="region">
             <ul class="fd-list fd-list--selection fd-list--no-border" aria-label="selection list" role="listbox">
                 <li role="option" tabindex="0" class="fd-list__item">
                     <div class="fd-form-item fd-list__form-item">
@@ -632,7 +632,7 @@ The selectable dialog displays list items in the content area that can be select
             </span>
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Select</button>
@@ -660,7 +660,7 @@ Dialog can display a busy indicator that signals to the user that data is loadin
         aria-describedby="dialog-description-9"
         >
 
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-9">
@@ -670,12 +670,12 @@ Dialog can display a busy indicator that signals to the user that data is loadin
             </div>
         </header>
 
-        <section class="fd-dialog__body" id="dialog-description-8">
+        <section class="fd-dialog__body" id="dialog-description-8" role="region">
             <strong>Status:</strong> Connecting 127.0.0.1
 
             </section>
 
-            <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+            <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
                 <div class="fd-bar__right">
                     <div class="fd-bar__element">
                         <button class="fd-dialog__decisive-button fd-button fd-button--transparent">Cancel</button>
@@ -699,7 +699,7 @@ Horizontal Form displays all the components aligned horizontally. It is created 
         aria-labelledby="dialog-title-2"
         >
 
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-22">
@@ -709,7 +709,7 @@ Horizontal Form displays all the components aligned horizontally. It is created 
             </div>
         </header>
 
-        <section class="fd-dialog__body">
+        <section class="fd-dialog__body" role="region">
             <div class="fd-container fd-form-layout-grid-container fd-form-group">
                 <div class="fd-row fd-form-item">
                     <div class="fd-col fd-col-md--2 fd-col-lg--4">
@@ -782,7 +782,7 @@ Horizontal Form displays all the components aligned horizontally. It is created 
             </div>
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -808,7 +808,7 @@ Verical Form displays all the components aligned vertically. It is created by po
         aria-modal="true"
         aria-labelledby="dialog-title-2">
 
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-223">
@@ -818,7 +818,7 @@ Verical Form displays all the components aligned vertically. It is created by po
             </div>
         </header>
 
-        <section class="fd-dialog__body">
+        <section class="fd-dialog__body" role="region">
             <div class="fd-container fd-form-layout-grid-container fd-form-layout-grid-container--vertical fd-form-group">
                 <div class="fd-row fd-form-item">
                     <div class="fd-col">
@@ -891,7 +891,7 @@ Verical Form displays all the components aligned vertically. It is created by po
             </div>
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -921,7 +921,7 @@ To properly support resizing for all input methods, the optional resize handle i
         aria-labelledby="dialog-title-12"
         aria-describedby="dialog-description-12"
         >
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-12">
@@ -940,11 +940,11 @@ To properly support resizing for all input methods, the optional resize handle i
             </div>
         </header>
 
-        <section class="fd-dialog__body" id="dialog-description-12">
+        <section class="fd-dialog__body" id="dialog-description-12" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </section>
 
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -968,7 +968,7 @@ To properly support resizing for all input methods, the optional resize handle i
         aria-labelledby="dialog-title-6"
         >
         <span class="fd-dialog__resize-handle"></span>
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-6">Lorem ipsum</h2>
@@ -982,10 +982,10 @@ To properly support resizing for all input methods, the optional resize handle i
                 </div>
             </div>
         </header>
-        <div class="fd-dialog__body">
+        <div class="fd-dialog__body" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </div>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -1009,7 +1009,7 @@ To properly support resizing for all input methods, the optional resize handle i
         aria-labelledby="dialog-title-6"
         >
         <span class="fd-dialog__resize-handle"></span>
-        <header class="fd-dialog__header fd-bar fd-bar--header fd-bar--compact">
+        <header class="fd-dialog__header fd-bar fd-bar--header fd-bar--compact" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-6">Lorem ipsum</h2>
@@ -1023,10 +1023,10 @@ To properly support resizing for all input methods, the optional resize handle i
                 </div>
             </div>
         </header>
-        <div class="fd-dialog__body">
+        <div class="fd-dialog__body" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </div>
-        <footer class="fd-dialog__footer fd-bar fd-bar--compact fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--compact fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -1049,7 +1049,7 @@ To properly support resizing for all input methods, the optional resize handle i
         aria-modal="true"
         aria-labelledby="dialog-title-6"
         >
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="dialog-title-6">Lorem ipsum</h2>
@@ -1063,10 +1063,10 @@ To properly support resizing for all input methods, the optional resize handle i
                 </div>
             </div>
         </header>
-        <div class="fd-dialog__body">
+        <div class="fd-dialog__body" role="region">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
         </div>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-dialog__decisive-button fd-button fd-button--emphasized">Save</button>
@@ -1087,14 +1087,14 @@ Dialogs can contain lists with long item text. List items truncate text by defau
 ```html
 <div class="fd-dialog-docs-static fd-dialog fd-dialog--active">
     <div class="fd-dialog__content" role="dialog" aria-modal="true" aria-labelledby="lt-dialog-title-1">
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="lt-dialog-title-1">Select Items</h2>
                 </div>
             </div>
         </header>
-        <section class="fd-dialog__body fd-dialog__body--no-vertical-padding">
+        <section class="fd-dialog__body fd-dialog__body--no-vertical-padding" role="region">
             <ul class="fd-list fd-list--selection fd-list--no-border" aria-label="selection list" role="listbox">
                 <li role="option" tabindex="0" class="fd-list__item">
                     <div class="fd-form-item fd-list__form-item">
@@ -1125,7 +1125,7 @@ Dialogs can contain lists with long item text. List items truncate text by defau
                 </li>
             </ul>
         </section>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-button fd-button--emphasized fd-button--compact">Select</button>
@@ -1141,14 +1141,14 @@ Dialogs can contain lists with long item text. List items truncate text by defau
 <h3>With <code>fd-list--wrap</code> and <code>fd-list__item--wrap</code></h3>
 <div class="fd-dialog-docs-static fd-dialog fd-dialog--active">
     <div class="fd-dialog__content" role="dialog" aria-modal="true" aria-labelledby="lt-dialog-title-2">
-        <header class="fd-dialog__header fd-bar fd-bar--header">
+        <header class="fd-dialog__header fd-bar fd-bar--header" role="region">
             <div class="fd-bar__left">
                 <div class="fd-bar__element">
                     <h2 class="fd-title fd-title--h5" id="lt-dialog-title-2">Select Items</h2>
                 </div>
             </div>
         </header>
-        <section class="fd-dialog__body fd-dialog__body--no-vertical-padding">
+        <section class="fd-dialog__body fd-dialog__body--no-vertical-padding" role="region">
             <ul class="fd-list fd-list--selection fd-list--no-border fd-list--wrap" aria-label="selection list" role="listbox">
                 <li role="option" tabindex="0" class="fd-list__item fd-list__item--wrap">
                     <div class="fd-form-item fd-list__form-item">
@@ -1179,7 +1179,7 @@ Dialogs can contain lists with long item text. List items truncate text by defau
                 </li>
             </ul>
         </section>
-        <footer class="fd-dialog__footer fd-bar fd-bar--footer">
+        <footer class="fd-dialog__footer fd-bar fd-bar--footer" role="region">
             <div class="fd-bar__right">
                 <div class="fd-bar__element">
                     <button class="fd-button fd-button--emphasized fd-button--compact">Select</button>
