@@ -2,7 +2,7 @@
 import type { StorybookConfig } from '@storybook/html-vite';
 import { readFileSync } from 'fs';
 import { mergeConfig } from 'vite';
-import { loadCsf } from 'storybook/internal/csf-tools';
+import { loadCsf } from './custom/addons/utilities/storybook-csf.js';
 import { getOwner } from './custom/addons/utilities/get-owner.js';
 import { relative, dirname, join } from 'path';
 import remarkGfm from 'remark-gfm';
@@ -10,6 +10,11 @@ import { storybookPackages } from '../projects.js';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'node:module';
+
+type StorybookIndexer = Extract<
+    NonNullable<StorybookConfig['experimental_indexers']>,
+    readonly unknown[]
+>[number];
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -29,28 +34,49 @@ const storiesToInclude = () => {
 const includedStories = storiesToInclude();
 const includedPackages = `(${storybookPackages})`;
 const staticDirs = ['static/', '../node_modules/@sap-theming'];
-const storybookAddons = [getAbsolutePath("@storybook/addon-links"), getAbsolutePath("@storybook/addon-a11y"), {
-    name: getAbsolutePath("@storybook/addon-docs"),
-    options: {
-        transcludeMarkdown: true,
-        mdxPluginOptions: {
-            mdxCompileOptions: {
-                remarkPlugins: [remarkGfm],
+const storybookAddons = [
+    getAbsolutePath("@storybook/addon-links"),
+    getAbsolutePath("@storybook/addon-a11y"),
+    {
+        name: getAbsolutePath("@storybook/addon-docs"),
+        options: {
+            transcludeMarkdown: true,
+            mdxPluginOptions: {
+                mdxCompileOptions: {
+                    remarkPlugins: [remarkGfm],
+                },
             },
-        },
-    }
-}, getAbsolutePath("./custom/addons/theme-switcher/register"), getAbsolutePath("@chromatic-com/storybook")];
+        }
+    },
+    ...(process.env.STORYBOOK_ENV === "docs" ? [] : [getAbsolutePath("@chromatic-com/storybook")])
+];
 const config: StorybookConfig = {
     stories: ['../stories/docs/introduction.stories.ts', '../stories/docs/compact-docs.stories.ts', '../stories/docs/skills.stories.ts', `../packages/@${includedPackages}/**/*.@${includedStories}.@(ts|tsx|js|jsx)`, `../stories/**/*.@${includedStories}.@(ts|tsx|js|jsx)`],
     staticDirs: staticDirs,
     addons: storybookAddons,
+
+    storySorts: [(a, b) => {
+        const introductionName = 'Introduction';
+        const aIsIntroduction = a.title.includes(introductionName);
+        const bIsIntroduction = b.title.includes(introductionName);
+        if (aIsIntroduction && bIsIntroduction) {
+            return 0;
+        }
+        if (aIsIntroduction) {
+            return -1;
+        }
+        if (bIsIntroduction) {
+            return 1;
+        }
+        return a.title.localeCompare(b.title);
+    }],
 
     core: {
         disableTelemetry: true,
     },
 
     experimental_indexers: (indexers) => {
-        const createIndex = async (fileName, opts) => {
+        const createIndex: StorybookIndexer['createIndex'] = async (fileName, opts) => {
             const owner = getOwner({ importPath: './' + relative(process.cwd(), fileName).replace(/\\/g, '/') });
             const code = readFileSync(fileName, { encoding: 'utf-8' });
             return loadCsf(code, {
@@ -64,7 +90,7 @@ const config: StorybookConfig = {
             {
                 test: /(visual|stories)\.(js|ts)$/,
                 createIndex
-            } as any,
+            } satisfies StorybookIndexer,
             ...(indexers || [])
         ];
     },

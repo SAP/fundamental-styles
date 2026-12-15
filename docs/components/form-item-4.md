@@ -538,6 +538,29 @@ The focussed state of Input Group is achieved by adding the `.is-focus` class to
         </div>
     </div>
 </div>
+
+<!-- Readonly -->
+<div class="fd-form-item">
+    <label class="fd-form-label" for="input-readonly">Readonly State</label>
+    <div class="fd-input-group is-readonly is-focus">
+        <input
+        class="fd-input fd-input-group__input"
+        type="text"
+        id="input-readonly"
+        name="readonlyStateFocus"
+        value="100"
+        placeholder="Placeholder"
+        autocomplete="off"
+        aria-describedby="input-readonly-note"
+        readonly>
+        <span class="fd-input-group__addon">
+            <span class="sap-icon--hide" role="presentation" aria-hidden="true"></span>
+        </span>
+        <div class="fd-input-group__sr-only" id="input-readonly-note">
+            Value State Readonly: The input is readonly.
+        </div>
+    </div>
+</div>
 ```
 
 ## Accessibility

@@ -1,4 +1,7 @@
 (function() {
+    const boundTabControls = new WeakSet();
+    const boundControls = new WeakSet();
+    const boundResponsiveControls = new WeakSet();
 
     window.onload = function () {
         const netlifyDrawerIframe = getNetlifyDrawerIframe();
@@ -26,6 +29,8 @@
             var tabs = tablist.querySelectorAll("[aria-controls]");
             for (var j = 0; j < tabs.length; j++) {
                 var el = tabs[j];
+                if (boundTabControls.has(el)) continue;
+                boundTabControls.add(el);
                 el.addEventListener('click', function (e) {
                     e.preventDefault();
                     //check states
@@ -57,6 +62,8 @@
         var els = document.querySelectorAll("[aria-controls]");
         for (var i = 0; i < els.length; i++) {
             var el = els[i];
+            if (boundControls.has(el)) continue;
+            boundControls.add(el);
             el.addEventListener('click', function () {
                 var targetId = this.getAttribute("aria-controls");
                 var target = document.getElementById(targetId);
@@ -146,6 +153,7 @@
                 triStateCheckbox.indeterminate = true;
             }
         }
+        setupResponsiveControls();
     }
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -166,17 +174,20 @@
     });
 
 
-    // display responsive component controls
-    const displayControls = document.querySelectorAll('.docs-component--responsive-display__controls');
-
-    for (var i = 0; i < displayControls.length; i++) {
-        const frame = displayControls[i].parentElement.querySelector('.docs-component--responsive-display__frame');
-        displayControls[i].addEventListener('click', function (event) {
-            const clickTarget = event.target;
-            clearControls(displayControls[i]);
-            resizeFrame(clickTarget, frame);
-            clickTarget.setAttribute('aria-pressed', true);
-        })
+    function setupResponsiveControls() {
+        const displayControls = document.querySelectorAll('.docs-component--responsive-display__controls');
+        for (const displayControl of displayControls) {
+            if (boundResponsiveControls.has(displayControl)) continue;
+            const frame = displayControl.parentElement.querySelector('.docs-component--responsive-display__frame');
+            if (!frame) continue;
+            boundResponsiveControls.add(displayControl);
+            displayControl.addEventListener('click', function (event) {
+                const clickTarget = event.target;
+                clearControls(displayControl);
+                resizeFrame(clickTarget, frame);
+                clickTarget.setAttribute('aria-pressed', true);
+            });
+        }
     }
 
     function clearControls(displayControl) {

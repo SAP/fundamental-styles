@@ -7,8 +7,8 @@ export interface ThemeDefinition {
     id: string;
     /** Theme title, in sentence case, visible on selectors and etc */
     name: string;
-    /** Theme variables, in CSS format, commonly loaded using FS reads of the CSS files */
-    variables: string;
+    /** Load theme CSS only when the theme is selected. */
+    loadVariables: () => Promise<string>;
 }
 
 /**

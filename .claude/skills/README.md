@@ -8,6 +8,10 @@ Skills are specialized knowledge modules that provide Claude with deep expertise
 
 ## Available Skills
 
+### graphify
+
+Explore source relationships, Sass imports and mixins, CSS tokens, and Storybook HTML examples. See [graphify/SKILL.md](graphify/SKILL.md) for agent instructions and [the contributor guide](../../docs/GRAPHIFY.md) for setup and queries. Build or refresh with node .claude/skills/graphify/scripts/build.mjs.
+
 ### 📋 scss-style-guide
 
 **Purpose:** Comprehensive SCSS/CSS coding standards and patterns for fundamental-styles components.
@@ -218,7 +222,7 @@ How should I implement keyboard navigation for this tab component?
 
 ## Project Context
 
-fundamental-styles is a CSS component library implementing SAP's Fiori Design System. It's framework-agnostic and used across multiple SAP products.
+fundamental-styles is a CSS component library implementing SAP Design System. It's framework-agnostic and used across multiple SAP products.
 
 **Key characteristics:**
 - 120+ UI components

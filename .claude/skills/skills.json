@@ -1,11 +1,17 @@
 {
   "name": "fundamental-styles",
   "version": "1.0.0",
-  "description": "Agent Skills for SAP fundamental-styles - CSS component library for Fiori Design System",
+  "description": "Agent Skills for SAP fundamental-styles - CSS component library for SAP Design System",
   "author": "SAP",
   "homepage": "https://sap.github.io/fundamental-styles/",
   "repository": "https://github.com/SAP/fundamental-styles",
   "skills": [
+    {
+      "name": "graphify",
+      "path": "graphify/SKILL.md",
+      "description": "Explore source code, SCSS dependencies, CSS tokens and Storybook HTML examples with the local Graphify graph",
+      "publishable": false
+    },
     {
       "name": "scss-style-guide",
       "path": "scss-style-guide/SKILL.md",

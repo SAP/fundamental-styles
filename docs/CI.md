@@ -75,10 +75,17 @@ So, `Release Creation` job consists of multiple tasks:
   if the release is a prerelease or not, and for the tag which should be used for the github release. The release body
   will be taken from the `Generate Release Body` step.
 
-### Github Pages Deployment
+### GitHub Pages Artifact Deployment
 
-`Github Pages Deployment` job is triggered only when the release is meant to be `latest`, it just checks out the code
-which will be deployed to the github pages, and deploys it to the github pages.
+The pages_build and pages_deploy jobs run only when the release npm tag is latest. The build job checks out main, builds
+the production Storybook site with the fundamental-styles base path, regenerates the component catalog, copies it into
+storybook-static, validates the entry page and catalog, and uploads the directory as a Pages artifact. The deploy job
+publishes that artifact through the github-pages environment. Prereleases and hotfix releases skip both jobs.
+
+The build job has read-only repository and Pages permissions. The deploy job receives only pages: write and
+id-token: write. actions/configure-pages uses enablement: false; the workflow does not change the repository Pages
+source setting. The Pages build sets NX_NO_CLOUD=true and uses Nx's local cache. The Pages checkout uses the default
+read-only workflow token rather than its former GHACTIONS secret; artifact deployment uses the Pages job permissions.
 
 ## Pull Request checks
 

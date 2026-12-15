@@ -1,6 +1,6 @@
 import lernaJson from '../../../../lerna.json';
-import { IconButton } from 'storybook/internal/components';
-import { styled } from 'storybook/theming';
+import { Button } from '../storybook-adapter';
+import { styled } from 'storybook/theming/emotion';
 import { GithubIcon } from '@storybook/icons';
 
 const StyledSpan = styled.span(({ theme }) => ({
@@ -9,18 +9,13 @@ const StyledSpan = styled.span(({ theme }) => ({
 }));
 
 const StyledGhButtonContainer = styled.div`
-    display: inline-block;
-
-    > a {
-        padding-top: 0;
-        padding-bottom: 0;
-        margin-top: 6px;
-    }
+    display: inline-flex;
+    align-items: center;
 `;
 
 export default () => (
     <StyledGhButtonContainer>
-        <IconButton asChild ariaLabel="GitHub">
+        <Button asChild variant="ghost" padding="small" ariaLabel="GitHub">
             <a
                 href={`https://github.com/SAP/fundamental-styles/tree/v${lernaJson.version}`}
                 target="_blank"
@@ -30,6 +25,6 @@ export default () => (
                 <GithubIcon />
                 <StyledSpan>{`v${lernaJson.version}`}</StyledSpan>
             </a>
-        </IconButton>
+        </Button>
     </StyledGhButtonContainer>
 );

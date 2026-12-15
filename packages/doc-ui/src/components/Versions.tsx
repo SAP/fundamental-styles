@@ -1,21 +1,22 @@
-import {previousVersions} from "fundamental-styles/configuration";
+import { previousVersions } from 'fundamental-styles/configuration';
 
 const Versions = () => {
     return (
-        <ul className='fddocs-versions'>
-            {
-                previousVersions.map(
-                    ({url, version}, index) => <li key={index}>
-                        <a href={url} target='_blank' rel="noreferrer">
-                            <strong>{version}</strong>
+        <details className="fddocs-versions">
+            <summary>Versions</summary>
+            <ul>
+                {previousVersions.map(({ url, version }) => (
+                    <li key={version}>
+                        <a href={url} target="_blank" rel="noopener noreferrer">
+                            {version}
                         </a>
                     </li>
-                )
-            }
-        </ul>
-    )
-}
+                ))}
+            </ul>
+        </details>
+    );
+};
 
-Versions.displayName = 'Previous Versions';
+Versions.displayName = 'Versions';
 
 export default Versions;
