@@ -367,6 +367,7 @@
     "busy-indicator": {
       "roles": [
         "progressbar",
+        "region",
         "dialog"
       ],
       "requiredAttrs": [],
@@ -383,6 +384,15 @@
           "purpose": "References visible label element",
           "exampleValues": [
             "dialog-title-2"
+          ]
+        },
+        {
+          "name": "aria-label",
+          "purpose": "Accessible name when no visible text",
+          "exampleValues": [
+            "Dialog Header",
+            "Dialog Body",
+            "Dialog Footer"
           ]
         },
         {
@@ -527,7 +537,8 @@
         "rowgroup",
         "group",
         "grid",
-        "list"
+        "list",
+        "region"
       ],
       "requiredAttrs": [
         {
@@ -923,6 +934,7 @@
     },
     "dialog": {
       "roles": [
+        "region",
         "dialog",
         "option",
         "listbox"
@@ -975,9 +987,9 @@
           "name": "aria-label",
           "purpose": "Accessible name when no visible text",
           "exampleValues": [
-            "Loading",
-            "Expand to full screen",
-            "Street Number"
+            "Dialog Header",
+            "Dialog Body",
+            "Loading"
           ]
         },
         {
@@ -1333,6 +1345,7 @@
       "roles": [
         "menuitem",
         "menu",
+        "region",
         "dialog"
       ],
       "requiredAttrs": [
@@ -2195,6 +2208,7 @@
     "quick-view": {
       "roles": [
         "group",
+        "region",
         "dialog"
       ],
       "requiredAttrs": [],
@@ -2213,6 +2227,15 @@
             "dialog-title",
             "contactDetails",
             "mainContact"
+          ]
+        },
+        {
+          "name": "aria-label",
+          "purpose": "Accessible name when no visible text",
+          "exampleValues": [
+            "Dialog Header",
+            "Dialog Body",
+            "Dialog Footer"
           ]
         }
       ],
@@ -2435,6 +2458,7 @@
         "button",
         "listbox",
         "group",
+        "region",
         "note"
       ],
       "requiredAttrs": [
@@ -2514,6 +2538,7 @@
           "purpose": "Accessible name when no visible text",
           "exampleValues": [
             "Selection options",
+            "Dialog Header",
             "close"
           ]
         },
@@ -2559,6 +2584,7 @@
     "settings": {
       "roles": [
         "listitem",
+        "region",
         "list",
         "img",
         "dialog",
@@ -2609,9 +2635,9 @@
           "name": "aria-label",
           "purpose": "Accessible name when no visible text",
           "exampleValues": [
+            "Dialog Body",
             "text",
-            "input",
-            "button"
+            "input"
           ]
         },
         {
@@ -2920,6 +2946,7 @@
     "table": {
       "roles": [
         "gridcell",
+        "region",
         "img",
         "listitem",
         "option",
@@ -2976,9 +3003,9 @@
           "name": "aria-label",
           "purpose": "Accessible name when no visible text",
           "exampleValues": [
-            "navigation",
-            "checkbox",
-            "More"
+            "Dialog Header",
+            "Dialog Body",
+            "Dialog Footer"
           ]
         },
         {
