@@ -55,6 +55,8 @@ test('GitHub App token is pinned, scoped and created right before the first push
     assert.match(tokenStep, /client-id: \$\{\{ secrets\.RELEASE_APP_CLIENT_ID \}\}/);
     assert.match(tokenStep, /private-key: \$\{\{ secrets\.RELEASE_APP_KEY \}\}/);
     assert.match(tokenStep, /repositories: fundamental-styles\n/);
+    assert.match(tokenStep, /permission-contents: write\n/);
+    assert.equal([...tokenStep.matchAll(/permission-[a-z-]+:/g)].length, 1, 'token must request only contents');
     assert.doesNotMatch(tokenStep, /\bif:|app-id:/);
 
     const credentialsStep = stepSection(releaseJob, 'Configure push credentials');
