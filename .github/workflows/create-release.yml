@@ -12,11 +12,17 @@ env:
     IS_PRERELEASE: ${{ github.event_name == 'push' && github.ref != 'refs/heads/tmp_hotfix_branch' }}
     IS_MANUAL: ${{ contains(github.event.head_commit.message, 'chore(release)') }}
 
+# Queue release runs so overlapping merges cannot race on the version commit and tag push.
+concurrency:
+    group: create-release-${{ github.ref }}
+    cancel-in-progress: false
+
 jobs:
     create_release:
         name: Run release
         runs-on: ubuntu-latest
-        environment: ci
+        # Restricted to main and tmp_hotfix_branch; holds the GitHub App credentials.
+        environment: release
         env:
             NX_NO_CLOUD: 'true'
         permissions:
@@ -31,13 +37,14 @@ jobs:
               with:
                   ref: ${{ fromJSON('["tmp_hotfix_branch", "main"]')[env.IS_HOTFIX] }}
                   fetch-depth: 0
-                  token: ${{ secrets.GHACTIONS }}
+                  # Push credentials are added right before the push steps (GitHub App token).
+                  persist-credentials: false
 
             - uses: ./.github/actions/set-up-git
               name: Set up git user
               with:
-                  name: ${{ secrets.GH_NAME }}
-                  email: ${{ secrets.GH_EMAIL }}
+                  name: sap-fundamental-release[bot]
+                  email: 370717761+sap-fundamental-release[bot]@users.noreply.github.com
 
             - name: Setup Node.js for trusted publishing
               uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -148,6 +155,20 @@ jobs:
                   fi
                   echo "MCP package verified: $count components, schemas present"
 
+            # Installation tokens expire after 1 hour, so create it right before the first push.
+            - name: Create GitHub App token
+              id: appToken
+              uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+              with:
+                  client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+                  private-key: ${{ secrets.RELEASE_APP_KEY }}
+                  repositories: fundamental-styles
+
+            - name: Configure push credentials
+              env:
+                  APP_TOKEN: ${{ steps.appToken.outputs.token }}
+              run: git remote set-url origin "https://x-access-token:${APP_TOKEN}@github.com/${{ github.repository }}.git"
+
             # Push git commit and tag BEFORE publishing to npm.
             # If push fails here, nothing is published yet — state remains clean and re-running is safe.
             - name: Push changes
@@ -191,7 +212,7 @@ jobs:
 
             - name: Create Release
               env:
-                  GH_TOKEN: ${{ secrets.GHACTIONS }}
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
                   RELEASE_NOTES: ${{ steps.generate_body.outputs.generatedReleaseNotes }}
               run: |
                   printf '%s' "$RELEASE_NOTES" > release-notes.md
