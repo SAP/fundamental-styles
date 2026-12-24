@@ -50,7 +50,7 @@ $slider-side-padding: calc((var(--fdSlider_Handle_Width) * 0.5) + #{$handle-outl
 
     &::before,
     &::after {
-      @include fd-reset();
+      @include fd-reset($include-pseudo-elements: false);
 
       content: "";
       width: var(--fdSlider_Endpoint_Size);

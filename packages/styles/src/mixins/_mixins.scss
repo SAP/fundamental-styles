@@ -3,7 +3,7 @@
 @import "states";
 
 /* utils */
-@mixin fd-reset {
+@mixin fd-reset($include-pseudo-elements: true) {
   font-size: var(--sapFontSize);
   line-height: normal;
   color: var(--sapTextColor);
@@ -17,10 +17,12 @@
   margin-block: 0;
   border: 0;
 
-  &::before,
-  &::after {
-    box-sizing: inherit;
-    font-size: inherit;
+  @if $include-pseudo-elements {
+    &::before,
+    &::after {
+      box-sizing: inherit;
+      font-size: inherit;
+    }
   }
 }
 

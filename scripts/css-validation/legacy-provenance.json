@@ -1,0 +1,41 @@
+{
+  "approval": ".claude/pipeline/06-architect-semantic-disposition.md",
+  "baselineCommit": "bd49b548c341bbb03fc419a0604ba5bfe63c9f3d",
+  "sourceReportSha256": "fc01e10bdf10edf6c3a069efd428ef156391d6570ccdb66a458b95b778ba7ba4",
+  "allowedThemeFiles": [
+    "packages/styles/src/theming/sap_belize.scss",
+    "packages/styles/src/theming/sap_fiori_3_dark.scss",
+    "packages/styles/src/theming/sap_fiori_3_hcb.scss",
+    "packages/styles/src/theming/sap_fiori_3_hcw.scss",
+    "packages/styles/src/theming/sap_fiori_3_light_dark.scss",
+    "packages/styles/src/theming/sap_fiori_3_set.scss",
+    "packages/styles/src/theming/sap_fiori_3.scss",
+    "packages/styles/src/theming/sap_horizon_dark.scss",
+    "packages/styles/src/theming/sap_horizon_hcb.scss",
+    "packages/styles/src/theming/sap_horizon_hcw.scss",
+    "packages/styles/src/theming/sap_horizon_set.scss",
+    "packages/styles/src/theming/sap_horizon.scss",
+    "packages/styles/theming/sap_belize_hcb.scss",
+    "packages/styles/theming/sap_belize_hcw.scss",
+    "packages/styles/theming/sap_belize_plus.scss",
+    "packages/styles/theming/sap_belize.scss",
+    "packages/styles/theming/sap_fiori_3_dark.scss",
+    "packages/styles/theming/sap_fiori_3_hcb.scss",
+    "packages/styles/theming/sap_fiori_3_hcw.scss",
+    "packages/styles/theming/sap_fiori_3_light_dark.scss",
+    "packages/styles/theming/sap_fiori_3_set.scss",
+    "packages/styles/theming/sap_fiori_3.scss",
+    "packages/styles/theming/sap_horizon_dark.scss",
+    "packages/styles/theming/sap_horizon_hcb.scss",
+    "packages/styles/theming/sap_horizon_hcw.scss",
+    "packages/styles/theming/sap_horizon_set.scss",
+    "packages/styles/theming/sap_horizon.scss"
+  ],
+  "normalization": {
+    "postcss-selector-parser": "7.1.6",
+    "autoprefixer": "10.4.21",
+    "clean-css": "5.3.3",
+    "cssnano": "7.0.5"
+  },
+  "meaning": "Legacy pre-existence only; not a rendering or design approval. Changes require explicit reviewed disposition, never regeneration from a failing run."
+}

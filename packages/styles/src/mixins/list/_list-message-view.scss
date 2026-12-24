@@ -30,7 +30,7 @@
     .#{$block}__title {
       font-family: var(--sapFontHeaderFamily);
       font-size: var(--fdList_Message_View_Title_Size);
-      font-weight: var(--sapFontHeaderWeight, normal);
+      font-weight: normal;
       color: var(--sapGroup_TitleTextColor);
 
       @include fd-ellipsis();

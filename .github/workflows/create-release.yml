@@ -89,10 +89,10 @@ jobs:
               id: node-modules-cache
               name: Use project node_modules cache if available
               with:
-                path: '**/node_modules/'
-                key: ${{ runner.os }}-22.x-node-modules-${{ hashFiles('**/yarn.lock') }}
-                restore-keys: |
-                  ${{ runner.os }}-22.x-node-modules-
+                  path: '**/node_modules/'
+                  key: ${{ runner.os }}-22.x-node-modules-${{ hashFiles('**/yarn.lock') }}
+                  restore-keys: |
+                      ${{ runner.os }}-22.x-node-modules-
 
             - name: Install dependencies
               if: steps.node-modules-cache.outputs.cache-hit != 'true'
@@ -102,9 +102,9 @@ jobs:
               id: bumpVersion
               uses: ./.github/actions/bump-version
               with:
-                isManual: ${{ env.IS_MANUAL }}
-                isPrerelease: ${{ env.IS_PRERELEASE }}
-                isHotfix: ${{ env.IS_HOTFIX }}
+                  isManual: ${{ env.IS_MANUAL }}
+                  isPrerelease: ${{ env.IS_PRERELEASE }}
+                  isHotfix: ${{ env.IS_HOTFIX }}
 
             - name: Get Release Tags
               uses: ./.github/actions/release-tags
@@ -135,7 +135,40 @@ jobs:
                   yarn generate:ai-metadata
 
             - run: yarn run lint
+            - name: Allocate CSS validation evidence
+              run: |
+                  evidence_root=$(mktemp -d "$RUNNER_TEMP/css-validation-${{ github.run_id }}-${{ github.run_attempt }}-XXXXXX")
+                  echo "CSS_EVIDENCE_DIR=$evidence_root" >> "$GITHUB_ENV"
             - run: yarn run build:prod
+            - name: Validate generated and packaged CSS
+              run: yarn run validate:css
+            - name: Test CSS validator and workflow contracts
+              run: node --test scripts/__tests__/validate-css.test.mjs scripts/__tests__/css-validation-scope.test.mjs scripts/__tests__/css-validation-legacy.test.mjs .github/workflows/__tests__/css-validation.contract.mjs
+            - name: Test compiled CSS regressions
+              run: yarn vitest packages/styles/tests/css-findings.test.ts --run --reporter=verbose
+            - name: Install CSS validation browsers
+              run: yarn playwright install --with-deps chromium firefox webkit
+            - name: Build CSS validation Storybook
+              run: yarn run storybook:css
+            - name: Discover CSS browser tests
+              env:
+                  CSS_EVIDENCE_DIR: ${{ env.CSS_EVIDENCE_DIR }}/discovery
+              run: |
+                  yarn playwright test --config playwright.css.config.ts --project chromium --project firefox --project webkit --grep css-validation --list
+                  node tests/css/assert-discovery.mjs "$CSS_EVIDENCE_DIR/results.json" "$CSS_EVIDENCE_DIR/counts.json"
+            - name: Execute CSS browser tests
+              env:
+                  CSS_EVIDENCE_DIR: ${{ env.CSS_EVIDENCE_DIR }}/browser
+              run: |
+                  yarn playwright test --config playwright.css.config.ts --project chromium --project firefox --project webkit --grep css-validation
+                  node tests/css/assert-discovery.mjs "$CSS_EVIDENCE_DIR/results.json" "$CSS_EVIDENCE_DIR/counts.json"
+            - name: Upload CSS validation evidence
+              if: ${{ always() }}
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+              with:
+                  name: css-validation-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: ${{ env.CSS_EVIDENCE_DIR }}
+                  if-no-files-found: error
 
             - name: Verify MCP package data is present
               run: |

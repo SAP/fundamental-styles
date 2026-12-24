@@ -63,10 +63,10 @@ $color-accents: (
   --fdInfoLabel_Icon_Size: 0.75rem;
   --fdInfoLabel_Height: var(--fdInfo_Label_Height);
   --fdInfoLabel_Label_Font_Size: var(--sapFontSize);
-  --fdInfoLabel_Color: var(--fdInfoLabel_Color_Accent_7);
+  --fdInfoLabel_Color: var(--fdInfo_Label_Color7);
   --fdInfoLabel_Border_Radius: var(--fdInfo_Label_Border_Radius);
   --fdInfoLabel_Border_Color: var(--fdInfo_Label_Background_Color7);
-  --fdInfoLabel_Background: var(--fdInfoLabel_Background_Color_Accent_7);
+  --fdInfoLabel_Background: var(--fdInfo_Label_Background_Color7);
 
   @include fd-reset();
 

@@ -95,7 +95,7 @@ $fd-upload-collection-button-group-small-margin: 0.5rem !default;
   }
 
   &__text-separator::before {
-    @include fd-reset();
+    @include fd-reset($include-pseudo-elements: false);
 
     line-height: 1;
     color: var(--sapContent_LabelColor);

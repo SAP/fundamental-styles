@@ -17,6 +17,7 @@ export default [
         ignores: [
             'graphify-out/**',
             '.nx/**',
+            '.playwright-mcp/**',
             '.storybook/static/**',
             'dist/**',
             'storybook-chromatic/**',

@@ -414,7 +414,7 @@ $button-types-config: (
 
     // @deprecated selected state
     @include fd-button-active-selected() {
-      @include _fd-button-apply-colors($toggledActiveText, $toggledActiveBorder, $toggledActiveBackground, true);
+      @include _fd-button-apply-colors($toggledActiveText, $toggledActiveBorder, $toggledActiveBackground, $changeInnerElementColor: true);
       .#{$fd-namespace}-button__icon {
         color: $activeText;
         text-shadow: none;

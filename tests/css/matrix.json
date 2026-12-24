@@ -1,0 +1,223 @@
+{
+    "schema": 1,
+    "stage": 5,
+    "status": "Acknowledged RED; focused stage-5 GREEN pending",
+    "config": "playwright.css.config.ts",
+    "filter": "css-validation",
+    "projects": ["chromium", "firefox", "webkit"],
+    "expectedPerProject": 273,
+    "expectedBySpec": {
+        "bootstrap.spec.ts": 35,
+        "compatibility.spec.ts": 88,
+        "findings.spec.ts": 74,
+        "native.spec.ts": 34,
+        "typography.spec.ts": 42
+    },
+    "commands": {
+        "discovery": [
+            "yarn",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.css.config.ts",
+            "--project",
+            "chromium",
+            "--project",
+            "firefox",
+            "--project",
+            "webkit",
+            "--grep",
+            "css-validation",
+            "--list"
+        ],
+        "execution": [
+            "yarn",
+            "playwright",
+            "test",
+            "--config",
+            "playwright.css.config.ts",
+            "--project",
+            "chromium",
+            "--project",
+            "firefox",
+            "--project",
+            "webkit",
+            "--grep",
+            "css-validation"
+        ],
+        "assertDiscovery": [
+            "node",
+            "tests/css/assert-discovery.mjs",
+            "<fresh-discovery-report.json>",
+            "<fresh-count-receipt.json>"
+        ],
+        "compiled": ["yarn", "vitest", "packages/styles/tests/css-findings.test.ts", "--run", "--reporter=verbose"],
+        "validatorAndWorkflow": [
+            "node",
+            "--test",
+            "scripts/__tests__/validate-css.test.mjs",
+            ".github/workflows/__tests__/css-validation.contract.mjs"
+        ]
+    },
+    "themes": [
+        "sap_fiori_3",
+        "sap_fiori_3_dark",
+        "sap_fiori_3_hcb",
+        "sap_fiori_3_hcw",
+        "sap_horizon",
+        "sap_horizon_dark",
+        "sap_horizon_hcb",
+        "sap_horizon_hcw"
+    ],
+    "buttonMatrix": {
+        "variants": ["default", "emphasized", "attention", "negative", "positive", "transparent", "ghost"],
+        "compositions": ["regular", "split", "segmented"],
+        "densities": ["cozy", "compact"],
+        "directions": ["ltr", "inherited-rtl", "element-rtl"],
+        "classStates": ["default", "hover", "active", "toggled", "toggled-hover", "toggled-active", "disabled"],
+        "nativeStates": [
+            "hover",
+            "active",
+            "active with hover off",
+            "toggled-hover",
+            "toggled-active",
+            "toggled-active with hover off"
+        ],
+        "F02Boundary": "F11 candidate preservation carries the unchanged F02 defect; separate F02 magenta regression must turn GREEN after acknowledged implementation"
+    },
+    "mediaWrappers": {
+        "sap_fiori_3_light_dark": ["light", "dark"],
+        "sap_fiori_3_set": ["light", "dark", "high contrast white", "high contrast black"],
+        "sap_horizon_set": ["light", "dark", "high contrast white", "high contrast black"]
+    },
+    "findings": [
+        {
+            "id": "F01",
+            "source": ["packages/styles/src/bar.scss"],
+            "fixtureExport": "Header",
+            "expected": "var(--sapPageHeader_TextColor); discriminating rgb(11, 37, 73)",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F02",
+            "source": ["packages/styles/src/mixins/button/_button-types.scss"],
+            "fixtureExport": "IconAndText",
+            "expected": "selected lime rgb(0,255,0), active-with-hover-off magenta rgb(255,0,255); inner selected text/icon color",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F03",
+            "source": [
+                "packages/styles/src/mixins/_mixins.scss",
+                "packages/styles/src/slider.scss",
+                "packages/styles/src/timepicker.scss",
+                "packages/styles/src/upload-collection.scss"
+            ],
+            "fixtureExport": "Standard/Hours24Cozy",
+            "expected": "no pseudo chains; reset unchanged; dimensions/colors equal loaded endpoint and label tokens; Fiori endpoint size 0 is valid",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F04",
+            "source": ["packages/styles/src/tile.scss"],
+            "fixtureExport": "LinkTile",
+            "expected": "RTL pseudo transform matrix(1,0,0,1,16,-16); LTR matrix(1,0,0,1,-16,-16)",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F05",
+            "source": ["packages/styles/src/grid-list.scss"],
+            "fixtureExport": "More",
+            "expected": "active descendants rgb(11,37,73) under discriminating --sapList_Active_TextColor; restored normal",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F06",
+            "source": ["packages/styles/src/resizable-card-layout.scss"],
+            "fixtureExport": "ResizeCardHorizontalDirection/ResizeCardVerticalDirection",
+            "expected": "no ::content; 1px handles; ew-resize/ns-resize and retained rectangles",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F07",
+            "source": ["packages/styles/src/bar.scss"],
+            "fixtureExport": "FloatingFooter",
+            "expected": "actual Sass map top 1000; computed z-index 1000",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F08",
+            "source": ["packages/styles/src/grid-list.scss"],
+            "fixtureExport": "Group",
+            "expected": "--sapList_GroupHeaderTextColor; discriminating rgb(11,37,73)",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F09",
+            "source": ["packages/styles/src/layout-panel.scss"],
+            "fixtureExport": "Primary",
+            "expected": "--sapGroup_Title_FontSize on direct and nested headings; discriminating 23px",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F10",
+            "source": ["packages/styles/src/theming/common/object-status/_sap_horizon.scss"],
+            "fixtureExport": "Inverted",
+            "expected": "--sapFontSemiboldFamily in normal Horizon light/dark; HC uses separately retained override and is unaffected by this typo",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F11",
+            "source": [
+                "packages/styles/src/theming/common/button/_sap_fiori.scss",
+                "packages/styles/src/theming/common/button/_sap_horizon_hc.scss"
+            ],
+            "fixtureExport": "Styles/SplitMenuButton/SegmentedButton",
+            "expected": "frozen initial defaults; unchanged candidate computed border/background; scoped overrides rgb(11,37,73) and rgb(83,17,59)",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F12",
+            "source": ["packages/styles/src/info-label.scss"],
+            "fixtureExport": "ColorFlavors",
+            "expected": "default equals explicit accent 7 for text/background in each theme",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F13",
+            "source": [
+                "packages/styles/src/_message-view.scss",
+                "packages/styles/src/mixins/list/_list-message-view.scss",
+                "packages/styles/src/theming/common/notification/_sap_fiori.scss",
+                "packages/styles/src/theming/sap_fiori_3*.scss"
+            ],
+            "fixtureExport": "DetailsView/CozyMessagePopover/NotificationGroup/Standard",
+            "expected": "Eight accepted source removals; Fiori 400, preserved Horizon families/weights; four surfaces and ten media branches",
+            "acceptance": "Source RED acknowledged by 04-architect-validator-red-acknowledgment.md; stage-5 browser GREEN pending"
+        },
+        {
+            "id": "F14",
+            "source": ["packages/styles/src/theming/common/avatar/_common.scss"],
+            "fixtureExport": "Interactive/GroupTypeInteractionStates",
+            "expected": "--sapAvatar_6_Hover_Background default; accent/special/consumer precedence and cleanup",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        },
+        {
+            "id": "F15",
+            "source": ["packages/styles/src/theming/common/button/_sap_fiori.scss"],
+            "fixtureExport": "SplitMenuButton",
+            "expected": "margin positive SAP emphasized border width in Fiori light/dark; existing negative sign retained in HC; cozy/compact and direction geometry",
+            "acceptance": "requires verified RED and ARCHITECT acknowledgment"
+        }
+    ],
+    "notRun": [
+        "validator behavior until runnable stage 4 interface",
+        "production artifact/source validation command",
+        "hosted PR CI",
+        "release dispatch",
+        "implementation GREEN",
+        "fix-removal mutation",
+        "SENTINEL final QA",
+        "PRISM final review"
+    ]
+}

@@ -119,11 +119,6 @@ $block: #{$fd-namespace}-resizable-card-layout;
       cursor: ew-resize;
     }
 
-    &--vertical::content {
-      content: "";
-      position: absolute;
-    }
-
     &--horizontal {
       // subtract resize-corner icon font-size/2
       z-index: $fd-resize-handle-index;

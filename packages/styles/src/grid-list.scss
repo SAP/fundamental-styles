@@ -234,7 +234,7 @@ $fd-grid-list-highlight: (
 
     height: 2rem;
     margin-block-start: 0.75rem;
-    color: var(--sapList_GroupHeaderTextColo);
+    color: var(--sapList_GroupHeaderTextColor);
     font-size: var(--sapFontHeader5Size);
     font-weight: bold;
     line-height: 2rem;
@@ -281,8 +281,8 @@ $fd-grid-list-highlight: (
     @include fd-active() {
       background-color: $fd-grid-list-item-active-background-color;
 
-      &-title,
-      &-description {
+      .#{$block}__more-title,
+      .#{$block}__more-description {
         color: $fd-grid-list-active-text-color;
       }
     }
