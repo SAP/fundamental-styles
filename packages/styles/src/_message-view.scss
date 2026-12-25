@@ -4,6 +4,17 @@
 
 $block: #{$fd-namespace}-message-view;
 
+:is(.#{$fd-namespace}-dialog, .#{$fd-namespace}-popover__body):has(.#{$block}) {
+  .#{$fd-namespace}-segmented-button .#{$fd-namespace}-object-status {
+    // Keep semantic icon colors instead of inheriting the pressed button color.
+    --fdElementIconColor: initial;
+
+    .#{$fd-namespace}-object-status__icon {
+      color: var(--fdObjectStatus_Icon_Color);
+    }
+  }
+}
+
 .#{$block} {
   @include fd-reset();
 
@@ -27,25 +38,26 @@ $block: #{$fd-namespace}-message-view;
     display: none;
     position: absolute;
     inset: 0;
-    padding-block: 1rem;
-    padding-inline: 3.5rem 1rem;
+    padding: 1rem;
 
     &-title {
       @include fd-reset();
 
       font-family: var(--sapFontHeaderFamily);
       font-size: var(--sapFontHeader5Size);
-      font-weight: var(--sapFontHeaderWeight);
+      font-weight: normal;
       color: var(--sapGroup_TitleTextColor);
       margin-block-end: 1rem;
       white-space: normal;
-      display: block;
+      display: flex;
+      align-items: baseline;
       margin-inline-start: 0;
 
       .#{$block}__icon {
+        flex: 0 0 1rem;
         font-size: 1rem;
         margin-block: 0;
-        margin-inline: -2rem 0.5rem;
+        margin-inline: 0.5rem 1rem;
       }
     }
 
@@ -57,8 +69,13 @@ $block: #{$fd-namespace}-message-view;
       line-height: 1.4;
       color: var(--sapTextColor);
       margin-block-end: 1rem;
+      margin-inline-start: 2.5rem;
       white-space: normal;
       display: block;
+    }
+
+    > .#{$fd-namespace}-link {
+      margin-inline-start: 2.5rem;
     }
 
     &--visible {

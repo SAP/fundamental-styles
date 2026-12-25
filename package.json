@@ -74,7 +74,10 @@
         "generate:accessibility": "node scripts/generate-accessibility.js && node scripts/merge-accessibility.js",
         "generate:design-tokens": "node scripts/generate-design-tokens.js",
         "test:ai-docs": "node scripts/test-ai-documentation.js",
-        "validate:docs": "node scripts/validate-docs.js"
+        "validate:docs": "node scripts/validate-docs.js",
+        "validate:css": "node scripts/validate-css.mjs --mode source && node scripts/validate-css.mjs --mode artifacts",
+        "test:css:validator": "node --test scripts/__tests__/validate-css.test.mjs",
+        "test:css:compiled": "vitest packages/styles/tests/css-findings.test.ts packages/workspace-plugins/tests/css-module.test.ts --run --reporter=verbose"
     },
     "repository": {
         "type": "git",
@@ -112,6 +115,7 @@
         "@types/react-dom": "19.3.0",
         "@typescript-eslint/eslint-plugin": "8.71.0",
         "@typescript-eslint/parser": "8.71.0",
+        "acorn": "8.18.0",
         "ajv": "^8.20.0",
         "ajv-formats": "^3.0.1",
         "autoprefixer": "10.4.21",
@@ -137,6 +141,7 @@
         "husky": "7.0.4",
         "jsonc-eslint-parser": "2.1.0",
         "lerna": "8.2.1",
+        "lightningcss": "1.33.0",
         "lint-staged": "12.4.2",
         "lodash": "4.18.1",
         "markdown-to-jsx": "7.1.2",
@@ -147,6 +152,7 @@
         "postcss-import": "14.1.0",
         "postcss-normalize-charset": "4.0.1",
         "postcss-scss": "4.0.9",
+        "postcss-value-parser": "4.2.0",
         "prettier": "^3.2.5",
         "react": "19.3.0",
         "react-dom": "19.3.0",

@@ -33,7 +33,9 @@
 
   /** Menu */
   --fdButton_Menu_Offset: calc(var(--sapButton_BorderWidth) * -1);
-  --fdButton_Menu_Emphasized_Margin: var(--fdButton_Emphasized_Border_Width);
+
+  // Preserve the established zero gap between emphasized split buttons.
+  --fdButton_Menu_Emphasized_Margin: 0;
   --fdButton_Menu_Border_Radius: var(--sapElement_BorderCornerRadius);
   --fdButton_Menu_Separator_Display: none;
   --fdButton_Menu_Transparent_Separator_Height: 100%;
@@ -77,6 +79,7 @@
   --fdButton_Nested_Border_Radius_Focus: 0.75rem;
 
   /** Button Split */
-  --fdButton_Split_Border_Color: var(--FdButtonBorderColor);
-  --fdButton_Split_Background_Color: var(--FdButtonBackgroundColor);
+  // initial leaves these root defaults unset so button-local var() fallbacks apply.
+  --fdButton_Split_Border_Color: initial;
+  --fdButton_Split_Background_Color: initial;
 }
