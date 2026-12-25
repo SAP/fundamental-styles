@@ -41,7 +41,9 @@ $fd-layout-panel-element-border: solid 0.0625rem var(--sapGroup_TitleBorderColor
     flex: 1;
     margin-block-end: 0;
     color: var(--sapGroup_TitleTextColor);
-    font-size: var(--sapGroup_Title_FontSize);
+
+    // Preserve the existing title size; nested headings retain their explicit token.
+    font-size: inherit;
 
     /*
       The code below is to ensure that the color and the font-size are the same for all headings

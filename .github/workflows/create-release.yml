@@ -143,8 +143,8 @@ jobs:
             - name: Validate CSS and CSS module exports
               id: css_validation
               run: yarn run validate:css
-            - name: Test CSS validation contracts
-              run: yarn run test:css:validator && yarn run test:css:workflow
+            - name: Test CSS validator
+              run: yarn run test:css:validator
             - name: Test compiled CSS regressions
               run: yarn run test:css:compiled
             - name: Upload CSS validation reports

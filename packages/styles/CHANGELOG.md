@@ -3,12 +3,6 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-## Unreleased
-
-### Bug Fixes
-
-* Preserve CSS escapes in the `cssSource` exported by `dist/js/*.mjs` modules. Icon `content` values such as `\e000` now retain their backslash, restoring glyphs for consumers of the JavaScript CSS exports. Backticks and literal `${…}` text are also preserved.
-
 ## [0.42.4-rc.10](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.9...v0.42.4-rc.10) (2026-12-23)
 
 **Note:** Version bump only for package fundamental-styles

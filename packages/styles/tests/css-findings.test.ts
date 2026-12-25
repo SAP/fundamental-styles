@@ -4,6 +4,7 @@ import { compile, compileString } from 'sass';
 import postcss, { type Root } from 'postcss';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { JSDOM } from 'jsdom';
 
 const source = resolve('packages/styles/src');
 const options = { loadPaths: [source, resolve('node_modules')] };
@@ -39,14 +40,10 @@ describe('css-validation compiled finding contracts', () => {
         it('F01 valid header token in ' + file, () => {
             expect(last(file, '.fd-bar--header', '--fdBar_Element_Text_Color')).toBe('var(--sapPageHeader_TextColor)');
         });
-        it('F07 numeric map value in ' + file, () => {
-            const probe = compileString(
-                '@use "sass:map"; @import "new-settings"; .probe { z-index: map.get($fd-z-index-levels, "top"); }',
-                options
-            ).css;
-            const value = /z-index: (\d+)/.exec(probe)?.[1];
-            expect(value).toBeDefined();
-            expect(last(file, '.fd-bar--floating-footer', '--fdBar_Z_Index')).toBe(value);
+        it('F07 preserves automatic floating-footer stacking in ' + file, () => {
+            expect(last(file, '.fd-bar--floating-footer', '--fdBar_Z_Index')).toBe('auto');
+            expect(last(file, '.fd-bar', '--fdBar_Z_Index')).toBe('1');
+            expect(last(file, '.fd-bar', 'z-index')).toBe('var(--fdBar_Z_Index)');
         });
     }
     const variants = ['', '--emphasized', '--attention', '--negative', '--positive', '--transparent', '--ghost'];
@@ -54,7 +51,14 @@ describe('css-validation compiled finding contracts', () => {
         it('F02 toggled-active border and inner colors ' + (variant || 'default'), () => {
             const selector = '.fd-button' + variant + '.fd-button--toggled.is-active';
             const border = last('button.scss', selector, '--fdButtonBorderColor');
-            expect(border).toMatch(/^var\(--fdButtonPrioritizedBorderColor,/);
+            expect(border).toMatch(/^var\(--fdButtonToggledActivePrioritizedBorderColor,/);
+            expect(
+                last(
+                    'button.scss',
+                    '.fd-button' + variant + '.fd-button--toggled[aria-selected=true]',
+                    '--fdButtonBorderColor'
+                )
+            ).toMatch(/^var\(--fdButtonToggledActivePrioritizedBorderColor,/);
             expect(last('button.scss', selector, '--fdElementTextColor')).toBe(
                 last('button.scss', selector, '--fdButtonColor')
             );
@@ -137,15 +141,16 @@ describe('css-validation compiled finding contracts', () => {
             'var(--sapList_GroupHeaderTextColor)'
         );
     });
-    it('F09 direct layout title uses same size token as nested headings', () => {
-        expect(last('layout-panel.scss', '.fd-layout-panel .fd-layout-panel__title', 'font-size')).toBe(
+    it('F09 direct layout title preserves inherited size while nested headings retain their token', () => {
+        expect(last('layout-panel.scss', '.fd-layout-panel .fd-layout-panel__title', 'font-size')).toBe('inherit');
+        expect(last('layout-panel.scss', '.fd-layout-panel .fd-layout-panel__title h5', 'font-size')).toBe(
             'var(--sapGroup_Title_FontSize)'
         );
     });
-    for (const theme of horizon.slice(0, 2)) {
-        it('F10 inverted large status family ' + theme, () => {
+    for (const theme of horizon) {
+        it('F10 inverted large status uses the specified duplex semibold family ' + theme, () => {
             expect(last('theming/' + theme + '.scss', ':root', '--fdObjectStatus_Inverted_Large_Font_Family')).toBe(
-                'var(--sapFontSemiboldFamily)'
+                'var(--sapFontSemiboldDuplexFamily)'
             );
         });
     }
@@ -210,5 +215,117 @@ describe('css-validation compiled finding contracts', () => {
                 );
             }
         );
+    }
+});
+
+describe('Object List title typography', () => {
+    it('uses the theme family with the existing generic family as fallback', () => {
+        expect(
+            last('object-list.scss', '.fd-object-list__object-identifier .fd-object-identifier__title', 'font-family')
+        ).toBe('var(--fdObject_List_Title_Font_Family, var(--sapFontFamily))');
+    });
+    for (const theme of horizon) {
+        it('uses duplex semibold without additional bolding in ' + theme, () => {
+            const file = 'theming/' + theme + '.scss';
+            expect(last(file, ':root', '--fdObject_List_Title_Font_Weight')).toBe('normal');
+            expect(last(file, ':root', '--fdObject_List_Title_Font_Family')).toBe('var(--sapFontSemiboldDuplexFamily)');
+            expect(last(file, ':root', '--fdObject_List_Title_Font_Size')).toBe('var(--sapFontHeader5Size)');
+        });
+    }
+    for (const theme of fiori) {
+        it('CONTROL preserves the generic family and existing size in ' + theme, () => {
+            const file = 'theming/' + theme + '.scss';
+            expect(declarations(file, ':root', '--fdObject_List_Title_Font_Family')).toEqual([]);
+            expect(last(file, ':root', '--fdObject_List_Title_Font_Weight')).toBe('normal');
+            expect(last(file, ':root', '--fdObject_List_Title_Font_Size')).toBe('var(--sapFontHeader4Size)');
+        });
+    }
+});
+
+describe('Message View visual specification', () => {
+    it('uses the existing item-height variable for both densities', () => {
+        expect(last('list.scss', '.fd-list--message-view', '--fdList_Item_Height')).toBe('2.75rem');
+        expect(last('list.scss', '.fd-list--message-view', '--fdList_Message_View_Item_Byline_Height')).toBe(
+            '3.325rem'
+        );
+        expect(
+            last('list.scss', '[class*=-compact] .fd-list--message-view:not([class*=-cozy])', '--fdList_Item_Height')
+        ).toBe('2rem');
+        expect(
+            last(
+                'list.scss',
+                '[class*=-compact] .fd-list--message-view:not([class*=-cozy])',
+                '--fdList_Message_View_Item_Byline_Height'
+            )
+        ).toBe('3.25rem');
+    });
+    it('sizes regular rows while allowing wrapped rows to grow', () => {
+        expect(last('list.scss', '.fd-list--message-view .fd-list__item', 'height')).toBe('var(--fdList_Item_Height)');
+        expect(last('list.scss', '.fd-list--message-view .fd-list__link', 'height')).toBe('100%');
+        expect(last('list.scss', '.fd-list--message-view.fd-list--wrap .fd-list__item', 'height')).toBe('auto');
+        expect(last('list.scss', '.fd-list--message-view.fd-list--wrap .fd-list__item', 'min-height')).toBe(
+            'var(--fdList_Item_Height)'
+        );
+    });
+    it('centers icons in the specified rem column', () => {
+        expect(last('list.scss', '.fd-list--message-view .fd-list__icon', 'display')).toBe('flex');
+        expect(last('list.scss', '.fd-list--message-view .fd-list__icon', 'flex')).toBe('0 0 3rem');
+        expect(last('list.scss', '.fd-list--message-view .fd-list__icon', 'justify-content')).toBe('center');
+        expect(
+            last('list.scss', '.fd-list--message-view .fd-list__icon .fd-object-status__icon', 'margin-inline-start')
+        ).toBe('0');
+    });
+    it('preserves semantic filter icon colors in Message View containers', () => {
+        expect(
+            last(
+                'message-popover.scss',
+                ':is(.fd-dialog, .fd-popover__body):has(.fd-message-view) .fd-segmented-button .fd-object-status',
+                '--fdElementIconColor'
+            )
+        ).toBe('initial');
+        expect(
+            last(
+                'message-popover.scss',
+                ':is(.fd-dialog, .fd-popover__body):has(.fd-message-view) .fd-segmented-button .fd-object-status .fd-object-status__icon',
+                'color'
+            )
+        ).toBe('var(--fdObjectStatus_Icon_Color)');
+    });
+    it('sizes Message View arrows without changing ordinary list arrows', () => {
+        expect(last('list.scss', '.fd-list--message-view .fd-list__link::after', 'min-width')).toBe('3rem');
+        expect(last('list.scss', '.fd-list--navigation-indication .fd-list__link::after', 'min-width')).toBe('2.5rem');
+    });
+    it('aligns detail text and its icon inside the specified outer padding', () => {
+        expect(last('message-popover.scss', '.fd-message-view__details', 'padding')).toBe('1rem');
+        expect(last('message-popover.scss', '.fd-message-view__details-title', 'display')).toBe('flex');
+        expect(
+            last('message-popover.scss', '.fd-message-view__details-title .fd-message-view__icon', 'margin-inline')
+        ).toBe('0.5rem 1rem');
+        expect(last('message-popover.scss', '.fd-message-view__details-description', 'margin-inline-start')).toBe(
+            '2.5rem'
+        );
+        expect(last('message-popover.scss', '.fd-message-view__details > .fd-link', 'margin-inline-start')).toBe(
+            '2.5rem'
+        );
+    });
+    for (const story of ['cozy-message-popover', 'details-view']) {
+        it('uses informative semantics for information icons in ' + story, () => {
+            const markup = readFileSync(
+                resolve('packages/styles/stories/Components/message-popover', story + '.example.html'),
+                'utf8'
+            );
+            const dom = new JSDOM(markup);
+            const icons = [
+                ...dom.window.document.querySelectorAll(
+                    '.fd-list--message-view .sap-icon--message-information, .fd-segmented-button .sap-icon--message-information'
+                )
+            ];
+            expect(icons.length).toBeGreaterThan(0);
+            for (const icon of icons)
+                expect(icon.closest('.fd-object-status')?.classList.contains('fd-object-status--informative')).toBe(
+                    true
+                );
+            dom.window.close();
+        });
     }
 });

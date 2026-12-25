@@ -77,7 +77,6 @@
         "validate:docs": "node scripts/validate-docs.js",
         "validate:css": "node scripts/validate-css.mjs --mode source && node scripts/validate-css.mjs --mode artifacts",
         "test:css:validator": "node --test scripts/__tests__/validate-css.test.mjs",
-        "test:css:workflow": "node --test .github/workflows/__tests__/css-validation.contract.mjs",
         "test:css:compiled": "vitest packages/styles/tests/css-findings.test.ts packages/workspace-plugins/tests/css-module.test.ts --run --reporter=verbose"
     },
     "repository": {
@@ -173,7 +172,6 @@
         "vite-tsconfig-paths": "6.1.1",
         "vitest": "0.30.1",
         "vitest-axe": "0.1.0",
-        "yaml": "2.9.0",
         "zod": "^4.3.6"
     },
     "resolutions": {

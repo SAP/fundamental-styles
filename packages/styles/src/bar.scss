@@ -146,7 +146,9 @@ $floating-footer: #{$fd-namespace}-bar--floating-footer;
 
   &--floating-footer {
     --fdBar_Shadow: var(--sapContent_Shadow1);
-    --fdBar_Z_Index: #{map.get($fd-z-index-levels, "top")};
+
+    // Preserve automatic stacking so modal backdrops block footer actions.
+    --fdBar_Z_Index: #{map.get($fd-z-index-levels, "default")};
     --fdBar_Background: var(--sapPageFooter_Background);
     --fdBar_Element_Text_Color: var(--sapPageFooter_TextColor);
     --fdBar_Border_Radius: var(--sapElement_BorderCornerRadius);

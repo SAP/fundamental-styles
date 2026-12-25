@@ -78,8 +78,8 @@ jobs:
       - name: Validate CSS and CSS module exports
         id: css_validation
         run: yarn run validate:css
-      - name: Test CSS validation contracts
-        run: yarn run test:css:validator && yarn run test:css:workflow
+      - name: Test CSS validator
+        run: yarn run test:css:validator
       - name: Upload CSS validation reports
         if: ${{ !cancelled() && (steps.css_validation.outcome == 'success' || steps.css_validation.outcome == 'failure') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

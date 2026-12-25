@@ -108,7 +108,7 @@ npm install fundamental-styles
                                 <span class="fd-button__text">1</span>
                             </button>
                             <button aria-label="Pool" class="fd-button" aria-pressed="false">
-                                <span class="fd-object-status fd-object-status--neutral">
+                                <span class="fd-object-status fd-object-status--informative">
                                     <i class="fd-button__icon fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
                                 </span>
                                 <span class="fd-button__text">1</span>
@@ -184,7 +184,7 @@ npm install fundamental-styles
                         </li>
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
-                                <span class="fd-object-status fd-object-status--neutral fd-list__icon">
+                                <span class="fd-object-status fd-object-status--informative fd-list__icon">
                                     <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
                                 </span>
                                 <span class="fd-list__content">
@@ -312,7 +312,7 @@ Key CSS variables used by this component:
                                 <span class="fd-button__text">1</span>
                             </button>
                             <button aria-label="Pool" class="fd-button" aria-pressed="false">
-                                <span class="fd-object-status fd-object-status--neutral">
+                                <span class="fd-object-status fd-object-status--informative">
                                     <i class="fd-button__icon fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
                                 </span>
                                 <span class="fd-button__text">1</span>
@@ -388,7 +388,7 @@ Key CSS variables used by this component:
                         </li>
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
-                                <span class="fd-object-status fd-object-status--neutral fd-list__icon">
+                                <span class="fd-object-status fd-object-status--informative fd-list__icon">
                                     <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
                                 </span>
                                 <span class="fd-list__content">
@@ -507,7 +507,7 @@ Key CSS variables used by this component:
                         </li>
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
-                                <span class="fd-object-status fd-object-status--neutral fd-list__icon">
+                                <span class="fd-object-status fd-object-status--informative fd-list__icon">
                                     <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
                                 </span>
                                 <span class="fd-list__content">

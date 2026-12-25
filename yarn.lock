@@ -9459,7 +9459,6 @@ __metadata:
     vite-tsconfig-paths: "npm:6.1.1"
     vitest: "npm:0.30.1"
     vitest-axe: "npm:0.1.0"
-    yaml: "npm:2.9.0"
     zod: "npm:^4.3.6"
   languageName: unknown
   linkType: soft

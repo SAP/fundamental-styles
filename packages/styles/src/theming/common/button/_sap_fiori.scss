@@ -79,7 +79,7 @@
   --fdButton_Nested_Border_Radius_Focus: 0.75rem;
 
   /** Button Split */
-  // Root aliases cannot resolve button-local colors; initial keeps the mixin fallbacks.
+  // initial leaves these root defaults unset so button-local var() fallbacks apply.
   --fdButton_Split_Border_Color: initial;
   --fdButton_Split_Background_Color: initial;
 }

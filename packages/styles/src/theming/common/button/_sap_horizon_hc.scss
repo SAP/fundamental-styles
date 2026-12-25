@@ -10,7 +10,7 @@
   --fdButton_Menu_Transparent_Separator_Display: none;
   --fdButton_Menu_Transparent_Border_Color: var(--sapButton_BorderColor);
 
-  // initial blocks Horizon's inherited transparent border and preserves button fallbacks.
+  // initial clears the imported transparent split-border default so button-local fallbacks apply.
   --fdButton_Split_Border_Color: initial;
   --fdButtonPrioritizedBackgroundColor: initial;
   --fdButton_Menu_Default_Shadow_Color: transparent;
