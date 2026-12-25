@@ -10,7 +10,6 @@ import { storybookPackages } from '../projects.js';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'node:module';
-import { cssValidationFixtures } from '../tests/css/storybook-fixtures.mjs';
 
 type StorybookIndexer = Extract<
     NonNullable<StorybookConfig['experimental_indexers']>,
@@ -52,26 +51,9 @@ const storybookAddons = [
     ...(process.env.STORYBOOK_ENV === "docs" ? [] : [getAbsolutePath("@chromatic-com/storybook")])
 ];
 const config: StorybookConfig = {
-    // Storybook's inspection overlay serializes style attributes during pointer interaction.
-    ...(process.env.CSS_VALIDATION === 'true' ? { features: { highlight: false } } : {}),
     stories: ['../stories/docs/introduction.stories.ts', '../stories/docs/compact-docs.stories.ts', '../stories/docs/skills.stories.ts', `../packages/@${includedPackages}/**/*.@${includedStories}.@(ts|tsx|js|jsx)`, `../stories/**/*.@${includedStories}.@(ts|tsx|js|jsx)`],
     staticDirs: staticDirs,
     addons: storybookAddons,
-    ...(process.env.CSS_VALIDATION === 'true' ? {
-        previewAnnotations: (entries: string[]) => {
-            const target = require.resolve('@storybook/addon-a11y/preview');
-            let replaced = false;
-            const annotations = entries.map((entry) => {
-                // Storybook 11 also supplies resolved addon entries at runtime.
-                const path = typeof entry === 'string' ? entry : (entry as { absolute: string }).absolute;
-                if (require.resolve(path) !== target) return entry;
-                replaced = true;
-                return resolve(__dirname, '../tests/css/a11y-preview.ts');
-            });
-            if (!replaced) throw new Error('CSS validation could not locate the a11y preview annotation: ' + entries.join(', '));
-            return annotations;
-        }
-    } : {}),
 
     storySorts: [(a, b) => {
         const introductionName = 'Introduction';
@@ -119,7 +101,6 @@ const config: StorybookConfig = {
 
     async viteFinal(config) {
         return mergeConfig(config, {
-            plugins: process.env.CSS_VALIDATION === 'true' ? [cssValidationFixtures()] : [],
             base: process.env.STORYBOOK_BASE_HREF,
             resolve: {
                 alias: {

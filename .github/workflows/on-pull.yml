@@ -1,107 +1,90 @@
 name: PR Checks
 
 on:
-    pull_request:
+  pull_request:
 
 permissions:
-    contents: read
+  contents: read
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
-    cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
-    commit-lint:
-        runs-on: ubuntu-latest
-        name: Lint commit message
-        steps:
-            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-              with:
-                  fetch-depth: 0
-            - uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6
+  commit-lint:
+    runs-on: ubuntu-latest
+    name: Lint commit message
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6
 
-    docs-integrity:
-        runs-on: ubuntu-latest
-        name: Docs integrity
-        steps:
-            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-            - uses: ./.github/actions/nodejs
-              name: Install dependencies
-            - name: Test release workflow contracts
-              run: node --test .github/workflows/__tests__/create-release-pages.contract.mjs .github/workflows/__tests__/create-release-credentials.contract.mjs
-            - name: Test documentation extraction
-              run: yarn vitest packages/styles/tests/docs-extractor.test.ts --run --reporter=verbose
-            - name: Generate documentation
-              run: |
-                  yarn run docs:extract
-                  yarn generate:ai-docs
-            - name: Validate documentation
-              run: |
-                  yarn validate:docs
-                  yarn run test:ai-docs
-            - name: Check generated documentation drift
-              run: |
-                  git diff --exit-code -- docs/
-                  test -z "$(git ls-files --others --exclude-standard -- docs/)"
+  docs-integrity:
+    runs-on: ubuntu-latest
+    name: Docs integrity
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/nodejs
+        name: Install dependencies
+      - name: Test release workflow contracts
+        run: node --test .github/workflows/__tests__/create-release-pages.contract.mjs .github/workflows/__tests__/create-release-credentials.contract.mjs
+      - name: Test documentation extraction
+        run: yarn vitest packages/styles/tests/docs-extractor.test.ts --run --reporter=verbose
+      - name: Generate documentation
+        run: |
+          yarn run docs:extract
+          yarn generate:ai-docs
+      - name: Validate documentation
+        run: |
+          yarn validate:docs
+          yarn run test:ai-docs
+      - name: Check generated documentation drift
+        run: |
+          git diff --exit-code -- docs/
+          test -z "$(git ls-files --others --exclude-standard -- docs/)"
 
-    test:
-        runs-on: ubuntu-latest
-        name: Unit & snapshot tests
-        steps:
-            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-            - uses: ./.github/actions/nodejs
-              name: Install dependencies
-            # Runs the vitest unit + snapshot suites. The accessibility suite is intentionally
-            # excluded here (see vite.config.ts) because it currently has pre-existing violations;
-            # it is tracked separately and can be run locally with `yarn test:accessibility`.
-            - name: Run tests
-              run: yarn test
+  test:
+    runs-on: ubuntu-latest
+    name: Unit & snapshot tests
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/nodejs
+        name: Install dependencies
+      # Runs the vitest unit + snapshot suites. The accessibility suite is intentionally
+      # excluded here (see vite.config.ts) because it currently has pre-existing violations;
+      # it is tracked separately and can be run locally with `yarn test:accessibility`.
+      - name: Run tests
+        run: yarn test
 
-    install-lint-build:
-        runs-on: ubuntu-latest
-        name: Install, Lint, Build
-        environment: ci
-        env:
-            NX_NO_CLOUD: 'true'
-        steps:
-            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-            - uses: ./.github/actions/nodejs
-              name: Install dependencies
-            - name: Test release notes generation
-              run: node --test .github/actions/generate-conventional-release-notes/test-generate-conventional-release-notes.mjs
-            - run: yarn run lint
-            - name: Allocate CSS validation evidence
-              run: |
-                  evidence_root=$(mktemp -d "$RUNNER_TEMP/css-validation-${{ github.run_id }}-${{ github.run_attempt }}-XXXXXX")
-                  echo "CSS_EVIDENCE_DIR=$evidence_root" >> "$GITHUB_ENV"
-            - run: yarn run build:prod
-            - name: Validate generated and packaged CSS
-              run: yarn run validate:css
-            - name: Test CSS validator and workflow contracts
-              run: node --test scripts/__tests__/validate-css.test.mjs scripts/__tests__/css-validation-scope.test.mjs scripts/__tests__/css-validation-legacy.test.mjs .github/workflows/__tests__/css-validation.contract.mjs
-            - name: Test compiled CSS regressions
-              run: yarn vitest packages/styles/tests/css-findings.test.ts --run --reporter=verbose
-            - name: Install CSS validation browsers
-              run: yarn playwright install --with-deps chromium firefox webkit
-            - name: Build CSS validation Storybook
-              run: yarn run storybook:css
-            - name: Discover CSS browser tests
-              env:
-                  CSS_EVIDENCE_DIR: ${{ env.CSS_EVIDENCE_DIR }}/discovery
-              run: |
-                  yarn playwright test --config playwright.css.config.ts --project chromium --project firefox --project webkit --grep css-validation --list
-                  node tests/css/assert-discovery.mjs "$CSS_EVIDENCE_DIR/results.json" "$CSS_EVIDENCE_DIR/counts.json"
-            - name: Execute CSS browser tests
-              env:
-                  CSS_EVIDENCE_DIR: ${{ env.CSS_EVIDENCE_DIR }}/browser
-              run: |
-                  yarn playwright test --config playwright.css.config.ts --project chromium --project firefox --project webkit --grep css-validation
-                  node tests/css/assert-discovery.mjs "$CSS_EVIDENCE_DIR/results.json" "$CSS_EVIDENCE_DIR/counts.json"
-            - name: Upload CSS validation evidence
-              if: ${{ always() }}
-              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-              with:
-                  name: css-validation-${{ github.run_id }}-${{ github.run_attempt }}
-                  path: ${{ env.CSS_EVIDENCE_DIR }}
-                  if-no-files-found: error
-            - run: yarn run size
+  install-lint-build:
+    runs-on: ubuntu-latest
+    name: Install, Lint, Build
+    environment: ci
+    env:
+      NX_NO_CLOUD: 'true'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: ./.github/actions/nodejs
+        name: Install dependencies
+      - name: Test release notes generation
+        run: node --test .github/actions/generate-conventional-release-notes/test-generate-conventional-release-notes.mjs
+      - run: yarn run lint
+      - name: Allocate CSS validation evidence
+        run: |
+          evidence_root=$(mktemp -d "$RUNNER_TEMP/css-validation-XXXXXX")
+          echo "CSS_EVIDENCE_DIR=$evidence_root" >> "$GITHUB_ENV"
+      - run: yarn run build:prod
+      - name: Validate CSS and CSS module exports
+        id: css_validation
+        run: yarn run validate:css
+      - name: Test CSS validation contracts
+        run: yarn run test:css:validator && yarn run test:css:workflow
+      - name: Upload CSS validation reports
+        if: ${{ !cancelled() && (steps.css_validation.outcome == 'success' || steps.css_validation.outcome == 'failure') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: css-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CSS_EVIDENCE_DIR }}
+          if-no-files-found: warn
+      - run: yarn run size

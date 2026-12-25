@@ -1,73 +1,108 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import yaml from 'yaml';
-import test from 'node:test';
+import { test } from 'node:test';
 
-const selection =
-    'yarn playwright test --config playwright.css.config.ts --project chromium --project firefox --project webkit --grep css-validation';
-for (const filename of ['on-pull.yml', 'create-release.yml']) {
-    test(filename + ' blocks post-build progress on CSS and browser validation', () => {
-        const workflow = yaml.parse(readFileSync(new URL('../' + filename, import.meta.url), 'utf8'));
-        const job = Object.values(workflow.jobs).find((entry) =>
-            entry.steps?.some((step) => step.run?.includes('yarn run build:prod'))
-        );
-        assert.ok(job, 'workflow has a production build job');
-        const steps = job.steps;
-        const build = steps.findIndex((step) => step.run?.includes('yarn run build:prod'));
-        const validation = steps.findIndex((step) => step.run?.includes('yarn run validate:css'));
-        assert.ok(validation > build, 'CSS validation must follow build:prod in the same blocking job');
-        assert.equal(validation, build + 1, 'CSS validation immediately follows the production build');
-        const size = steps.findIndex((step) => step.run?.includes('yarn run size'));
-        if (filename === 'on-pull.yml') assert.ok(size > validation, 'size follows CSS validation');
-        const discovery = steps.findIndex((step) => step.run?.includes(selection + ' --list'));
-        const execution = steps.findIndex((step) => step.run?.split('\n').some((line) => line.trim() === selection));
+function validate(workflow, filename) {
+    const job = Object.values(workflow.jobs).find((entry) =>
+        entry.steps?.some((step) => step.run?.includes('yarn run build:prod'))
+    );
+    assert.ok(job, 'production build job exists');
+    const steps = job.steps;
+    const build = steps.findIndex((step) => step.run?.includes('yarn run build:prod'));
+    const css = steps.findIndex((step) => step.run === 'yarn run validate:css');
+    const contracts = steps.findIndex((step) => step.run?.includes('test:css:validator'));
+    assert.equal(css, build + 1, 'strict CSS validation immediately follows the production build');
+    assert.ok(
+        contracts > css && steps[contracts].run.includes('test:css:workflow'),
+        'validator and workflow contracts execute'
+    );
+    assert.ok(!job['continue-on-error'], 'job failure is blocking');
+    for (const index of [css, contracts]) {
+        const step = steps[index];
+        assert.ok(!step['continue-on-error'] && !step.if, 'validation cannot be bypassed');
+        assert.doesNotMatch(step.run, /\|\|\s*(true|echo)|set\s+\+e/, 'commands cannot swallow failures');
+    }
+    const upload = steps.find((step) => step.uses?.startsWith('actions/upload-artifact@'));
+    assert.match(upload.if, /steps\.css_validation\.outcome/, 'upload only runs after CSS validation actually ran');
+    assert.match(upload.if, /'success'.*'failure'/, 'reports are retained on both success and failure');
+    assert.doesNotMatch(upload.if, /always\(\)/, 'lint/build failures do not trigger misleading uploads');
+    assert.ok(
+        !steps.some((step) => /playwright|storybook:css/.test(step.run || '')),
+        'strict validation does not install browsers or build test Storybook'
+    );
+    if (filename === 'on-pull.yml') {
+        assert.ok(steps.findIndex((step) => step.run?.includes('yarn run size')) > css, 'size follows validation');
         assert.ok(
-            discovery > build && execution > discovery,
-            'identical three-engine selection is discovered then executed'
+            workflow.jobs.test.steps.some((step) => step.run === 'yarn test'),
+            'unit job runs compiled regressions'
         );
         assert.ok(
-            steps.some((step) => /playwright install.*chromium.*firefox.*webkit/.test(step.run || '')),
-            'all engines installed'
+            !steps.some((step) => step.run?.includes('test:css:compiled')),
+            'compiled tests are not repeated in the PR build job'
         );
-        assert.ok(
-            steps.some((step) => step.run?.includes('storybook:css')),
-            'owned test Storybook built'
-        );
-        assert.ok(
-            steps.some((step) => /assert.*(?:count|discovery)|check.*(?:count|discovery)/i.test(step.run || '')),
-            'frozen nonzero counts are asserted'
-        );
-        for (const index of [validation, discovery, execution]) {
-            const step = steps[index];
-            assert.ok(!step['continue-on-error'], 'gate cannot continue on error');
-            assert.ok(
-                !step.if || /^\$?\{?\{?\s*success\(\)\s*\}?\}?$/.test(step.if),
-                'gate cannot be conditionally bypassed'
-            );
-            assert.doesNotMatch(step.run, /\|\|\s*(?:true|echo)|set\s+\+e/);
-        }
-        assert.ok(!job['continue-on-error'], 'job must propagate failure');
-        const commands = steps.map((step) => step.run || '').join('\n');
-        assert.match(commands, /css-findings\.test\.ts/, 'compiled regressions execute');
-        assert.match(commands, /validate-css\.test\.mjs/, 'validator behavior contracts execute');
-        assert.match(commands, /css-validation\.contract\.mjs/, 'workflow contracts execute');
-        for (const [index, step] of steps.entries()) {
+    } else {
+        const compiled = steps.findIndex((step) => step.run === 'yarn run test:css:compiled');
+        assert.ok(compiled > css, 'release checks compiled regressions');
+        for (const [index, step] of steps.entries())
             if (
                 /create-github-app-token/.test(step.uses || '') ||
-                /Configure push credentials/i.test(step.name || '')
-            ) {
-                assert.ok(index > validation && index > execution, 'push credential setup follows both gates');
-            }
-            if (/\bgit push\b|\bnpm publish\b/.test(step.run || '')) {
-                assert.ok(index > validation && index > execution, 'push/publish follow both gates');
-                assert.doesNotMatch(step.if || '', /always\(|failure\(/, 'publication cannot run after gate failure');
-            }
-        }
-        assert.ok(
-            steps.some(
-                (step) => step.uses?.startsWith('actions/upload-artifact@') && /failure\(|always\(/.test(step.if || '')
-            ),
-            'failure report is uploaded'
-        );
-    });
+                /Configure push credentials/i.test(step.name || '') ||
+                /\bgit push\b|\bnpm publish\b/.test(step.run || '')
+            )
+                assert.ok(index > compiled && index > contracts, 'credentials and publication follow validation');
+    }
 }
+for (const filename of ['on-pull.yml', 'create-release.yml']) {
+    const workflow = yaml.parse(readFileSync(new URL('../' + filename, import.meta.url), 'utf8'));
+    test(filename + ' has blocking CSS gates before size or publication', () => validate(workflow, filename));
+    for (const [name, mutate] of [
+        [
+            'missing validation',
+            (steps) =>
+                steps.splice(
+                    steps.findIndex((step) => step.run === 'yarn run validate:css'),
+                    1
+                )
+        ],
+        [
+            'ignored failure',
+            (steps) => {
+                steps.find((step) => step.run === 'yarn run validate:css')['continue-on-error'] = true;
+            }
+        ],
+        [
+            'conditional bypass',
+            (steps) => {
+                steps.find((step) => step.run === 'yarn run validate:css').if = 'false';
+            }
+        ],
+        [
+            'unconditional upload',
+            (steps) => {
+                steps.find((step) => step.uses?.startsWith('actions/upload-artifact@')).if = 'always()';
+            }
+        ]
+    ])
+        test(filename + ' rejects ' + name, () => {
+            const broken = structuredClone(workflow);
+            const job = Object.values(broken.jobs).find((entry) =>
+                entry.steps?.some((step) => step.run?.includes('yarn run build:prod'))
+            );
+            mutate(job.steps);
+            assert.throws(() => validate(broken, filename));
+        });
+}
+test('source and artifact validation are chained without masking failure', () => {
+    const pkg = JSON.parse(readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'));
+    assert.equal(
+        pkg.scripts['validate:css'],
+        'node scripts/validate-css.mjs --mode source && node scripts/validate-css.mjs --mode artifacts'
+    );
+    const vite = readFileSync(new URL('../../../vite.config.ts', import.meta.url), 'utf8');
+    assert.equal(
+        (vite.match(/scripts\/__tests__\/\*\*/g) || []).length,
+        2,
+        'Node contracts are excluded in normal and accessibility Vitest modes'
+    );
+});

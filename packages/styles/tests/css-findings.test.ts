@@ -178,7 +178,7 @@ describe('css-validation compiled finding contracts', () => {
             'var(--fdInfo_Label_Background_Color7)'
         );
     });
-    it('F13 all eight undefined weight uses are removed together (browser batch blocked)', () => {
+    it('F13 all eight undefined weight uses are removed together', () => {
         const files = [
             '_message-view.scss',
             'mixins/list/_list-message-view.scss',
@@ -200,12 +200,15 @@ describe('css-validation compiled finding contracts', () => {
         });
     }
     for (const theme of fiori) {
-        it('F15 emphasized menu margin uses SAP border width ' + theme, () => {
-            expect(last('theming/' + theme + '.scss', ':root', '--fdButton_Menu_Emphasized_Margin')).toBe(
-                /hc[wb]$/.test(theme)
-                    ? 'calc(var(--sapButton_Emphasized_BorderWidth) * -1)'
-                    : 'var(--sapButton_Emphasized_BorderWidth)'
-            );
-        });
+        it(
+            (/hc[wb]$/.test(theme)
+                ? 'CONTROL F15 high-contrast negative margin '
+                : 'F15 preserves zero emphasized menu gap ') + theme,
+            () => {
+                expect(last('theming/' + theme + '.scss', ':root', '--fdButton_Menu_Emphasized_Margin')).toBe(
+                    /hc[wb]$/.test(theme) ? 'calc(var(--sapButton_Emphasized_BorderWidth) * -1)' : '0'
+                );
+            }
+        );
     }
 });

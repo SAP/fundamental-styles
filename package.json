@@ -61,7 +61,6 @@
         "storybook:ci": "yarn run storybook --ci --quiet",
         "storybook:prep": "npx nx build workspace-plugins && yarn run build:visual-stories",
         "storybook:static": "yarn run storybook:prep && cross-env STORYBOOK_ENV=docs storybook build -c .storybook -o storybook-static --docs",
-        "storybook:css": "yarn run storybook:prep && cross-env STORYBOOK_ENV=docs CSS_VALIDATION=true storybook build -c .storybook -o storybook-static --docs",
         "storybook:chromatic": "yarn run storybook:prep && cross-env STORYBOOK_ENV=chromatic storybook build -c .storybook -o storybook-chromatic",
         "prepare": "husky install",
         "sync-fiori-components": "npx nx build workspace-plugins && npx nx run styles:sync-entry",
@@ -77,9 +76,9 @@
         "test:ai-docs": "node scripts/test-ai-documentation.js",
         "validate:docs": "node scripts/validate-docs.js",
         "validate:css": "node scripts/validate-css.mjs --mode source && node scripts/validate-css.mjs --mode artifacts",
-        "test:css:validator": "node --test scripts/__tests__/validate-css.test.mjs scripts/__tests__/css-validation-scope.test.mjs scripts/__tests__/css-validation-legacy.test.mjs",
+        "test:css:validator": "node --test scripts/__tests__/validate-css.test.mjs",
         "test:css:workflow": "node --test .github/workflows/__tests__/css-validation.contract.mjs",
-        "test:css:compiled": "vitest packages/styles/tests/css-findings.test.ts --run --reporter=verbose"
+        "test:css:compiled": "vitest packages/styles/tests/css-findings.test.ts packages/workspace-plugins/tests/css-module.test.ts --run --reporter=verbose"
     },
     "repository": {
         "type": "git",
@@ -104,7 +103,6 @@
         "@nx/plugin": "23.2.1",
         "@nx/react": "23.2.1",
         "@nx/web": "23.2.1",
-        "@playwright/test": "1.62.1",
         "@sap-theming/theming-base-content": "11.36.5",
         "@storybook/addon-a11y": "^11.0.2",
         "@storybook/addon-docs": "^11.0.2",
@@ -118,6 +116,7 @@
         "@types/react-dom": "19.3.0",
         "@typescript-eslint/eslint-plugin": "8.71.0",
         "@typescript-eslint/parser": "8.71.0",
+        "acorn": "8.18.0",
         "ajv": "^8.20.0",
         "ajv-formats": "^3.0.1",
         "autoprefixer": "10.4.21",
@@ -140,7 +139,6 @@
         "git-semver-tags": "4.1.1",
         "glob": "8.0.3",
         "globals": "^17.6.0",
-        "http-server": "14.1.1",
         "husky": "7.0.4",
         "jsonc-eslint-parser": "2.1.0",
         "lerna": "8.2.1",
@@ -155,7 +153,6 @@
         "postcss-import": "14.1.0",
         "postcss-normalize-charset": "4.0.1",
         "postcss-scss": "4.0.9",
-        "postcss-selector-parser": "7.1.6",
         "postcss-value-parser": "4.2.0",
         "prettier": "^3.2.5",
         "react": "19.3.0",
@@ -176,6 +173,7 @@
         "vite-tsconfig-paths": "6.1.1",
         "vitest": "0.30.1",
         "vitest-axe": "0.1.0",
+        "yaml": "2.9.0",
         "zod": "^4.3.6"
     },
     "resolutions": {

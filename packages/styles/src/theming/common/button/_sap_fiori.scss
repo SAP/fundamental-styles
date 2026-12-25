@@ -1,4 +1,4 @@
-@use "sass:map";
+@use 'sass:map';
 
 :root {
   --fdButton_Emphasized_Active_Outline: var(--sapContent_ContrastFocusColor);
@@ -17,12 +17,9 @@
   --fdButton_Border_Radius_Right: 0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius) 0;
   --fdButton_Border_Radius_Right_RTL: var(--sapButton_BorderCornerRadius) 0 0 var(--sapButton_BorderCornerRadius);
   --fdButton_Border_Radius_Outline_Left: var(--sapButton_BorderCornerRadius) 0 0 var(--sapButton_BorderCornerRadius);
-  --fdButton_Border_Radius_Outline_Left_RTL:
-    0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius)
-    0;
+  --fdButton_Border_Radius_Outline_Left_RTL: 0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius) 0;
   --fdButton_Border_Radius_Outline_Right: 0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius) 0;
-  --fdButton_Border_Radius_Outline_Right_RTL:
-    var(--sapButton_BorderCornerRadius) 0 0
+  --fdButton_Border_Radius_Outline_Right_RTL: var(--sapButton_BorderCornerRadius) 0 0
     var(--sapButton_BorderCornerRadius);
   --fdButton_Vertical_Border_Radius_Left: var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius) 0 0;
   --fdButton_Vertical_Border_Radius_Right: 0 0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius);
@@ -33,7 +30,9 @@
 
   /** Menu */
   --fdButton_Menu_Offset: calc(var(--sapButton_BorderWidth) * -1);
-  --fdButton_Menu_Emphasized_Margin: var(--sapButton_Emphasized_BorderWidth);
+
+  // Preserve the established zero gap between emphasized split buttons.
+  --fdButton_Menu_Emphasized_Margin: 0;
   --fdButton_Menu_Border_Radius: var(--sapElement_BorderCornerRadius);
   --fdButton_Menu_Separator_Display: none;
   --fdButton_Menu_Transparent_Separator_Height: 100%;
@@ -77,6 +76,7 @@
   --fdButton_Nested_Border_Radius_Focus: 0.75rem;
 
   /** Button Split */
+  // Root aliases cannot resolve button-local colors; initial keeps the mixin fallbacks.
   --fdButton_Split_Border_Color: initial;
   --fdButton_Split_Background_Color: initial;
 }
