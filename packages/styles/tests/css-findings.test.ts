@@ -275,6 +275,11 @@ describe('Message View visual specification', () => {
             last('list.scss', '.fd-list--message-view .fd-list__icon .fd-object-status__icon', 'margin-inline-start')
         ).toBe('0');
     });
+    it('keeps icon and arrow columns flush with the row borders', () => {
+        for (const property of ['--fdList_Navigation_Link_Padding_Left', '--fdList_Navigation_Link_Padding_Right']) {
+            expect(last('list.scss', '.fd-list--message-view .fd-list__link', property)).toBe('0');
+        }
+    });
     it('preserves semantic filter icon colors in Message View containers', () => {
         expect(
             last(

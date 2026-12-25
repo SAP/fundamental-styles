@@ -49,6 +49,10 @@
     }
 
     .#{$block}__link {
+      // The icon columns provide the horizontal spacing.
+      --fdList_Navigation_Link_Padding_Left: 0;
+      --fdList_Navigation_Link_Padding_Right: 0;
+
       @include fd-set-paddings-y-equal(0.5rem);
 
       height: 100%;
