@@ -106,6 +106,20 @@ test('Sass text inside comments, strings and URLs remains literal content', (t) 
 test('qualified Sass functions and interpolation in values are rejected', (t) => {
     assert.equal(run(fixture(t, '.x { --layer: map.get($levels, "top"); }')).status, 1);
 });
+test('raw Sass produces one diagnostic per declaration', (t) => {
+    const result = run(fixture(t, '.x { --layer: map.get($levels, "top"); }'));
+    const diagnostics = result.report.diagnostics.filter(
+        (item) => item.code === 'literal-sass' && item.file.endsWith('styles/dist/entry.css')
+    );
+    assert.equal(diagnostics.length, 1);
+});
+test('source CSS diagnostics identify compiled lines rather than Sass source lines', (t) => {
+    const result = run(fixture(t, '.x { --layer: map.get($levels, "top"); }'), 'source');
+    assert.equal(result.status, 1);
+    const diagnostic = result.report.diagnostics.find((item) => item.code === 'literal-sass');
+    assert.equal(diagnostic.location, 'compiled CSS');
+    assert.match(result.stderr, /entry.scss \(compiled line \d+\)/);
+});
 test('missing expected CSS outputs fail reconciliation', (t) => {
     const workspace = fixture(t);
     rmSync(join(workspace.root, 'dist/packages/cx/dist/entry.css'));

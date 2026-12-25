@@ -89,10 +89,10 @@ jobs:
               id: node-modules-cache
               name: Use project node_modules cache if available
               with:
-                  path: '**/node_modules/'
-                  key: ${{ runner.os }}-22.x-node-modules-${{ hashFiles('**/yarn.lock') }}
-                  restore-keys: |
-                      ${{ runner.os }}-22.x-node-modules-
+                path: '**/node_modules/'
+                key: ${{ runner.os }}-22.x-node-modules-${{ hashFiles('**/yarn.lock') }}
+                restore-keys: |
+                  ${{ runner.os }}-22.x-node-modules-
 
             - name: Install dependencies
               if: steps.node-modules-cache.outputs.cache-hit != 'true'
@@ -102,9 +102,9 @@ jobs:
               id: bumpVersion
               uses: ./.github/actions/bump-version
               with:
-                  isManual: ${{ env.IS_MANUAL }}
-                  isPrerelease: ${{ env.IS_PRERELEASE }}
-                  isHotfix: ${{ env.IS_HOTFIX }}
+                isManual: ${{ env.IS_MANUAL }}
+                isPrerelease: ${{ env.IS_PRERELEASE }}
+                isHotfix: ${{ env.IS_HOTFIX }}
 
             - name: Get Release Tags
               uses: ./.github/actions/release-tags

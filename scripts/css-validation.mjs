@@ -17,7 +17,9 @@ export function inspectCss(css, filename) {
     }
     try {
         postcss.parse(css, { from: filename }).walkDecls((declaration) => {
+            let reported = false;
             valueParser(declaration.value).walk((node) => {
+                if (reported) return false;
                 if (node.type === 'function' && node.value.toLowerCase() === 'url') return false;
                 if (
                     (node.type === 'function' && sassFunctions.test(node.value.replaceAll('_', '-'))) ||
@@ -28,6 +30,8 @@ export function inspectCss(css, filename) {
                         message: 'Unresolved Sass in ' + declaration.prop + ': ' + declaration.value,
                         line: declaration.source?.start?.line || 1
                     });
+                    reported = true;
+                    return false;
                 }
             });
         });

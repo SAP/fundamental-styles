@@ -12,7 +12,7 @@ function validate(workflow, filename) {
     const build = steps.findIndex((step) => step.run?.includes('yarn run build:prod'));
     const css = steps.findIndex((step) => step.run === 'yarn run validate:css');
     const contracts = steps.findIndex((step) => step.run?.includes('test:css:validator'));
-    assert.equal(css, build + 1, 'strict CSS validation immediately follows the production build');
+    assert.ok(build >= 0 && css > build, 'strict CSS validation follows the production build');
     assert.ok(
         contracts > css && steps[contracts].run.includes('test:css:workflow'),
         'validator and workflow contracts execute'
@@ -56,7 +56,23 @@ function validate(workflow, filename) {
 for (const filename of ['on-pull.yml', 'create-release.yml']) {
     const workflow = yaml.parse(readFileSync(new URL('../' + filename, import.meta.url), 'utf8'));
     test(filename + ' has blocking CSS gates before size or publication', () => validate(workflow, filename));
+    test(filename + ' allows an unrelated step between build and validation', () => {
+        const extended = structuredClone(workflow);
+        const job = Object.values(extended.jobs).find((entry) =>
+            entry.steps?.some((step) => step.run?.includes('yarn run build:prod'))
+        );
+        const build = job.steps.findIndex((step) => step.run?.includes('yarn run build:prod'));
+        job.steps.splice(build + 1, 0, { name: 'Report build completion', run: 'echo Build complete' });
+        validate(extended, filename);
+    });
     for (const [name, mutate] of [
+        [
+            'validation before build',
+            (steps) => {
+                const index = steps.findIndex((step) => step.run === 'yarn run validate:css');
+                steps.unshift(...steps.splice(index, 1));
+            }
+        ],
         [
             'missing validation',
             (steps) =>

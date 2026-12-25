@@ -1,4 +1,4 @@
-@use 'sass:map';
+@use "sass:map";
 
 @import './sap_horizon';
 
@@ -27,9 +27,12 @@
   --fdButton_Border_Radius_Right: 0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius) 0;
   --fdButton_Border_Radius_Right_RTL: var(--sapButton_BorderCornerRadius) 0 0 var(--sapButton_BorderCornerRadius);
   --fdButton_Border_Radius_Outline_Left: var(--sapButton_BorderCornerRadius) 0 0 var(--sapButton_BorderCornerRadius);
-  --fdButton_Border_Radius_Outline_Left_RTL: 0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius) 0;
+  --fdButton_Border_Radius_Outline_Left_RTL:
+    0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius)
+    0;
   --fdButton_Border_Radius_Outline_Right: 0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius) 0;
-  --fdButton_Border_Radius_Outline_Right_RTL: var(--sapButton_BorderCornerRadius) 0 0
+  --fdButton_Border_Radius_Outline_Right_RTL:
+    var(--sapButton_BorderCornerRadius) 0 0
     var(--sapButton_BorderCornerRadius);
   --fdButton_Vertical_Border_Radius_Left: var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius) 0 0;
   --fdButton_Vertical_Border_Radius_Right: 0 0 var(--sapButton_BorderCornerRadius) var(--sapButton_BorderCornerRadius);

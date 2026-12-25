@@ -68,7 +68,7 @@ function check(css, file, embedded = false) {
         diagnostics.push({
             file: relative(cwd, file),
             ...diagnostic,
-            ...(embedded ? { location: 'cssSource payload' } : {})
+            ...(embedded ? { location: 'cssSource payload' } : mode === 'source' ? { location: 'compiled CSS' } : {})
         });
     }
 }
@@ -169,6 +169,14 @@ console.log(
         ' errors; report ' +
         reportPath
 );
-for (const diagnostic of diagnostics.slice(0, 12))
-    console.error(diagnostic.file + ':' + diagnostic.line + ': [' + diagnostic.code + '] ' + diagnostic.message);
+for (const diagnostic of diagnostics.slice(0, 12)) {
+    const location = diagnostic.location
+        ? ' (' +
+          (diagnostic.location === 'compiled CSS' ? 'compiled' : diagnostic.location) +
+          ' line ' +
+          diagnostic.line +
+          ')'
+        : ':' + diagnostic.line;
+    console.error(diagnostic.file + location + ': [' + diagnostic.code + '] ' + diagnostic.message);
+}
 process.exitCode = diagnostics.length ? 1 : 0;
