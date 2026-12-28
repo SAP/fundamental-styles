@@ -132,11 +132,9 @@ Key CSS variables used by this component:
 - `--accent-color-`
 - `--display`
 - `--fdInfoLabel_Background`
-- `--fdInfoLabel_Background_Color_Accent_7`
 - `--fdInfoLabel_Border_Color`
 - `--fdInfoLabel_Border_Radius`
 - `--fdInfoLabel_Color`
-- `--fdInfoLabel_Color_Accent_7`
 - `--fdInfoLabel_Height`
 - `--fdInfoLabel_Icon_Size`
 - `--fdInfoLabel_Label_Font_Size`
@@ -144,6 +142,8 @@ Key CSS variables used by this component:
 - `--fdInfoLabel_Padding`
 - `--fdInfo_Label_Background_Color1`
 - `--fdInfo_Label_Background_Color10`
+- `--fdInfo_Label_Background_Color2`
+- `--fdInfo_Label_Background_Color3`
 
 *...and 5 more*
 

@@ -74,7 +74,7 @@ export default defineConfig({
         // Run them explicitly with `yarn test:accessibility`, which sets RUN_A11Y_TESTS=true.
         exclude:
             process.env.RUN_A11Y_TESTS === 'true'
-                ? [...configDefaults.exclude]
-                : [...configDefaults.exclude, '**/accessibility.test.ts']
+                ? [...configDefaults.exclude, 'scripts/__tests__/**']
+                : [...configDefaults.exclude, '**/accessibility.test.ts', 'scripts/__tests__/**']
     }
 });

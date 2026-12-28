@@ -10,6 +10,7 @@ import { parse } from 'path';
 import { parse as semverParse } from 'semver';
 import path from 'path';
 import { workspaceRoot } from '@nx/devkit';
+import { createCssModule } from './css-module';
 
 const aboveMinorVersion = (version: string) => {
     const parsed = semverParse(version);
@@ -75,7 +76,7 @@ export default async function runExecutor(options: BuildExecutorSchema, context:
             `${compilationOutputPath}/js$1.d.ts`
         );
         mkdirpSync(parse(filePath).dir);
-        writeFileSync(filePath, `export default { cssSource: \`${content}\` };`);
+        writeFileSync(filePath, createCssModule(content));
         writeFileSync(typesPath, `declare const _default: { cssSource: string }; export default _default;`);
     }
     projectPackageJson['exports'] = {

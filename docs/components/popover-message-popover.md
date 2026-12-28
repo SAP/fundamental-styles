@@ -76,7 +76,7 @@ npm install fundamental-styles
 <div class="fd-popover">
     <div class="fd-popover__control">
         <button aria-controls="popoverHSF3" aria-expanded="true" aria-haspopup="dialog" class="fd-button fd-message-popover__trigger fd-message-popover__trigger--negative" onclick="onPopoverClick('popoverHSF3');" role="button">
-            <i class="sap-icon--message-error" aria-label="Negative"></i>
+            <i class="sap-icon--message-error" aria-label="Negative" role="img"></i>
             <span class="fd-button__text">5</span>
         </button>
     </div>
@@ -91,25 +91,25 @@ npm install fundamental-styles
                             </button>
                             <button aria-label="Survey" class="fd-button" aria-pressed="false">
                                 <span class="fd-object-status fd-object-status--negative">
-                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                                 </span>
                                 <span class="fd-button__text">2</span>
                             </button>
                             <button aria-label="Chart" class="fd-button" aria-pressed="false">
                                 <span class="fd-object-status fd-object-status--critical">
-                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-warning" aria-label="Warning"></i>
+                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-warning" aria-label="Warning" role="img"></i>
                                 </span>
                                 <span class="fd-button__text">1</span>
                             </button>
                             <button aria-label="Pool" class="fd-button" aria-pressed="false">
                                 <span class="fd-object-status fd-object-status--positive">
-                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-success" aria-label="Correct"></i>
+                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-success" aria-label="Correct" role="img"></i>
                                 </span>
                                 <span class="fd-button__text">1</span>
                             </button>
                             <button aria-label="Pool" class="fd-button" aria-pressed="false">
-                                <span class="fd-object-status fd-object-status--neutral">
-                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
+                                <span class="fd-object-status fd-object-status--informative">
+                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-information" aria-label="More information" role="img"></i>
                                 </span>
                                 <span class="fd-button__text">1</span>
                             </button>
@@ -128,7 +128,7 @@ npm install fundamental-styles
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a onclick="toggleClass('messageViewList', 'fd-message-view__list--hidden'); toggleClass('messageViewDetails', 'fd-message-view__details--visible');" tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--negative fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -143,7 +143,7 @@ npm install fundamental-styles
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--negative fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -158,7 +158,7 @@ npm install fundamental-styles
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--critical fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-warning" aria-label="Warning"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-warning" aria-label="Warning" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -170,7 +170,7 @@ npm install fundamental-styles
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--positive fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-success" aria-label="Correct"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-success" aria-label="Correct" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -184,8 +184,8 @@ npm install fundamental-styles
                         </li>
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
-                                <span class="fd-object-status fd-object-status--neutral fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
+                                <span class="fd-object-status fd-object-status--informative fd-list__icon">
+                                    <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -199,7 +199,7 @@ npm install fundamental-styles
                 <section class="fd-message-view__details" id="messageViewDetails">
                     <span class="fd-message-view__details-title">
                         <span class="fd-object-status fd-object-status--negative fd-message-view__icon">
-                            <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                            <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                         </span>
                         The file could not be uploaded
                     </span>
@@ -280,7 +280,7 @@ Key CSS variables used by this component:
 <div class="fd-popover">
     <div class="fd-popover__control">
         <button aria-controls="popoverHSF3" aria-expanded="true" aria-haspopup="dialog" class="fd-button fd-message-popover__trigger fd-message-popover__trigger--negative" onclick="onPopoverClick('popoverHSF3');" role="button">
-            <i class="sap-icon--message-error" aria-label="Negative"></i>
+            <i class="sap-icon--message-error" aria-label="Negative" role="img"></i>
             <span class="fd-button__text">5</span>
         </button>
     </div>
@@ -295,25 +295,25 @@ Key CSS variables used by this component:
                             </button>
                             <button aria-label="Survey" class="fd-button" aria-pressed="false">
                                 <span class="fd-object-status fd-object-status--negative">
-                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                                 </span>
                                 <span class="fd-button__text">2</span>
                             </button>
                             <button aria-label="Chart" class="fd-button" aria-pressed="false">
                                 <span class="fd-object-status fd-object-status--critical">
-                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-warning" aria-label="Warning"></i>
+                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-warning" aria-label="Warning" role="img"></i>
                                 </span>
                                 <span class="fd-button__text">1</span>
                             </button>
                             <button aria-label="Pool" class="fd-button" aria-pressed="false">
                                 <span class="fd-object-status fd-object-status--positive">
-                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-success" aria-label="Correct"></i>
+                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-success" aria-label="Correct" role="img"></i>
                                 </span>
                                 <span class="fd-button__text">1</span>
                             </button>
                             <button aria-label="Pool" class="fd-button" aria-pressed="false">
-                                <span class="fd-object-status fd-object-status--neutral">
-                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
+                                <span class="fd-object-status fd-object-status--informative">
+                                    <i class="fd-button__icon fd-object-status__icon sap-icon--message-information" aria-label="More information" role="img"></i>
                                 </span>
                                 <span class="fd-button__text">1</span>
                             </button>
@@ -332,7 +332,7 @@ Key CSS variables used by this component:
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a onclick="toggleClass('messageViewList', 'fd-message-view__list--hidden'); toggleClass('messageViewDetails', 'fd-message-view__details--visible');" tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--negative fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -347,7 +347,7 @@ Key CSS variables used by this component:
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--negative fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -362,7 +362,7 @@ Key CSS variables used by this component:
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--critical fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-warning" aria-label="Warning"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-warning" aria-label="Warning" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -374,7 +374,7 @@ Key CSS variables used by this component:
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--positive fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-success" aria-label="Correct"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-success" aria-label="Correct" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -388,8 +388,8 @@ Key CSS variables used by this component:
                         </li>
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
-                                <span class="fd-object-status fd-object-status--neutral fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
+                                <span class="fd-object-status fd-object-status--informative fd-list__icon">
+                                    <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -403,7 +403,7 @@ Key CSS variables used by this component:
                 <section class="fd-message-view__details" id="messageViewDetails">
                     <span class="fd-message-view__details-title">
                         <span class="fd-object-status fd-object-status--negative fd-message-view__icon">
-                            <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                            <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                         </span>
                         The file could not be uploaded
                     </span>
@@ -427,7 +427,7 @@ Key CSS variables used by this component:
 <div class="fd-popover">
     <div class="fd-popover__control">
         <button aria-controls="popoverHSF5" aria-expanded="true" aria-haspopup="dialog" class="fd-button fd-message-popover__trigger fd-message-popover__trigger--information" onclick="onPopoverClick('popoverHSF5');" role="button">
-            <i class="sap-icon--message-information" aria-label="Information"></i>
+            <i class="sap-icon--message-information" aria-label="Information" role="img"></i>
             <span class="fd-button__text">5</span>
         </button>
     </div>
@@ -451,7 +451,7 @@ Key CSS variables used by this component:
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a onclick="toggleClass('messageViewListDetails', 'fd-message-view__list--hidden'); toggleClass('messageViewListDetails', 'fd-message-view__details--visible');" tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--negative fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -466,7 +466,7 @@ Key CSS variables used by this component:
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--negative fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -481,7 +481,7 @@ Key CSS variables used by this component:
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--critical fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-warning" aria-label="Warning"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-warning" aria-label="Warning" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -493,7 +493,7 @@ Key CSS variables used by this component:
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--byline fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
                                 <span class="fd-object-status fd-object-status--positive fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-success" aria-label="Correct"></i>
+                                    <i class="fd-object-status__icon sap-icon--message-success" aria-label="Correct" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -507,8 +507,8 @@ Key CSS variables used by this component:
                         </li>
                         <li role="listitem" tabindex="0" class="fd-list__item fd-list__item--link">
                             <a tabindex="0" class="fd-list__link fd-list__link--navigation-indicator">
-                                <span class="fd-object-status fd-object-status--neutral fd-list__icon">
-                                    <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information"></i>
+                                <span class="fd-object-status fd-object-status--informative fd-list__icon">
+                                    <i class="fd-object-status__icon sap-icon--message-information" aria-label="More information" role="img"></i>
                                 </span>
                                 <span class="fd-list__content">
                                     <span class="fd-list__title">
@@ -522,7 +522,7 @@ Key CSS variables used by this component:
                 <section class="fd-message-view__details fd-message-view__details--visible" id="messageViewDetailsCompact">
                     <span class="fd-message-view__details-title">
                         <span class="fd-object-status fd-object-status--negative fd-message-view__icon">
-                            <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative"></i>
+                            <i class="fd-object-status__icon sap-icon--message-error" aria-label="Negative" role="img"></i>
                         </span>
                         The file could not be uploaded
                     </span>

@@ -1459,11 +1459,11 @@
     "message-popover": {
       "roles": [
         "button",
+        "img",
         "listitem",
         "dialog",
         "list",
-        "group",
-        "img"
+        "group"
       ],
       "requiredAttrs": [
         {

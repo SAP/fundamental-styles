@@ -134,6 +134,7 @@ $block: #{$fd-namespace}-object-list;
     .#{$fd-namespace}-object-identifier__title {
       @include fd-line-clamp($lines: 2);
 
+      font-family: var(--fdObject_List_Title_Font_Family, var(--sapFontFamily));
       font-size: var(--fdObject_List_Title_Font_Size);
       font-weight: var(--fdObject_List_Title_Font_Weight);
       color: var(--sapGroup_TitleTextColor);

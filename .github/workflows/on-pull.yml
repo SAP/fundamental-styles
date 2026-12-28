@@ -70,5 +70,21 @@ jobs:
       - name: Test release notes generation
         run: node --test .github/actions/generate-conventional-release-notes/test-generate-conventional-release-notes.mjs
       - run: yarn run lint
+      - name: Allocate CSS validation evidence
+        run: |
+          evidence_root=$(mktemp -d "$RUNNER_TEMP/css-validation-XXXXXX")
+          echo "CSS_EVIDENCE_DIR=$evidence_root" >> "$GITHUB_ENV"
       - run: yarn run build:prod
+      - name: Validate CSS and CSS module exports
+        id: css_validation
+        run: yarn run validate:css
+      - name: Test CSS validator
+        run: yarn run test:css:validator
+      - name: Upload CSS validation reports
+        if: ${{ !cancelled() && (steps.css_validation.outcome == 'success' || steps.css_validation.outcome == 'failure') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: css-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CSS_EVIDENCE_DIR }}
+          if-no-files-found: warn
       - run: yarn run size

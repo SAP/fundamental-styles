@@ -130,7 +130,6 @@ Key CSS variables used by this component:
 - `--sapFontSmallSize`
 - `--sapGroup_ContentBackground`
 - `--sapGroup_TitleBorderColor`
-- `--sapGroup_TitleFontSize`
 - `--sapGroup_TitleTextColor`
 - `--sapGroup_Title_FontSize`
 - `--sapNeutralTextColor`

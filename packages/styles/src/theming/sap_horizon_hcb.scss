@@ -218,8 +218,9 @@
   --fdBar_Right_Area_Padding_Left: 0.25rem;
 
   /** Object List */
+  --fdObject_List_Title_Font_Family: var(--sapFontSemiboldDuplexFamily);
   --fdObject_List_Title_Font_Size: var(--sapFontHeader5Size);
-  --fdObject_List_Title_Font_Weight: bolder;
+  --fdObject_List_Title_Font_Weight: normal;
   --fdObject_List_Number_Font_Size: 1.25rem;
 
   /** Tool Layout */

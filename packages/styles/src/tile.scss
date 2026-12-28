@@ -879,19 +879,20 @@ $fd-line-tile-badge-horizontal-spacing: 0.375rem !default;
 
         &::after {
           @include fd-set-square(2rem);
-          
-          @include fd-rtl() {
-            right: 50%;
-            left: auto;
-            transform: translate(50%, -50%);
-          }
 
           content: '';
           position: absolute;
           left: 60%;
           top: 50%;
           transform: translate(-50%, -50%);
-           
+        }
+
+        @include fd-rtl() {
+          &::after {
+            right: 50%;
+            left: auto;
+            transform: translate(50%, -50%);
+          }
         }
       }
     }

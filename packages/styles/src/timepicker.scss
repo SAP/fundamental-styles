@@ -86,7 +86,7 @@ $block: #{$fd-namespace}-time-picker;
     background: var(--sapLegend_WorkingBackground);
 
     &::before {
-      @include fd-reset();
+      @include fd-reset($include-pseudo-elements: false);
       @include fd-flex-center();
       @include fd-set-equal-positions(2.75rem);
 
