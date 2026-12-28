@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.42.4-rc.12](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.11...v0.42.4-rc.12) (2026-12-27)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
+## [0.42.4-rc.11](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.10...v0.42.4-rc.11) (2026-12-27)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
+## [0.42.4-rc.10](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.9...v0.42.4-rc.10) (2026-12-23)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
+## [0.42.4-rc.9](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.8...v0.42.4-rc.9) (2026-12-23)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
+## [0.42.4-rc.8](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.7...v0.42.4-rc.8) (2026-12-23)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
+## [0.42.4-rc.7](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.6...v0.42.4-rc.7) (2026-12-23)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
+## [0.42.4-rc.6](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.5...v0.42.4-rc.6) (2026-12-22)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
+## [0.42.4-rc.5](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.4...v0.42.4-rc.5) (2026-12-22)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
+## [0.42.4-rc.4](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.3...v0.42.4-rc.4) (2026-12-15)
+
+**Note:** Version bump only for package @fundamental-styles/theming-preview
+
 ## [0.42.4-rc.3](https://github.com/SAP/fundamental-styles/compare/v0.42.4-rc.2...v0.42.4-rc.3) (2026-12-08)
 
 **Note:** Version bump only for package @fundamental-styles/theming-preview
