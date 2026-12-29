@@ -261,7 +261,7 @@ Always use proper table elements:
 
 - **Live Examples**: [Storybook - Table](https://sap.github.io/fundamental-styles/?path=/docs/components-table)
 - **Source Code**: [GitHub](https://github.com/SAP/fundamental-styles/tree/main/packages/styles/src/table.scss)
-- **Component Catalog**: [component-catalog.json](../../docs/component-catalog.json)
+- **Component Catalog**: [component-catalog.json](https://sap.github.io/fundamental-styles/component-catalog.json)
 
 ## Design Guidelines
 

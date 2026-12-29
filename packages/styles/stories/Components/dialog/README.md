@@ -261,7 +261,7 @@ When dialog opens:
 
 - **Live Examples**: [Storybook - Dialog](https://sap.github.io/fundamental-styles/?path=/docs/components-dialog)
 - **Source Code**: [GitHub](https://github.com/SAP/fundamental-styles/tree/main/packages/styles/src/dialog.scss)
-- **Component Catalog**: [component-catalog.json](../../docs/component-catalog.json)
+- **Component Catalog**: [component-catalog.json](https://sap.github.io/fundamental-styles/component-catalog.json)
 
 ## JavaScript Behavior
 
