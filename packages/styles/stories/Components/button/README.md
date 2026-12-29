@@ -165,7 +165,7 @@ Always include either:
 
 - **Live Examples**: [Storybook - Button](https://sap.github.io/fundamental-styles/?path=/docs/components-buttons-button)
 - **Source Code**: [GitHub](https://github.com/SAP/fundamental-styles/tree/main/packages/styles/src/button.scss)
-- **Component Catalog**: See [docs/component-catalog.json](../../docs/component-catalog.json)
+- **Component Catalog**: See [docs/component-catalog.json](https://sap.github.io/fundamental-styles/component-catalog.json)
 
 ## Design Guidelines
 
