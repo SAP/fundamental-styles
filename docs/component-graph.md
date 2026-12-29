@@ -169,6 +169,9 @@ graph TB
     numeric-content["Numeric Content"]
     object-attribute["Object Attribute"]
   end
+  subgraph cat_uncategorized
+    side-panel["Side Panel"]
+  end
 
   avatar-group --> avatar
   fieldset --> form-group
@@ -519,7 +522,7 @@ graph TB
 
 ## Statistics
 
-- **Total Components**: 120
+- **Total Components**: 121
 - **Total Relationships**: 345
 - **Relationships by Type**:
   - imports: 5
@@ -547,6 +550,7 @@ graph TB
 - **data-display**: 5 components
 - **utilities**: 5 components
 - **business-objects**: 2 components
+- **uncategorized**: 1 components
 
 ---
 **Script**: `scripts/generate-relationship-graph.js`

@@ -2,7 +2,7 @@
 
 This directory contains AI-consumable documentation extracted from Storybook stories.
 
-**Total Components:** 166
+**Total Components:** 167
 
 ## Components by Category
 
@@ -113,6 +113,7 @@ This directory contains AI-consumable documentation extracted from Storybook sto
 | Components/Settings | `fd-dialog-docs-static` | [dialog-docs-static-settings.md](./dialog-docs-static-settings.md) |
 | Components/Shellbar | `fd-shellbar` | [shellbar.md](./shellbar.md) |
 | Components/Side Navigation | `fd-side-nav` | [side-nav.md](./side-nav.md) |
+| Components/Side Panel | `fd-side-panel` | [side-panel.md](./side-panel.md) |
 | Components/Skeleton | `fd-skeleton` | [skeleton.md](./skeleton.md) |
 | Components/Slider | `fd-slider` | [slider.md](./slider.md) |
 | Components/Status Indicator | `fd-form-label` | [form-label-status-indicator.md](./form-label-status-indicator.md) |

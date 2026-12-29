@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "generatedBy": "scripts/generate-accessibility.js",
   "source": "packages/styles/stories/Components/**/*.html",
-  "totalComponents": 72,
+  "totalComponents": 73,
   "relatedFiles": {
     "componentCatalog": "docs/component-catalog.json",
     "htmlExamples": "docs/html-examples.json"
@@ -2800,6 +2800,61 @@
         "Use aria-modal=\"true\" for modals",
         "Use aria-level for hierarchy depth",
         "Use aria-expanded for expandable items"
+      ]
+    },
+    "side-panel": {
+      "roles": [
+        "menuitem",
+        "region",
+        "toolbar",
+        "menubar"
+      ],
+      "requiredAttrs": [
+        {
+          "name": "aria-label",
+          "purpose": "Accessible name when no visible text",
+          "exampleValues": [
+            "Side panel",
+            "Expand",
+            "Actions"
+          ],
+          "when": "Required when no visible text label"
+        },
+        {
+          "name": "aria-expanded",
+          "purpose": "Indicates expandable state (true/false)",
+          "exampleValues": [
+            "false",
+            "true"
+          ],
+          "when": "Required for interactive state"
+        },
+        {
+          "name": "aria-disabled",
+          "purpose": "Disabled state (use with disabled attr)",
+          "exampleValues": [
+            "true"
+          ],
+          "when": "Required for interactive state"
+        }
+      ],
+      "optionalAttrs": [
+        {
+          "name": "aria-orientation",
+          "purpose": "See WAI-ARIA specification",
+          "exampleValues": [
+            "vertical",
+            "horizontal"
+          ]
+        }
+      ],
+      "keyboardSupport": [
+        "Enter",
+        "Space"
+      ],
+      "focusManagement": "Uses tabindex for focus management",
+      "notes": [
+        "Uses tabindex=\"-1\" for programmatic focus"
       ]
     },
     "slider": {
