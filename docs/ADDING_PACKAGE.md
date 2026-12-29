@@ -123,19 +123,12 @@ import { PackageConfigInterface } from 'fundamental-styles/storybook';
 
 import { projects } from '../../projects';
 
-// The values in the themesVariables object should be replaced with the actual theme variables
-// Either from the package or from the design system
+// Load each theme's CSS only when it is selected in Storybook.
 const themesVariables = {
-    default_theme_name: `
-        :root {
-            // theme variables
-        }
-    `,
-    other_theme_name: `
-        :root {
-            // other theme variables
-        }
-    `
+    default_theme_name: () =>
+        import('./theming/default_theme_name.scss?inline').then((module) => module.default),
+    other_theme_name: () =>
+        import('./theming/other_theme_name.scss?inline').then((module) => module.default)
 };
 
 export const packageConfig: PackageConfigInterface = {
@@ -145,7 +138,7 @@ export const packageConfig: PackageConfigInterface = {
         return {
             id: theme.value,
             name: theme.title,
-            variables: themesVariables[theme.value]
+            loadVariables: themesVariables[theme.value]
         }
     })
 };

@@ -135,6 +135,19 @@ $block: #{$fd-namespace}-menu;
     &.has-separator {
       border-bottom: 0.0625rem  solid var(--sapGroup_ContentBorderColor);
     }
+
+    // Focus ring drawn at __item level for disabled links — the link's opacity
+    // would dim a ring drawn on __link itself, so we draw here at full opacity.
+    &:has(> .#{$block}__link:is(
+      .is-disabled:focus,
+      .is-disabled.is-focus,
+      [aria-disabled="true"]:focus,
+      [aria-disabled="true"].is-focus
+    )) {
+    @include fd-internal-pseudo-element-focus(-0.125rem) {
+        border-radius: 0;
+      }
+    }
   }
 
   &__link {
