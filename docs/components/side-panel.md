@@ -6,8 +6,8 @@ selector: fd-side-panel
 cssFile: side-panel.css
 sourcePath: packages/styles/stories/Components/side-panel/side-panel.stories.js
 tags: []
-dependencies: ["icon","side-panel"]
-relatedComponents: ["icon","side-panel"]
+dependencies: ["icon","menu","side-panel"]
+relatedComponents: ["icon","menu","side-panel"]
 stability: stable
 ---
 
@@ -20,12 +20,12 @@ The Side Panel is a vertical action bar anchored to the start or end edge of a l
 ## Anatomy
 <ul>
   <li>**<code>.fd-side-panel</code>**: root. Side modifiers **<code>--right</code>** / **<code>--left</code>** anchor it to an edge; **<code>--open</code>** shows the content panel, **<code>--expanded</code>** turns the bar into a rail with labels, **<code>--mobile</code>** renders the phone tab bar and **<code>.is-compact</code>** applies compact density.</li>
-  <li>**<code>.fd-side-panel__main-container</code>**: the page content next to the panel.</li>
-  <li>**<code>.fd-side-panel__region</code>**: landmark wrapper around the action bar and the content panel.</li>
-  <li>**<code>.fd-side-panel__action-bar</code>**: the bar. It contains the navigation arrow (**<code>.fd-side-panel__nav-arrow</code>**) and the toolbar (**<code>.fd-side-panel__toolbar</code>** &gt; **<code>.fd-side-panel__list</code>**) with its action items.</li>
-  <li>**<code>.fd-side-panel__action-container</code>**: one row per item. Use **<code>.is-active</code>** on the container and on **<code>.fd-side-panel__action</code>** for the selected item, **<code>.is-disabled</code>** for a disabled one.</li>
-  <li>**<code>.fd-side-panel__action-badge</code>**: attention dot (**<code>__action-badge-dot</code>**) with an optional count (**<code>__action-badge-count</code>**).</li>
-  <li>**<code>.fd-side-panel__content-panel</code>**: header (**<code>__content-panel-header</code>**, **<code>__content-panel-title</code>**, **<code>__content-panel-close</code>**) and body (**<code>__content-panel-body</code>**).</li>
+  <li>**<code>.fd-side-panel\\_\\_main-container</code>**: the page content next to the panel.</li>
+  <li>**<code>.fd-side-panel\\_\\_region</code>**: landmark wrapper around the action bar and the content panel.</li>
+  <li>**<code>.fd-side-panel\\_\\_action-bar</code>**: the bar. It contains the navigation arrow (**<code>.fd-side-panel\\_\\_nav-arrow</code>**) and the toolbar (**<code>.fd-side-panel\\_\\_toolbar</code>** &gt; **<code>.fd-side-panel\\_\\_list</code>**) with its action items.</li>
+  <li>**<code>.fd-side-panel\\_\\_action-container</code>**: one row per item. Use **<code>.is-active</code>** on the container and on **<code>.fd-side-panel\\_\\_action</code>** for the selected item, **<code>.is-disabled</code>** for a disabled one.</li>
+  <li>**<code>.fd-side-panel\\_\\_action-badge</code>**: attention dot (**<code>\\_\\_action-badge-dot</code>**) with an optional count (**<code>\\_\\_action-badge-count</code>**).</li>
+  <li>**<code>.fd-side-panel\\_\\_content-panel</code>**: header (**<code>\\_\\_content-panel-header</code>**, **<code>\\_\\_content-panel-title</code>**, **<code>\\_\\_content-panel-close</code>**) and body (**<code>\\_\\_content-panel-body</code>**).</li>
 </ul>
 
 ## Dependencies
@@ -33,6 +33,7 @@ The Side Panel is a vertical action bar anchored to the start or end edge of a l
 This component depends on the following CSS files:
 
 - `icon.css`
+- `menu.css`
 - `side-panel.css`
 
 ## Installation
@@ -50,6 +51,7 @@ npm install fundamental-styles
 
 <!-- Include dependencies -->
 <link href="node_modules/fundamental-styles/dist/icon.css" rel="stylesheet">
+<link href="node_modules/fundamental-styles/dist/menu.css" rel="stylesheet">
 <link href="node_modules/fundamental-styles/dist/side-panel.css" rel="stylesheet">
 ```
 
@@ -164,6 +166,11 @@ npm install fundamental-styles
 | `is-active` | Active state |
 | `is-compact` | Compact state |
 | `is-disabled` | Disabled state |
+| `is-focus` | Focus state |
+| `is-focused` | Focused state |
+| `is-hidden` | Hidden state |
+| `is-hover` | Hover state |
+| `is-open` | Open state |
 
 ## BEM Elements
 
@@ -188,6 +195,12 @@ This component uses the following BEM elements:
 - `fd-side-panel__main-container`
 - `fd-side-panel__nav-arrow`
 - `fd-side-panel__nav-container`
+- `fd-side-panel__overflow-menu-body`
+- `fd-side-panel__overflow-menu-body--cozy`
+- `fd-side-panel__overflow-menu-body--right`
+- `fd-side-panel__overflow-menu-count`
+- `fd-side-panel__overflow-menu-dot`
+- `fd-side-panel__overflow-menu-indicator`
 - `fd-side-panel__overflow-toggle`
 - `fd-side-panel__region`
 - `fd-side-panel__toolbar`
@@ -197,6 +210,7 @@ This component uses the following BEM elements:
 This component works with or depends on:
 
 - `icon`
+- `menu`
 - `side-panel`
 
 ## Design Tokens
@@ -593,6 +607,369 @@ Compact density (`is-compact`) uses a 4rem wide bar with smaller actions.
         </div>
     </div>
 </div>
+```
+
+### States
+
+Interaction states. The `is-hover` and `is-focus` classes (and `is-focused` on the item row, which frameworks set for the roving focus) are for demo purposes: apply `is-hover` to an item row (`fd-side-panel__action-container`), the navigation arrow or the overflow toggle, and `is-focus` to the navigation arrow. The selected item uses `is-active`, a disabled item `is-disabled`.
+
+```html
+<div class="fd-side-panel fd-side-panel--right">
+    <div class="fd-side-panel__main-container">
+        <p>Navigation arrow focus, then items: hover, focus, active, active and hover, disabled</p>
+    </div>
+    <div class="fd-side-panel__region" role="region" aria-label="Side panel">
+        <div class="fd-side-panel__action-bar">
+            <div class="fd-side-panel__action-container fd-side-panel__nav-container">
+                <button
+                    type="button"
+                    class="fd-side-panel__nav-arrow is-focus"
+                    aria-expanded="false"
+                    aria-label="Expand"
+                    title="Expand"
+                    >
+                    <span class="sap-icon--slim-arrow-left" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="fd-side-panel__toolbar" role="toolbar" aria-orientation="vertical">
+                <ul class="fd-side-panel__list" role="menubar" aria-orientation="vertical" aria-label="Actions">
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container is-hover"
+                        aria-expanded="false"
+                        aria-label="Hover"
+                        title="Hover"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--bell" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container is-focused"
+                        aria-expanded="false"
+                        aria-label="Focus"
+                        title="Focus"
+                        tabindex="0"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--settings" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container is-active"
+                        aria-expanded="false"
+                        aria-label="Active"
+                        title="Active"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action is-active">
+                            <span class="fd-side-panel__action-icon sap-icon--edit" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container is-active is-hover"
+                        aria-expanded="false"
+                        aria-label="Active, hover"
+                        title="Active, hover"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action is-active">
+                            <span class="fd-side-panel__action-icon sap-icon--search" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container is-disabled"
+                        aria-expanded="false"
+                        aria-label="Disabled"
+                        title="Disabled"
+                        aria-disabled="true"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--add" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                </ul>
+                <div class="fd-side-panel__action-container">
+                    <button
+                        type="button"
+                        class="fd-side-panel__overflow-toggle"
+                        aria-label="Show more"
+                        title="Show more"
+                        tabindex="-1"
+                        >
+                        <span class="sap-icon--overflow" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fd-side-panel fd-side-panel--right">
+    <div class="fd-side-panel__main-container">
+        <p>Navigation arrow hover and overflow toggle hover</p>
+    </div>
+    <div class="fd-side-panel__region" role="region" aria-label="Side panel">
+        <div class="fd-side-panel__action-bar">
+            <div class="fd-side-panel__action-container fd-side-panel__nav-container">
+                <button
+                    type="button"
+                    class="fd-side-panel__nav-arrow is-hover"
+                    aria-expanded="false"
+                    aria-label="Expand"
+                    title="Expand"
+                    >
+                    <span class="sap-icon--slim-arrow-left" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="fd-side-panel__toolbar" role="toolbar" aria-orientation="vertical">
+                <ul class="fd-side-panel__list" role="menubar" aria-orientation="vertical" aria-label="Actions">
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container"
+                        aria-expanded="false"
+                        aria-label="Regular"
+                        title="Regular"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--home" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container"
+                        aria-expanded="false"
+                        aria-label="Settings"
+                        title="Settings"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--settings" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                </ul>
+                <div class="fd-side-panel__action-container is-hover">
+                    <button
+                        type="button"
+                        class="fd-side-panel__overflow-toggle is-hover"
+                        aria-label="Show more"
+                        title="Show more"
+                        tabindex="-1"
+                        >
+                        <span class="sap-icon--overflow" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fd-side-panel fd-side-panel--right">
+    <div class="fd-side-panel__main-container">
+        <p>Overflow toggle focus (row ring)</p>
+    </div>
+    <div class="fd-side-panel__region" role="region" aria-label="Side panel">
+        <div class="fd-side-panel__action-bar">
+            <div class="fd-side-panel__action-container fd-side-panel__nav-container">
+                <button
+                    type="button"
+                    class="fd-side-panel__nav-arrow"
+                    aria-expanded="false"
+                    aria-label="Expand"
+                    title="Expand"
+                    >
+                    <span class="sap-icon--slim-arrow-left" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="fd-side-panel__toolbar" role="toolbar" aria-orientation="vertical">
+                <ul class="fd-side-panel__list" role="menubar" aria-orientation="vertical" aria-label="Actions">
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container"
+                        aria-expanded="false"
+                        aria-label="Regular"
+                        title="Regular"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--home" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container"
+                        aria-expanded="false"
+                        aria-label="Settings"
+                        title="Settings"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--settings" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                </ul>
+                <div class="fd-side-panel__action-container is-focused">
+                    <button
+                        type="button"
+                        class="fd-side-panel__overflow-toggle"
+                        aria-label="Show more"
+                        title="Show more"
+                        tabindex="-1"
+                        >
+                        <span class="sap-icon--overflow" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+```
+
+### Overflow Menu
+
+Items that do not fit the bar move into an overflow menu (`fd-menu`) opened by the overflow toggle (`is-open`). Items with an attention dot or a count show them at the end of the row (`fd-side-panel__overflow-menu-indicator`; a cleared dot is `is-hidden`). The menu is rendered outside the panel, so it carries the `fd-side-panel__overflow-menu-body` class plus a side (`--right` / `--left`) and density (`--cozy` / `--compact`) modifier, which shift it flush against the bar.
+
+```html
+<div class="fd-side-panel fd-side-panel--right">
+    <div class="fd-side-panel__main-container">
+        <p>Page content</p>
+    </div>
+    <div class="fd-side-panel__region" role="region" aria-label="Side panel">
+        <div class="fd-side-panel__action-bar">
+            <div class="fd-side-panel__action-container fd-side-panel__nav-container">
+                <button
+                    type="button"
+                    class="fd-side-panel__nav-arrow"
+                    aria-expanded="false"
+                    aria-label="Expand"
+                    title="Expand"
+                    >
+                    <span class="sap-icon--slim-arrow-left" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="fd-side-panel__toolbar" role="toolbar" aria-orientation="vertical">
+                <ul class="fd-side-panel__list" role="menubar" aria-orientation="vertical" aria-label="Actions">
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container is-active"
+                        aria-expanded="false"
+                        aria-label="Home"
+                        title="Home"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action is-active">
+                            <span class="fd-side-panel__action-icon sap-icon--home" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container"
+                        aria-expanded="false"
+                        aria-label="Notifications"
+                        title="Notifications"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--bell" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                    <li
+                        role="menuitem"
+                        class="fd-side-panel__action-container"
+                        aria-expanded="false"
+                        aria-label="Settings"
+                        title="Settings"
+                        tabindex="-1"
+                        >
+                        <span class="fd-side-panel__action">
+                            <span class="fd-side-panel__action-icon sap-icon--settings" aria-hidden="true"></span>
+                        </span>
+                    </li>
+                </ul>
+                <div class="fd-side-panel__action-container">
+                    <button
+                        type="button"
+                        class="fd-side-panel__overflow-toggle is-open"
+                        aria-haspopup="menu"
+                        aria-expanded="true"
+                        aria-label="Show less, items need attention"
+                        title="Show less, items need attention"
+                        tabindex="-1"
+                        >
+                        <span class="sap-icon--overflow" aria-hidden="true"></span>
+                        <span class="fd-side-panel__action-badge" aria-hidden="true">
+                            <span class="fd-side-panel__action-badge-dot"></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- In an application the menu is portalled next to the toggle. Here it is positioned by hand: the body
+class (right + cozy) shifts it by one container padding so it sits flush against the bar. -->
+<nav
+    class="fd-menu fd-menu--icons fd-side-panel__overflow-menu-body fd-side-panel__overflow-menu-body--right fd-side-panel__overflow-menu-body--cozy"
+    aria-label="Actions"
+
+    >
+    <ul class="fd-menu__list" role="menu">
+        <li class="fd-menu__item" role="presentation">
+            <a class="fd-menu__link" href="#" role="menuitem">
+                <span class="fd-menu__addon-before"><i class="sap-icon--attachment" role="presentation"></i></span>
+                <span class="fd-menu__title">Attachments</span>
+                <span class="fd-side-panel__overflow-menu-indicator">
+                    <span class="fd-side-panel__overflow-menu-count">(4)</span>
+                    <span class="fd-side-panel__overflow-menu-dot" aria-hidden="true"></span>
+                </span>
+            </a>
+        </li>
+        <li class="fd-menu__item" role="presentation">
+            <a class="fd-menu__link" href="#" role="menuitem">
+                <span class="fd-menu__addon-before"><i class="sap-icon--bell" role="presentation"></i></span>
+                <span class="fd-menu__title">Alerts</span>
+                <span class="fd-side-panel__overflow-menu-indicator">
+                    <span class="fd-side-panel__overflow-menu-dot" aria-hidden="true"></span>
+                </span>
+            </a>
+        </li>
+        <li class="fd-menu__item" role="presentation">
+            <a class="fd-menu__link" href="#" role="menuitem">
+                <span class="fd-menu__addon-before"><i class="sap-icon--document" role="presentation"></i></span>
+                <span class="fd-menu__title">Reports</span>
+                <span class="fd-side-panel__overflow-menu-indicator">
+                    <span class="fd-side-panel__overflow-menu-count">(2)</span>
+                    <span class="fd-side-panel__overflow-menu-dot is-hidden" aria-hidden="true"></span>
+                </span>
+            </a>
+        </li>
+        <li class="fd-menu__item" role="presentation">
+            <a class="fd-menu__link is-hover" href="#" role="menuitem">
+                <span class="fd-menu__addon-before"><i class="sap-icon--search" role="presentation"></i></span>
+                <span class="fd-menu__title">Hover</span>
+            </a>
+        </li>
+        <li class="fd-menu__item" role="presentation">
+            <a class="fd-menu__link is-focus" href="#" role="menuitem">
+                <span class="fd-menu__addon-before"><i class="sap-icon--edit" role="presentation"></i></span>
+                <span class="fd-menu__title">Focus</span>
+            </a>
+        </li>
+        <li class="fd-menu__item" role="presentation">
+            <a class="fd-menu__link is-disabled" href="#" role="menuitem" aria-disabled="true" tabindex="-1">
+                <span class="fd-menu__addon-before"><i class="sap-icon--add" role="presentation"></i></span>
+                <span class="fd-menu__title">Disabled</span>
+            </a>
+        </li>
+    </ul>
+</nav>
 ```
 
 ### Mobile

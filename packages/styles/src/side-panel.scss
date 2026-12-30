@@ -329,11 +329,14 @@ $fd-side-panel-item-gap: 2rem;
         cursor: pointer;
         appearance: none;
 
-        &:hover {
+        // `.is-hover` / `.is-focus` are for demo purposes (static examples).
+        &:hover,
+        &.is-hover {
             background: var(--sapList_Hover_Background);
         }
 
-        &:focus {
+        &:focus,
+        &.is-focus {
             outline: 0.125rem solid var(--sapContent_Selected_ForegroundColor);
             outline-offset: 0.0625rem;
         }
@@ -367,7 +370,9 @@ $fd-side-panel-item-gap: 2rem;
 
         // Full-width row hover for item containers (not the nav-arrow container)
         &:has(.#{$block}__action):hover,
-        &:has(.#{$block}__overflow-toggle):hover {
+        &:has(.#{$block}__overflow-toggle):hover,
+        &.is-hover:has(.#{$block}__action),
+        &.is-hover:has(.#{$block}__overflow-toggle) {
             background: var(--sapList_Hover_Background);
         }
 
@@ -544,7 +549,8 @@ $fd-side-panel-item-gap: 2rem;
 
         // The circular outline only shows on hover (and when open); an overflow item's attention
         // dot does not add one.
-        &:hover {
+        &:hover,
+        &.is-hover {
             border-color: var(--sapContent_Selected_ForegroundColor);
         }
 
@@ -559,7 +565,8 @@ $fd-side-panel-item-gap: 2rem;
     }
 
     // Show blue border on overflow circle whenever the full row is hovered (not just the button).
-    &__action-container:hover &__overflow-toggle {
+    &__action-container:hover &__overflow-toggle,
+    &__action-container.is-hover &__overflow-toggle {
         border-color: var(--sapContent_Selected_ForegroundColor);
     }
 
@@ -608,7 +615,10 @@ $fd-side-panel-item-gap: 2rem;
     // ── Compact density (spec C: 4rem bar, B1/B2: 2rem button) ─────────────
 
     &.is-compact {
-        .#{$block}__action-bar {
+        // Collapsed bar only. Without the exclusion this rule (0,3,0) outranks the expanded bar
+        // width and pins it to 4rem, clipping the labels. `:where()` keeps the specificity at
+        // (0,3,0) so the `--mobile.is-compact` bar width below still wins on source order.
+        &:where(:not(.#{$block}--expanded)) .#{$block}__action-bar {
             inline-size: $fd-side-panel-bar-width-compact;
         }
 
@@ -701,7 +711,8 @@ $fd-side-panel-item-gap: 2rem;
                 border-radius: 0 0 0.1875rem 0.1875rem;
             }
 
-            &:has(.#{$block}__action):hover {
+            &:has(.#{$block}__action):hover,
+            &.is-hover:has(.#{$block}__action) {
                 background: transparent;
             }
 
@@ -982,11 +993,14 @@ $fd-side-panel-item-gap: 2rem;
         cursor: pointer;
         appearance: none;
 
-        &:hover {
+        // `.is-hover` / `.is-focus` are for demo purposes (static examples).
+        &:hover,
+        &.is-hover {
             background: var(--sapList_Hover_Background);
         }
 
-        &:focus {
+        &:focus,
+        &.is-focus {
             outline: 0.125rem solid var(--sapContent_Selected_ForegroundColor);
             outline-offset: 0.0625rem;
         }
@@ -1070,7 +1084,8 @@ $fd-side-panel-item-gap: 2rem;
         // hover colour of its own (the base close-button hover would otherwise paint it) and the
         // focus ring belongs to the header.
         .#{$block}__content-panel-close--decorative,
-        .#{$block}__content-panel-close--decorative:hover {
+        .#{$block}__content-panel-close--decorative:hover,
+        .#{$block}__content-panel-close--decorative.is-hover {
             background: transparent;
         }
 
