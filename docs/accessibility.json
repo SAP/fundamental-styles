@@ -2816,6 +2816,7 @@
         "region",
         "toolbar",
         "menubar",
+        "button",
         "menu"
       ],
       "requiredAttrs": [
