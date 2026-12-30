@@ -1,0 +1,1312 @@
+// ---------------------------------------------------------------------------
+// Side Panel
+// A vertical action bar anchored to the start/end edge of a layout, with an
+// optional content panel, an expanded rail mode, and a mobile tab-bar mode.
+// The component is JS-driven in frameworks (fundamental-ngx); these styles are
+// the framework-agnostic CSS contract.
+// Visual spec reference sections:
+//   A  — Navigation Arrow (transparent button, slim-arrow / navigation-arrow icon)
+//   B1 — Active item: sapSelectedColor bg, ContrastIconColor icon, matching border
+//   B2 — Inactive item: sapGroup_ContentBackground bg, sapContent_Selected_ForegroundColor icon,
+//         0.125rem border, border-radius: 50% (circular)
+//   C  — Container: sapGroup_ContentBackground, sapContent_Shadow1, sapTile_BorderCornerRadius
+//        Cozy 4.25rem wide | Compact 4rem wide
+//   D  — Selection bar: 0.25rem wide; always on the inline-start (outer) edge of the action-container
+// Padding & spacing spec:
+//   Cozy:    0.5rem top padding | 2rem gap between all items
+//   Compact: 0.5rem top padding | 2rem gap between all items
+// ---------------------------------------------------------------------------
+
+@import "./new-settings";
+@import "./mixins";
+
+$block: #{$fd-namespace}-side-panel;
+
+// Cozy button size (B1/B2 sizing)
+$fd-side-panel-action-size-cozy: 2.75rem;
+
+// Compact button size
+$fd-side-panel-action-size-compact: 2rem;
+
+// Cozy bar width (C) — 2.75rem button + 0.75rem padding each side = 4.25rem
+$fd-side-panel-bar-width-cozy: 4.25rem;
+
+// Compact bar width (C) — 2rem button + 1rem padding each side = 4rem
+$fd-side-panel-bar-width-compact: 4rem;
+
+// Active selection indicator width (D) — 0.25rem (4px) per spec
+$fd-side-panel-active-indicator-width: 0.25rem;
+
+// Total panel footprint in any "active" state (expanded bar or collapsed bar + content panel).
+// Keep this equal to the expanded action bar inline-size so both states occupy the same space.
+$fd-side-panel-expanded-width: 20rem;
+
+// Default content-panel width = expanded total − collapsed bar width (cozy).
+// This ensures opening the content panel does not widen the total beyond $fd-side-panel-expanded-width.
+// Compact equivalent: $fd-side-panel-expanded-width - $fd-side-panel-bar-width-compact = 16rem.
+$fd-side-panel-content-panel-default-width: $fd-side-panel-expanded-width - $fd-side-panel-bar-width-cozy; // 15.75rem
+// Padding-inline for each action-container row (cozy and compact).
+// Also equals the overflow-menu-body translateX offset used to align the menu
+// flush with the action bar's content-facing edge — both must stay in sync.
+$fd-side-panel-action-container-padding-cozy: 0.75rem;
+$fd-side-panel-action-container-padding-compact: 1rem;
+
+// Vertical gap between all action items (action bar, toolbar, list).
+$fd-side-panel-item-gap: 2rem;
+
+// Badge animation keyframes: dot appear, count appear, count update and disappear.
+@keyframes fd-side-panel-badge-dot-appear {
+    0% {
+        transform: scale(0.25);
+        box-shadow: 0 0 0 0 transparent;
+    }
+
+    20% {
+        transform: scale(1.25);
+    }
+
+    40% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0.0625rem color-mix(in srgb, var(--sapContent_BadgeBackground) 20%, transparent);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0.375rem color-mix(in srgb, var(--sapContent_BadgeBackground) 0%, transparent);
+    }
+}
+
+@keyframes fd-side-panel-badge-count-appear {
+    0% {
+        transform: scale(0.25);
+    }
+
+    20% {
+        transform: scale(1.25);
+    }
+
+    40%,
+    100% {
+        transform: scale(1);
+    }
+}
+
+// Two identical update animations: switching between them restarts the animation on every count change.
+@keyframes fd-side-panel-badge-count-update-odd {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fd-side-panel-badge-count-update-even {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes fd-side-panel-badge-disappear {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(0);
+    }
+}
+
+// Badge animation modes (`badgeAnimation` on fd-side-panel-item). Top-level so they also reach the
+// overflow menu, which renders in a CDK overlay outside `.#{$block}`.
+@media (prefers-reduced-motion: no-preference) {
+    .#{$block}__badge--animation-full {
+        // Dot appears: entry animation. Dot is cleared: scales out (a transition, so a dot that is
+        // already hidden when it first renders does not animate).
+        .#{$block}__action-badge-dot {
+            animation: fd-side-panel-badge-dot-appear 0.5s;
+            transition: transform 0.1s;
+
+            &.is-hidden {
+                animation: none;
+            }
+        }
+
+        // The overflow menu only animates the dot hiding.
+        .#{$block}__overflow-menu-dot {
+            transition: transform 0.1s;
+        }
+
+        .#{$block}__action-badge-count {
+            animation: fd-side-panel-badge-count-appear 0.5s;
+        }
+    }
+
+    .#{$block}__badge--animation-full,
+    .#{$block}__badge--animation-update {
+        .#{$block}__action-badge-count:not(.#{$block}__badge--leaving) {
+            &.is-updated-odd {
+                animation: fd-side-panel-badge-count-update-odd 0.1s;
+            }
+
+            &.is-updated-even {
+                animation: fd-side-panel-badge-count-update-even 0.1s;
+            }
+        }
+    }
+
+    // Badge or count removed (`animate.leave`). Only animated in 'full' mode; elsewhere the leaving
+    // class has no animation, so the element is removed immediately.
+    .#{$block}__badge--animation-full.#{$block}__badge--leaving,
+    .#{$block}__badge--animation-full .#{$block}__badge--leaving {
+        animation: fd-side-panel-badge-disappear 0.1s forwards;
+    }
+}
+
+.#{$block} {
+    @include fd-reset();
+
+    display: flex;
+    block-size: 100%;
+    position: relative;
+
+    // ── Edge anchoring ──────────────────────────────────────────────────────
+
+    &--right {
+        justify-content: flex-end;
+
+        // Rounded corners only on the content-facing (left/start) side
+        .#{$block}__action-bar {
+            border-start-start-radius: var(--sapTile_BorderCornerRadius);
+            border-end-start-radius: var(--sapTile_BorderCornerRadius);
+        }
+
+        // When content panel is open it sits flush: remove content-facing radius,
+        // add a separator border, and clip the left shadow so it doesn't overlap the panel.
+        &.#{$block}--open .#{$block}__action-bar {
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
+            border-inline-start: 0.0625rem solid var(--sapGroup_ContentBorderColor);
+            clip-path: inset(-100rem -100rem -100rem 0); // LTR: clip left shadow
+        }
+
+        // Single-action: the action bar IS the full panel — no dividing line needed.
+        &.#{$block}--single-action.#{$block}--open .#{$block}__action-bar {
+            border-inline-start: none;
+        }
+
+        // RTL: for --right the junction is on the physical right side.
+        [dir='rtl'] &.#{$block}--open .#{$block}__action-bar {
+            clip-path: inset(-100rem 0 -100rem -100rem); // RTL: clip right shadow
+        }
+
+        // Selection indicator on the start (content-facing) edge of the container
+        .#{$block}__action-container::before {
+            inset-inline: 0 auto;
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
+            border-start-end-radius: var(--sapElement_BorderCornerRadius);
+            border-end-end-radius: var(--sapElement_BorderCornerRadius);
+        }
+    }
+
+    &--left {
+        justify-content: flex-start;
+
+        // Rounded corners only on the content-facing (right/end) side
+        .#{$block}__action-bar {
+            border-start-end-radius: var(--sapTile_BorderCornerRadius);
+            border-end-end-radius: var(--sapTile_BorderCornerRadius);
+        }
+
+        // When content panel is open it sits flush: remove content-facing radius,
+        // add a separator border, and clip the right shadow so it doesn't overlap the panel.
+        &.#{$block}--open .#{$block}__action-bar {
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
+            border-inline-end: 0.0625rem solid var(--sapGroup_ContentBorderColor);
+            clip-path: inset(-100rem 0 -100rem -100rem); // LTR: clip right shadow
+        }
+
+        // Single-action: no dividing line.
+        &.#{$block}--single-action.#{$block}--open .#{$block}__action-bar {
+            border-inline-end: none;
+        }
+
+        // RTL: for --left the junction is on the physical left side.
+        [dir='rtl'] &.#{$block}--open .#{$block}__action-bar {
+            clip-path: inset(-100rem -100rem -100rem 0); // RTL: clip left shadow
+        }
+
+        // Selection indicator on the start (outer) edge of the container — same physical
+        // side as --right so the indicator is always on the left in LTR / right in RTL.
+        .#{$block}__action-container::before {
+            inset-inline: 0 auto;
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
+            border-start-end-radius: var(--sapElement_BorderCornerRadius);
+            border-end-end-radius: var(--sapElement_BorderCornerRadius);
+        }
+    }
+
+    // ── Container (spec C) ──────────────────────────────────────────────────
+
+    &__action-bar {
+        @include fd-reset();
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 0 0 auto;
+        inline-size: $fd-side-panel-bar-width-cozy;
+        block-size: 100%;
+        padding-block-start: 0.5rem;
+        gap: $fd-side-panel-item-gap;
+        box-sizing: border-box;
+        overflow: hidden;
+        background: var(--sapGroup_ContentBackground);
+        box-shadow: var(--sapContent_Shadow0);
+
+        // border-radius applied per-side in --right / --left modifiers above
+    }
+
+    // ── Toolbar wrapper (role="toolbar" or "group") and menubar ──────────────
+    // The wrapper groups the action-item menubar and the overflow toggle; the
+    // nav arrow sits outside it (a direct action-bar child). Both the wrapper
+    // and the menubar are flex columns carrying the same 2rem item gap.
+
+    &__toolbar {
+        @include fd-reset();
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        inline-size: 100%;
+        gap: $fd-side-panel-item-gap;
+    }
+
+    &__list {
+        @include fd-reset();
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        inline-size: 100%;
+        margin: 0;
+        padding: 0;
+        gap: $fd-side-panel-item-gap;
+        list-style: none;
+    }
+
+    // ── Navigation arrow (spec A) ───────────────────────────────────────────
+
+    &__nav-arrow {
+        @include fd-reset();
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: $fd-side-panel-action-size-cozy;
+        block-size: $fd-side-panel-action-size-cozy;
+        flex-shrink: 0;
+        padding: 0;
+        border: none;
+        border-radius: var(--sapButton_BorderCornerRadius);
+        background: transparent;
+        color: var(--sapContent_Selected_ForegroundColor);
+        cursor: pointer;
+        appearance: none;
+
+        // `.is-hover` / `.is-focus` are for demo purposes (static examples).
+        &:hover,
+        &.is-hover {
+            background: var(--sapList_Hover_Background);
+        }
+
+        &:focus,
+        &.is-focus {
+            outline: 0.125rem solid var(--sapContent_Selected_ForegroundColor);
+            outline-offset: 0.0625rem;
+        }
+    }
+
+    // ── Action container ────────────────────────────────────────────────────
+
+    &__action-container {
+        @include fd-reset();
+
+        position: relative;
+        display: flex;
+        inline-size: 100%;
+        box-sizing: border-box;
+        padding: 0.25rem $fd-side-panel-action-container-padding-cozy;
+        justify-content: center;
+
+        // Selection bar (spec D) — invisible by default, positioned per-side in --right/--left
+        // Height = icon height + 0.1875rem padding top & bottom (fills full container height)
+        &::before {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inline-size: $fd-side-panel-active-indicator-width;
+            background: transparent;
+        }
+
+        &:has(.#{$block}__action.is-active)::before {
+            background: var(--sapContent_Selected_ForegroundColor);
+        }
+
+        // Full-width row hover for item containers (not the nav-arrow container)
+        &:has(.#{$block}__action):hover,
+        &:has(.#{$block}__overflow-toggle):hover,
+        &.is-hover:has(.#{$block}__action),
+        &.is-hover:has(.#{$block}__overflow-toggle) {
+            background: var(--sapList_Hover_Background);
+        }
+
+        // Pointer cursor for interactive rows (options + overflow); nav-container excluded.
+        &:has(.#{$block}__action),
+        &:has(.#{$block}__overflow-toggle) {
+            cursor: pointer;
+        }
+
+        // The option <li> is now focusable — suppress the native outline; the
+        // full-row .is-focused ring below is the visible focus indicator.
+        &:focus,
+        &:focus-visible {
+            outline: none;
+        }
+
+        // Disabled option: dim the whole row (icon + label) and block interaction.
+        &.is-disabled {
+            cursor: default;
+            opacity: var(--sapContent_DisabledOpacity);
+            pointer-events: none;
+        }
+
+        // Full-width rectangular focus ring — solid brand border spanning the entire bar row
+        &.is-focused::after {
+            content: '';
+            position: absolute;
+            box-sizing: border-box;
+            inset: 0;
+            border: 0.125rem solid var(--sapContent_Selected_ForegroundColor);
+            pointer-events: none;
+        }
+    }
+
+    // Hidden via CSS (not @if) so DOM nodes persist between overflow recalculations
+    &__action-container--overflow-hidden {
+        display: none;
+    }
+
+    // ── Action visual circle — inactive (spec B2) ──────────────────────────
+    // Presentational <span> inside the <li role="option">; the <li> is the
+    // interactive/focusable element, so this element has no button resets.
+
+    &__action {
+        @include fd-reset();
+
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: $fd-side-panel-action-size-cozy;
+        block-size: $fd-side-panel-action-size-cozy;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        border: 0.125rem solid var(--sapContent_Selected_ForegroundColor); // spec B2: circular outline
+        border-radius: 50%; // spec B2: circular shape
+        background: var(--sapGroup_ContentBackground);
+        color: var(--sapContent_Selected_ForegroundColor);
+
+        // Active state (spec B1): filled circle — brand bg, contrast icon, matching border
+        // sapSelectedColor is the correct token: #0064d9 Horizon, #0854a0 Quartz,
+        // #0f5c93 HC Black, #5c93ff HC White — always the right filled-circle color.
+        // sapContent_ContrastIconColor flips to #000 in HC White automatically.
+        &.is-active {
+            background: var(--sapSelectedColor);
+            color: var(--sapContent_ContrastIconColor);
+
+            // keep border but match bg so layout stays stable with box-sizing:border-box
+            border-color: var(--sapSelectedColor);
+        }
+    }
+
+    // ── Icon (spec B1/B2: sapFontHeader4Size) ───────────────────────────────
+
+    &__action-icon {
+        @include fd-reset();
+
+        font-size: var(--sapFontHeader4Size);
+        line-height: 1;
+        color: inherit;
+    }
+
+    // ── Badge: red dot + optional count (attention indicator) ──────────────
+    // – Position: 0.125rem below the action-container top (clear of the focus ring, 0.125rem
+    //   above the circle), on the circle's top inline-end shoulder in cozy and compact.
+    // – Dot: 0.5rem + 0.125rem border in both densities, --sapContent_BadgeBackground,
+    //   --sapContent_BadgeBorderColor. A cleared dot scales to 0 and keeps its place.
+    // – Count: --sapFontSmallSize, weight 500, --sapContent_LabelColor, after the dot. It is
+    //   positioned independently of the dot, so it doesn't move when the dot is cleared.
+
+    &__action-badge {
+        position: absolute;
+
+        // Insets are measured from the circle's padding box (inside its 0.125rem border):
+        // -0.25rem = 0.125rem below the container top, i.e. just inside the 0.125rem focus
+        // ring so the dot never overlaps it. 60% of the 2.5rem padding box + border = 1.625rem
+        // keeps a two-character count ("99", "9+") clear of the ring's inline-end edge too.
+        inset-block-start: -0.25rem;
+        inset-inline-start: 60%;
+        inline-size: 0.75rem;
+        block-size: 0.75rem;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    &__action-badge-dot {
+        display: block;
+        box-sizing: content-box;
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        border-radius: 50%;
+        background: var(--sapContent_BadgeBackground);
+        border: 0.125rem solid var(--sapContent_BadgeBorderColor);
+        transform: scale(1);
+
+        &.is-hidden {
+            transform: scale(0);
+        }
+    }
+
+    &__action-badge-count {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0.75rem;
+        font-family: var(--sapFontFamily);
+        font-size: var(--sapFontSmallSize);
+        font-weight: 500;
+        line-height: 0.75rem;
+        color: var(--sapContent_LabelColor);
+        white-space: nowrap;
+        forced-color-adjust: none;
+    }
+
+    // Keep "9+" from being bidi-reordered to "+9" in RTL. On an inner element, so the count's own
+    // logical insets still follow the page direction.
+    &__action-badge-count-text {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+
+    // ── Action label (icons+label mode) ────────────────────────────────────────
+
+    &__action-label {
+        @include fd-reset();
+
+        font-size: var(--sapFontSize);
+        color: inherit;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    // ── Overflow toggle (•••) ───────────────────────────────────────────────
+
+    &__overflow-toggle {
+        @include fd-reset();
+
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: $fd-side-panel-action-size-cozy;
+        block-size: $fd-side-panel-action-size-cozy;
+        flex-shrink: 0;
+        padding: 0;
+        box-sizing: border-box;
+        border: 0.125rem solid transparent;
+        border-radius: 50%;
+        background: var(--sapGroup_ContentBackground);
+        color: var(--sapContent_Selected_ForegroundColor);
+        cursor: pointer;
+        appearance: none;
+        vertical-align: middle; // align baseline with adjacent label text
+
+        // The circular outline only shows on hover (and when open); an overflow item's attention
+        // dot does not add one.
+        &:hover,
+        &.is-hover {
+            border-color: var(--sapContent_Selected_ForegroundColor);
+        }
+
+        &:focus {
+            outline: none;
+        }
+
+        &.is-open {
+            background: var(--sapList_SelectionBackgroundColor);
+            border-color: var(--sapContent_Selected_ForegroundColor);
+        }
+    }
+
+    // Show blue border on overflow circle whenever the full row is hovered (not just the button).
+    &__action-container:hover &__overflow-toggle,
+    &__action-container.is-hover &__overflow-toggle {
+        border-color: var(--sapContent_Selected_ForegroundColor);
+    }
+
+    // ── Expanded mode (fd-side-panel--expanded) ──────────────────────────────
+    // 320px wide rail; icon circles stay circular, labels appear beside them.
+    // The nav arrow shifts to the top-right corner; item rows align left.
+
+    &--expanded {
+        .#{$block}__action-bar {
+            // Resizable in expanded mode: driven by the splitter (falls back to the fixed expanded
+            // width). Min/max clamping is enforced in JS against the outer container.
+            inline-size: var(--fd-side-panel-content-panel-width, #{$fd-side-panel-expanded-width});
+        }
+
+        // Nav arrow container: push the arrow to the inline-end (top-right for LTR)
+        .#{$block}__nav-container {
+            justify-content: flex-end;
+        }
+
+        // Toolbar rows (option items + overflow): icon circle on the left, label to the right
+        .#{$block}__toolbar .#{$block}__action-container {
+            justify-content: flex-start;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        // Allow item labels to shrink below their intrinsic text width so that,
+        // as the bar narrows during drag, the text truncates with an ellipsis and
+        // then clips smoothly pixel-by-pixel until only the icon circle remains.
+        // (overflow/white-space/text-overflow are already set on __action-label.)
+        .#{$block}__toolbar .#{$block}__action-label {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        // fd-menu (zero-width, renders its popup via CDK portal) sits between the
+        // overflow-toggle button and its label in the DOM. Remove it from the flex
+        // row so it doesn't consume a gap and misalign the label.
+        .#{$block}__toolbar .#{$block}__action-container fd-menu {
+            display: contents;
+        }
+
+        // Circles remain circular — no size or border-radius overrides needed.
+    }
+
+    // ── Compact density (spec C: 4rem bar, B1/B2: 2rem button) ─────────────
+
+    &.is-compact {
+        // Collapsed bar only. Without the exclusion this rule (0,3,0) outranks the expanded bar
+        // width and pins it to 4rem, clipping the labels. `:where()` keeps the specificity at
+        // (0,3,0) so the `--mobile.is-compact` bar width below still wins on source order.
+        &:where(:not(.#{$block}--expanded)) .#{$block}__action-bar {
+            inline-size: $fd-side-panel-bar-width-compact;
+        }
+
+        .#{$block}__nav-arrow,
+        .#{$block}__action,
+        .#{$block}__overflow-toggle,
+        .#{$block}__content-panel-close {
+            inline-size: $fd-side-panel-action-size-compact;
+            block-size: $fd-side-panel-action-size-compact;
+        }
+
+        // Compact padding-inline: 2rem button + 2 × 1rem = 4rem bar width.
+        // Cozy default is 0.75rem; compact needs 1rem per spec.
+        .#{$block}__action-container {
+            padding-inline: $fd-side-panel-action-container-padding-compact;
+        }
+
+        .#{$block}__action-icon {
+            font-size: var(--sapFontHeader5Size);
+        }
+
+        .#{$block}__action-label {
+            font-size: var(--sapFontSmallSize);
+        }
+    }
+
+    // ── Mobile (fd-side-panel--mobile) ───────────────────────────────────────
+    // Closed state: a horizontal tab bar pinned below the main content (phone layout).
+    // `side` has no effect: the region always follows main, whatever its DOM order,
+    // and the desktop --right/--left corner, border and indicator rules are neutralised.
+
+    &--mobile {
+        flex-direction: column;
+
+        .#{$block}__region {
+            order: 1;
+            inline-size: 100%;
+            block-size: auto;
+        }
+
+        .#{$block}__action-bar {
+            flex-direction: row;
+
+            // Top-aligned so a bar shorter than the tabs (labels hidden) clips the labels at the
+            // bottom, never the selection bar on the top edge.
+            align-items: flex-start;
+            inline-size: 100%;
+            block-size: auto;
+            padding: 0;
+            margin: 0;
+            gap: 0;
+            border: none;
+            border-radius: 0;
+            clip-path: none;
+            background: var(--sapGroup_ContentBackground);
+            box-shadow: 0 -0.0625rem 0 0 var(--sapGroup_ContentBorderColor);
+        }
+
+        .#{$block}__toolbar {
+            flex-direction: row;
+            min-inline-size: 0;
+            gap: 0;
+        }
+
+        .#{$block}__list {
+            flex-direction: row;
+            align-items: stretch;
+            gap: 0;
+            overflow: auto hidden;
+        }
+
+        .#{$block}__list--centered {
+            justify-content: center;
+        }
+
+        .#{$block}__action-container {
+            flex: 0 0 25%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0.875rem 0.125rem 0.4375rem;
+            gap: 0.4375rem;
+
+            // Selection bar (spec D) rotated to the top edge of the tab.
+            &::before {
+                inset-block: 0 auto;
+                inset-inline: 0;
+                inline-size: 100%;
+                block-size: 0.1875rem;
+                border-radius: 0 0 0.1875rem 0.1875rem;
+            }
+
+            &:has(.#{$block}__action):hover,
+            &.is-hover:has(.#{$block}__action) {
+                background: transparent;
+            }
+
+            // No focus ring after a tap or click (the tab keeps focus for the roving tabindex, but it is
+            // not `:focus-visible`). Keyboard focus keeps the ring, so the indicator stays visible (WCAG 2.4.7).
+            &.is-focused:not(:focus-visible)::after {
+                content: none;
+            }
+        }
+
+        .#{$block}__action {
+            inline-size: 2.875rem;
+            block-size: 2.375rem;
+            border-radius: 4rem;
+        }
+
+        // Anchored to the pill's inline-end so the count clears its border.
+        .#{$block}__action-badge {
+            inset-inline: auto -0.125rem;
+        }
+
+        .#{$block}__action-icon {
+            font-size: var(--sapFontHeader4Size);
+        }
+
+        .#{$block}__action-label {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            max-inline-size: 100%;
+            overflow: hidden;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            text-align: center;
+            font-size: var(--sapFontSmallSize);
+
+            // Two lines fit the 6.125rem bar: 0.875 + 2.375 + 0.4375 + 2 × 1 + 0.4375 = 6.125rem.
+            line-height: 1rem;
+            font-weight: bold;
+            color: var(--sapTextColor);
+        }
+    }
+
+    // Outranks the desktop `--right/--left.--open` bar rules (separator border, flush corners, clip)
+    // at (0,3,0). The `[dir='rtl']` clip-path rule (0,4,0) still wins its `clip-path`; it is harmless
+    // here because the bar's corners are already flush.
+    &--mobile.#{$block}--open .#{$block}__action-bar {
+        border: none;
+        border-radius: 0;
+        clip-path: none;
+    }
+
+    // Multi-action tab bar height. The single-action row keeps its own height.
+    &--mobile:not(.#{$block}--single-action) .#{$block}__action-bar {
+        block-size: 6.125rem;
+    }
+
+    &--mobile.is-compact:not(.#{$block}--single-action) .#{$block}__action-bar {
+        block-size: 5.5rem;
+    }
+
+    // Labels hidden after scrolling the main content down: the shorter bar clips the labels, which
+    // stay in the DOM (still `aria-hidden`; each tab keeps its `aria-label`). Placed after the shown
+    // heights (same specificity) so it wins, in compact too.
+    &--mobile.#{$block}--labels-hidden:not(.#{$block}--single-action) .#{$block}__action-bar {
+        block-size: 4.125rem;
+        overflow: hidden;
+    }
+
+    // The shorter bar still leaves the gap + bottom padding (0.875rem) below the pill, where the
+    // first label line would peek out: hide the labels outright.
+    &--mobile.#{$block}--labels-hidden:not(.#{$block}--single-action) .#{$block}__action-label {
+        visibility: hidden;
+    }
+
+    &--mobile.#{$block}--labels-hidden.is-compact:not(.#{$block}--single-action) .#{$block}__action-bar {
+        block-size: 3.75rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &--mobile .#{$block}__action-bar {
+            transition: block-size 0.15s;
+        }
+    }
+
+    &--mobile.is-compact {
+        // Outranks the desktop `.is-compact` 4rem bar width (same specificity, later in source).
+        .#{$block}__action-bar {
+            inline-size: 100%;
+        }
+
+        .#{$block}__action-container {
+            padding-inline: 0.125rem;
+        }
+
+        .#{$block}__action {
+            inline-size: 2.75rem;
+            block-size: 2rem;
+        }
+
+        .#{$block}__action-icon {
+            font-size: var(--sapFontHeader5Size);
+        }
+
+        // Two lines fit the 5.5rem bar: 0.875 + 2 + 0.4375 + 2 × 0.875 + 0.4375 = 5.5rem.
+        .#{$block}__action-label {
+            line-height: 0.875rem;
+        }
+    }
+
+    // Single-action closed bar on phone: the whole row is one button holding
+    // the arrow and the item label side by side (tap target + accessible name = the visible label).
+    // Placed after the `--mobile` / `--mobile.is-compact` rules (same 0,3,0 specificity) so it wins
+    // on source order over the 25 % tab `flex-basis`, the compact `padding-inline` and the compact
+    // 2rem `.is-compact .#{$block}__nav-arrow` size.
+    &--mobile .#{$block}__action-bar .#{$block}__nav-container {
+        flex: 1 1 100%;
+        min-inline-size: 0;
+        padding: 0;
+    }
+
+    &--mobile .#{$block}__action-bar .#{$block}__nav-arrow {
+        flex: 1 1 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        inline-size: 100%;
+        block-size: auto;
+        min-inline-size: 0;
+        padding: 0.875rem 1rem;
+        gap: 0.75rem;
+        border-radius: 0;
+
+        // The bar clips its overflow, so keep the focus ring inside the row.
+        &:focus {
+            outline-offset: -0.125rem;
+        }
+
+        // No ring after a tap or click; keyboard focus keeps it (WCAG 2.4.7).
+        &:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        .#{$block}__action-label {
+            display: block;
+            min-inline-size: 0;
+            -webkit-line-clamp: unset;
+            text-align: start;
+            font-size: var(--sapFontSize);
+
+            // One line: keep the button's line height, not the two-line tab label's.
+            line-height: inherit;
+            font-weight: normal;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    // ── Content panel ────────────────────────────────────────────────────────
+    // The content panel is always an in-flow flex sibling that pushes the main content.
+    // Width = expanded bar width − collapsed bar width so the total footprint
+    // (action bar + content panel) always equals $fd-side-panel-expanded-width.
+
+    &__content-panel {
+        @include fd-reset();
+
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        block-size: 100%;
+
+        // Width is driven solely by the resize variable; min/max clamping is enforced in JS
+        // (SplitterDirective) against the outer container, since a CSS `%` max would resolve
+        // against this element's containing block, not the page container.
+        // Default = $fd-side-panel-content-panel-default-width (expanded total − collapsed bar),
+        // so opening the content panel does not widen the total footprint beyond 20rem.
+        inline-size: var(--fd-side-panel-content-panel-width, #{$fd-side-panel-content-panel-default-width});
+        background: var(--sapGroup_ContentBackground);
+        box-shadow: var(--sapContent_Shadow0);
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    // Content panel placement: the DOM already follows the visual order for each side (see the
+    // template), so no CSS `order` is needed.
+    // clip-path: clip the action-bar-facing shadow so the two box-shadows don't overlap.
+    // Single-action mode is excluded via :not() — the action bar is hidden there, so
+    // all four content-panel corners must remain rounded with no clipping.
+    &--right &__content-panel {
+        border-start-start-radius: var(--sapTile_BorderCornerRadius);
+        border-end-start-radius: var(--sapTile_BorderCornerRadius);
+    }
+
+    &--right:not(.#{$block}--single-action) &__content-panel {
+        clip-path: inset(-100rem 0 -100rem -100rem); // LTR: clip right (action-bar-facing) shadow
+
+        [dir='rtl'] & {
+            clip-path: inset(-100rem -100rem -100rem 0); // RTL: junction on left side
+        }
+    }
+
+    &--left &__content-panel {
+        border-start-end-radius: var(--sapTile_BorderCornerRadius);
+        border-end-end-radius: var(--sapTile_BorderCornerRadius);
+    }
+
+    &--left:not(.#{$block}--single-action) &__content-panel {
+        clip-path: inset(-100rem -100rem -100rem 0); // LTR: clip left (action-bar-facing) shadow
+
+        [dir='rtl'] & {
+            clip-path: inset(-100rem 0 -100rem -100rem); // RTL: junction on right side
+        }
+    }
+
+    // ── Single-action mode ──────────────────────────────────────────────────
+    // When there is exactly one item the panel behaves as a simple side-drawer.
+    // The narrow action bar is hidden while the panel is open; the nav arrow
+    // moves into the content panel header as the close control; the content panel
+    // expands to the full $fd-side-panel-expanded-width with all four corners rounded.
+
+    &--single-action.#{$block}--open .#{$block}__action-bar {
+        display: none;
+    }
+
+    &--single-action.#{$block}--right .#{$block}__content-panel {
+        inline-size: var(--fd-side-panel-content-panel-width, #{$fd-side-panel-expanded-width});
+    }
+
+    &--single-action.#{$block}--left .#{$block}__content-panel {
+        inline-size: var(--fd-side-panel-content-panel-width, #{$fd-side-panel-expanded-width});
+    }
+
+    &__content-panel-header {
+        @include fd-reset();
+
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+
+    &__content-panel-icon {
+        @include fd-reset();
+
+        flex-shrink: 0;
+        font-size: var(--sapFontHeader5Size);
+        color: var(--sapTextColor);
+    }
+
+    &__content-panel-title {
+        @include fd-reset();
+
+        flex: 1 1 auto;
+        font-size: var(--sapFontHeader5Size);
+        font-weight: bold;
+        color: var(--sapTextColor);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__content-panel-close {
+        @include fd-reset();
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        inline-size: $fd-side-panel-action-size-cozy;
+        block-size: $fd-side-panel-action-size-cozy;
+        padding: 0;
+        border: none;
+        border-radius: var(--sapButton_BorderCornerRadius);
+        background: transparent;
+        color: var(--sapContent_Selected_ForegroundColor);
+        cursor: pointer;
+        appearance: none;
+
+        // `.is-hover` / `.is-focus` are for demo purposes (static examples).
+        &:hover,
+        &.is-hover {
+            background: var(--sapList_Hover_Background);
+        }
+
+        &:focus,
+        &.is-focus {
+            outline: 0.125rem solid var(--sapContent_Selected_ForegroundColor);
+            outline-offset: 0.0625rem;
+        }
+    }
+
+    &__content-panel-body {
+        @include fd-reset();
+
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 1rem;
+
+        // Inset ring: the default one is clipped by the panel's overflow.
+        &:focus-visible {
+            outline: 0.125rem solid var(--sapContent_Selected_ForegroundColor);
+            outline-offset: -0.125rem;
+        }
+    }
+
+    // ── Mobile open state (fd-side-panel--mobile.#{$block}--open) ────────
+    // The region covers the host: content panel full screen on top, tab bar at the bottom.
+    // Placed after the desktop content-panel rules so it wins on source order; nested under
+    // the region to outrank `[dir='rtl'] .--right/--left:not(--single-action) .content-panel`
+    // (0,4,0) clip-path and `.--single-action.--right/--left .content-panel` (0,3,0) width.
+
+    &--mobile.#{$block}--open .#{$block}__region {
+        position: absolute;
+        inset: 0;
+
+        // Above main (an isolated stacking context) whatever the DOM order: side='left' puts the
+        // region before main, where main's positioned content would otherwise paint over it.
+        z-index: 1;
+        flex-direction: column;
+        block-size: auto;
+        background: var(--sapBackgroundColor);
+
+        .#{$block}__content-panel {
+            order: 0;
+            flex: 1 1 auto;
+            inline-size: 100%;
+            block-size: auto;
+            min-block-size: 0;
+            border: none;
+            border-radius: 0;
+            clip-path: none;
+            box-shadow: none;
+        }
+
+        // DOM order is bar → content for side='left'; force the bar to the bottom.
+        .#{$block}__action-bar {
+            order: 1;
+            flex-shrink: 0;
+        }
+
+        // Focus moves to the close button when the panel opens; show its ring for keyboard focus only.
+        .#{$block}__content-panel-close:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        .#{$block}__content-panel-header {
+            padding-block: 0.1875rem;
+            padding-inline: 1rem;
+
+            // Keeps the header 3.125rem high with the smaller close button below.
+            min-block-size: 3.125rem;
+            box-sizing: border-box;
+            background: var(--sapGroup_ContentBackground);
+
+            // Inset so the line stays inside the header, clear of the body's focus ring.
+            box-shadow: inset 0 -0.0625rem 0 0 var(--sapGroup_ContentBorderColor);
+        }
+
+        // Smaller than the bar's 2.75rem button so its focus ring (2px + 1px offset) keeps clear of
+        // the header's top and bottom edges instead of touching them.
+        .#{$block}__content-panel-close {
+            inline-size: 2.25rem;
+            block-size: 2.25rem;
+        }
+
+        // Single item: the whole header is the button and the chevron is decoration, so it has no
+        // hover colour of its own (the base close-button hover would otherwise paint it) and the
+        // focus ring belongs to the header.
+        .#{$block}__content-panel-close--decorative,
+        .#{$block}__content-panel-close--decorative:hover,
+        .#{$block}__content-panel-close--decorative.is-hover {
+            background: transparent;
+        }
+
+        .#{$block}__content-panel-header--toggle {
+            cursor: pointer;
+
+            &:focus {
+                outline: 0.125rem solid var(--sapContent_Selected_ForegroundColor);
+                outline-offset: -0.125rem;
+            }
+
+            &:focus:not(:focus-visible) {
+                outline: none;
+            }
+        }
+
+        // Offset by the close button + gap so the title is centred on the header, not the free space.
+        .#{$block}__content-panel-title {
+            margin-inline-start: calc(#{$fd-side-panel-action-size-cozy} + 0.5rem);
+            text-align: center;
+            font-size: var(--sapFontHeader6Size);
+            color: var(--sapTextColor);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    // Leaves room for the tab bar's 0.0625rem upward separator shadow, which would hide the body's
+    // focus ring. Not needed for single-action (bar hidden while open).
+    &--mobile.#{$block}--open:not(.#{$block}--single-action)
+        .#{$block}__region
+        .#{$block}__content-panel {
+        margin-block-end: 0.0625rem;
+    }
+
+    &--mobile.#{$block}--open.is-compact .#{$block}__region {
+        .#{$block}__content-panel-header {
+            padding-block: 0.5rem;
+            min-block-size: 0;
+        }
+
+        .#{$block}__content-panel-close {
+            inline-size: $fd-side-panel-action-size-compact;
+            block-size: $fd-side-panel-action-size-compact;
+        }
+
+        .#{$block}__content-panel-title {
+            margin-inline-start: calc(#{$fd-side-panel-action-size-compact} + 0.5rem);
+        }
+    }
+
+    // Single action on phone: the down-arrow button sits before the title
+    // and the pair is centred, mirroring the closed bar (up arrow + label). No title offset.
+    // (0,5,0)+ to outrank the cozy and compact title offsets above.
+    &--mobile.#{$block}--open.#{$block}--single-action .#{$block}__region {
+        .#{$block}__content-panel-header {
+            justify-content: center;
+        }
+
+        .#{$block}__content-panel-title {
+            flex: 0 1 auto;
+            margin-inline-start: 0;
+        }
+    }
+
+    // ── Main (page) content slot ──────────────────────────────────────────────
+    // Projected `fd-side-panel-main`. The content panel is always in-flow
+    // and pushes the main slot aside.
+
+    flex: 1 1 auto;
+    min-inline-size: 0;
+
+    .#{$block}__main-container {
+        @include fd-reset();
+
+        display: block;
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        block-size: 100%;
+        overflow: auto;
+
+        // Inset ring: the default one is clipped by the host and covered by the action bar.
+        &:focus-visible {
+            outline: 0.125rem solid var(--sapContent_Selected_ForegroundColor);
+            outline-offset: -0.125rem;
+        }
+    }
+
+    // Mobile: the main content is the scroll container, sized by the column flex (after the base
+    // rule above, same specificity, so it wins) — its `scroll` events drive hiding the tab labels.
+    &--mobile .#{$block}__main-container {
+        order: 0;
+        flex: 1 1 0;
+        block-size: auto;
+        min-block-size: 0;
+        overflow: hidden auto;
+
+        // Own stacking context: z-indexed content in main stays below the full-screen panel.
+        isolation: isolate;
+    }
+
+    // ── Resizer (resize handle) positioning ──────────────────────────────────
+    // The splitter's visual bar (grip, fading lines, cursor, focus ring) lives in
+    // `fd-resize-splitter`'s own SCSS. Here we only place the `.#{$block}__resizer`
+    // element in the flex flow. It renders only when `showSplitter` is true, sitting
+    // between the main content and the content panel (see the template for the per-side DOM order).
+    &__resizer {
+        @include fd-reset();
+
+        flex: 0 0 auto;
+        align-self: stretch;
+    }
+}
+
+// The landmark wrapper around action bar + content panel + splitter. Source order is the visual
+// order for each side (right: main | resizer | content | bar; left: bar | content | resizer | main),
+// so no CSS `order` is used.
+.#{$block}__region {
+    display: flex;
+    flex: 0 0 auto;
+    block-size: 100%;
+    min-inline-size: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Overflow menu body — separator alignment (portalled, outside .#{$block})
+// The overflow trigger sits centred inside a full-width action-container row that
+// has 0.75rem padding on each side (cozy) or 1rem (compact). CDK positions the
+// fd-menu body relative to the trigger button's edge, so the body is inset from
+// the action bar's content-facing edge (the separator) by one padding unit.
+// transform: translateX compensates by shifting the body flush with that edge.
+// In RTL the bar's physical side is flipped (flex-end = left), so the menu opens
+// in the opposite direction and the translateX must be negated.
+// ---------------------------------------------------------------------------
+
+.#{$block}__overflow-menu-body {
+    @include fd-reset();
+
+    // Icons in overflow list match the action bar icon color (spec B2).
+    .fd-menu__addon-before {
+        color: var(--sapContent_Selected_ForegroundColor);
+    }
+
+    // Overflow item indicator: "(count)" followed by the red badge dot, at the
+    // inline-end of the menu item. The dot sits top-aligned like a superscript.
+    .#{$block}__overflow-menu-indicator {
+        display: inline-flex;
+        align-items: flex-start;
+        flex-shrink: 0;
+        gap: 0.125rem;
+
+        // The menu link has no inline-end padding (rows normally end in an after-addon),
+        // so reserve space on both sides to keep the dot clear of the menu edge.
+        margin-inline: 0.5rem;
+        align-self: center;
+    }
+
+    .#{$block}__overflow-menu-count {
+        font-family: var(--sapFontFamily);
+        font-size: var(--sapFontSize);
+        font-weight: 400;
+        line-height: 1rem;
+        color: var(--sapContent_LabelColor);
+        white-space: nowrap;
+
+        // Keep "(9+)" from being bidi-reordered in RTL.
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+
+    // 0.5rem including a 0.0625rem border.
+    // A cleared dot scales to 0 and keeps its place.
+    .#{$block}__overflow-menu-dot {
+        flex-shrink: 0;
+        box-sizing: border-box;
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        border-radius: 50%;
+        background: var(--sapContent_BadgeBackground);
+        border: 0.0625rem solid var(--sapContent_BadgeBorderColor);
+        transform: scale(1);
+
+        &.is-hidden {
+            transform: scale(0);
+        }
+    }
+
+    &--right {
+        &.#{$block}__overflow-menu-body--cozy {
+            transform: translateX(-$fd-side-panel-action-container-padding-cozy);
+
+            [dir='rtl'] & {
+                transform: translateX($fd-side-panel-action-container-padding-cozy);
+            }
+        }
+
+        &.#{$block}__overflow-menu-body--compact {
+            transform: translateX(-$fd-side-panel-action-container-padding-compact);
+
+            [dir='rtl'] & {
+                transform: translateX($fd-side-panel-action-container-padding-compact);
+            }
+        }
+    }
+
+    &--left {
+        &.#{$block}__overflow-menu-body--cozy {
+            transform: translateX($fd-side-panel-action-container-padding-cozy);
+
+            [dir='rtl'] & {
+                transform: translateX(-$fd-side-panel-action-container-padding-cozy);
+            }
+        }
+
+        &.#{$block}__overflow-menu-body--compact {
+            transform: translateX($fd-side-panel-action-container-padding-compact);
+
+            [dir='rtl'] & {
+                transform: translateX(-$fd-side-panel-action-container-padding-compact);
+            }
+        }
+    }
+}

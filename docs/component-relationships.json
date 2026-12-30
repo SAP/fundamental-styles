@@ -568,6 +568,12 @@
       "subcategory": "sidebar"
     },
     {
+      "id": "side-panel",
+      "name": "Side Panel",
+      "category": "uncategorized",
+      "subcategory": null
+    },
+    {
       "id": "skeleton",
       "name": "Skeleton",
       "category": "feedback",
@@ -3347,7 +3353,7 @@
     }
   ],
   "analytics": {
-    "totalComponents": 120,
+    "totalComponents": 121,
     "totalRelationships": 345,
     "hubComponents": [
       {
