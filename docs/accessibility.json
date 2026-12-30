@@ -2815,7 +2815,8 @@
         "menuitem",
         "region",
         "toolbar",
-        "menubar"
+        "menubar",
+        "menu"
       ],
       "requiredAttrs": [
         {
@@ -2854,11 +2855,20 @@
             "vertical",
             "horizontal"
           ]
+        },
+        {
+          "name": "aria-haspopup",
+          "purpose": "Indicates popup type (menu/listbox/dialog)",
+          "exampleValues": [
+            "menu"
+          ]
         }
       ],
       "keyboardSupport": [
         "Enter",
-        "Space"
+        "Space",
+        "Arrow keys",
+        "Escape"
       ],
       "focusManagement": "Uses tabindex for focus management",
       "notes": [
