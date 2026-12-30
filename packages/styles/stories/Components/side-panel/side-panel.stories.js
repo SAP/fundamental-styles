@@ -5,6 +5,12 @@ import compactExampleHtml from './compact.example.html?raw';
 import mobileExampleHtml from './mobile.example.html?raw';
 import statesExampleHtml from './states.example.html?raw';
 import overflowMenuExampleHtml from './overflow-menu.example.html?raw';
+import leftExampleHtml from './left.example.html?raw';
+import singleActionExampleHtml from './single-action.example.html?raw';
+import mobileOpenExampleHtml from './mobile-open.example.html?raw';
+import mobileSingleActionExampleHtml from './mobile-single-action.example.html?raw';
+import expandedStatesExampleHtml from './expanded-states.example.html?raw';
+import badgesExampleHtml from './badges.example.html?raw';
 import '../../../src/side-panel.scss';
 import '../../../src/icon.scss';
 import '../../../src/menu.scss';
@@ -62,26 +68,6 @@ ContentPanel.parameters = {
     }
 };
 
-export const Compact = () => compactExampleHtml;
-
-Compact.parameters = {
-    docs: {
-        description: {
-            story: 'Compact density (`is-compact`) uses a 4rem wide bar with smaller actions.'
-        }
-    }
-};
-
-export const States = () => statesExampleHtml;
-
-States.parameters = {
-    docs: {
-        description: {
-            story: 'Interaction states. The `is-hover` and `is-focus` classes (and `is-focused` on the item row, which frameworks set for the roving focus) are for demo purposes: apply `is-hover` to an item row (`fd-side-panel__action-container`), the navigation arrow or the overflow toggle, and `is-focus` to the navigation arrow. The selected item uses `is-active`, a disabled item `is-disabled`.'
-        }
-    }
-};
-
 export const OverflowMenu = () => overflowMenuExampleHtml;
 
 OverflowMenu.storyName = 'Overflow Menu';
@@ -93,12 +79,98 @@ OverflowMenu.parameters = {
     }
 };
 
+export const States = () => statesExampleHtml;
+
+States.storyName = 'States';
+States.parameters = {
+    docs: {
+        description: {
+            story: 'Interaction states. The `is-hover` and `is-focus` classes (and `is-focused` on the item row, which frameworks set for the roving focus) are for demo purposes: apply `is-hover` to an item row (`fd-side-panel__action-container`), the navigation arrow or the overflow toggle, and `is-focus` to the navigation arrow. The selected item uses `is-active`, a disabled item `is-disabled`. The close button of the content panel takes `is-hover` and `is-focus` too.'
+        }
+    }
+};
+
+export const ExpandedRailStates = () => expandedStatesExampleHtml;
+
+ExpandedRailStates.storyName = 'Expanded States';
+ExpandedRailStates.parameters = {
+    docs: {
+        description: {
+            story: 'The expanded rail in its states: active (`is-active`), hover (`is-hover`), focus (`is-focused`), disabled (`is-disabled`), an item with a badge, a label that is truncated with an ellipsis and the overflow row with its Show more label.'
+        }
+    }
+};
+
+export const Badges = () => badgesExampleHtml;
+
+Badges.parameters = {
+    docs: {
+        description: {
+            story: 'An item badge (`fd-side-panel__action-badge`) is an attention dot (`__action-badge-dot`) with an optional count (`__action-badge-count`). Omit the count for a dot only, add `is-hidden` to the dot for a count only, and use `9+` for large counts. The badge is shown in the bar, in the expanded rail and on the overflow toggle.'
+        }
+    }
+};
+
+export const Compact = () => compactExampleHtml;
+
+Compact.parameters = {
+    docs: {
+        description: {
+            story: 'Compact density (`is-compact`) uses a 4rem wide bar with smaller actions, collapsed and with the content panel open.'
+        }
+    }
+};
+
+export const LeftSide = () => leftExampleHtml;
+
+LeftSide.storyName = 'Left Side';
+LeftSide.parameters = {
+    docs: {
+        description: {
+            story: 'With `fd-side-panel--left` the panel is anchored to the start edge. The DOM order is bar, content panel, then the main content, so the tab order follows the visual order. The arrows point the other way.'
+        }
+    }
+};
+
+export const SingleAction = () => singleActionExampleHtml;
+
+SingleAction.storyName = 'Single Action';
+SingleAction.parameters = {
+    docs: {
+        description: {
+            story: 'With a single item (`fd-side-panel--single-action`) the bar has only the navigation arrow. When the panel is open, the bar is hidden, the content panel takes the full expanded width and the arrow moves into its header as the close button.'
+        }
+    }
+};
+
 export const Mobile = () => mobileExampleHtml;
 
 Mobile.parameters = {
     docs: {
         description: {
             story: 'On phones (`fd-side-panel--mobile`) the bar becomes a bottom tab bar with labels under the icons.'
+        }
+    }
+};
+
+export const MobileOpen = () => mobileOpenExampleHtml;
+
+MobileOpen.storyName = 'Mobile Open';
+MobileOpen.parameters = {
+    docs: {
+        description: {
+            story: 'On phones, `fd-side-panel--mobile` with `fd-side-panel--open` shows the content panel full screen above the tab bar, with a title and a close button in the header.'
+        }
+    }
+};
+
+export const MobileSingleAction = () => mobileSingleActionExampleHtml;
+
+MobileSingleAction.storyName = 'Mobile Single Action';
+MobileSingleAction.parameters = {
+    docs: {
+        description: {
+            story: 'A single item on a phone: the closed bar is one row (arrow and label) that opens the panel. When open, the bar is hidden and the whole header (down arrow and title) is the button that closes it.'
         }
     }
 };

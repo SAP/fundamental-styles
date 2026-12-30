@@ -55538,11 +55538,275 @@ exports[`Check stories > Components/Side Navigation > Story LongText > Should ma
 "
 `;
 
+exports[`Check stories > Components/Side Panel > Story Badges > Should match snapshot 1`] = `
+"<div style=\\"display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start\\">
+    <div>
+        <p style=\\"margin: 0 0 0.5rem; color: var(--sapContent_LabelColor)\\">Cozy, collapsed</p>
+        <div style=\\"block-size: 38rem; inline-size: 22rem; display: flex; background: var(--sapBackgroundColor)\\">
+            <div class=\\"fd-side-panel fd-side-panel--right\\">
+                <div class=\\"fd-side-panel__main-container\\">
+                    <p style=\\"padding: 1rem; margin: 0; color: var(--sapTextColor)\\">Dot and count, dot only, count only, a large count and no badge</p>
+                </div>
+                <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+                    <div class=\\"fd-side-panel__action-bar\\">
+                        <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                            <button
+                                type=\\"button\\"
+                                class=\\"fd-side-panel__nav-arrow\\"
+                                aria-expanded=\\"false\\"
+                                aria-label=\\"Expand\\"
+                                title=\\"Expand\\"
+                            >
+                                <span class=\\"sap-icon--slim-arrow-left\\" aria-hidden=\\"true\\"></span>
+                            </button>
+                        </div>
+                        <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
+                            <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container is-active\\"
+                                    aria-expanded=\\"true\\"
+                                    aria-label=\\"Dot and count, 5 new\\"
+                                    title=\\"Dot and count, 5 new\\"
+                                    tabindex=\\"0\\"
+                                >
+                                    <span class=\\"fd-side-panel__action is-active\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                            <span class=\\"fd-side-panel__action-badge-count\\">
+                                                <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Dot only, needs attention\\"
+                                    title=\\"Dot only, needs attention\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                        </span>
+                                    </span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Count only, 12 new\\"
+                                    title=\\"Count only, 12 new\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--email\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot is-hidden\\"></span>
+                                            <span class=\\"fd-side-panel__action-badge-count\\">
+                                                <span class=\\"fd-side-panel__action-badge-count-text\\">12</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Large count, more than 9 new\\"
+                                    title=\\"Large count, more than 9 new\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--document\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                            <span class=\\"fd-side-panel__action-badge-count\\">
+                                                <span class=\\"fd-side-panel__action-badge-count-text\\">9+</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"No badge\\"
+                                    title=\\"No badge\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                                    </span>
+                                </li>
+                            </ul>
+                            <div class=\\"fd-side-panel__action-container\\">
+                                <button
+                                    type=\\"button\\"
+                                    class=\\"fd-side-panel__overflow-toggle\\"
+                                    aria-label=\\"Show more\\"
+                                    title=\\"Show more\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"sap-icon--overflow\\" aria-hidden=\\"true\\"></span>
+                                    <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                        <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <p style=\\"margin: 0 0 0.5rem; color: var(--sapContent_LabelColor)\\">Cozy, expanded</p>
+        <div style=\\"block-size: 38rem; inline-size: 30rem; display: flex; background: var(--sapBackgroundColor)\\">
+            <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--expanded\\">
+                <div class=\\"fd-side-panel__main-container\\">
+                    <p style=\\"padding: 1rem; margin: 0; color: var(--sapTextColor)\\">Dot and count, dot only, count only, a large count and no badge</p>
+                </div>
+                <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+                    <div class=\\"fd-side-panel__action-bar\\">
+                        <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                            <button
+                                type=\\"button\\"
+                                class=\\"fd-side-panel__nav-arrow\\"
+                                aria-expanded=\\"true\\"
+                                aria-label=\\"Collapse\\"
+                                title=\\"Collapse\\"
+                            >
+                                <span class=\\"sap-icon--navigation-right-arrow\\" aria-hidden=\\"true\\"></span>
+                            </button>
+                        </div>
+                        <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
+                            <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container is-active\\"
+                                    aria-expanded=\\"true\\"
+                                    aria-label=\\"Dot and count, 5 new\\"
+                                    title=\\"Dot and count, 5 new\\"
+                                    tabindex=\\"0\\"
+                                >
+                                    <span class=\\"fd-side-panel__action is-active\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                            <span class=\\"fd-side-panel__action-badge-count\\">
+                                                <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Dot and count</span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Dot only, needs attention\\"
+                                    title=\\"Dot only, needs attention\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                        </span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Dot only</span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Count only, 12 new\\"
+                                    title=\\"Count only, 12 new\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--email\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot is-hidden\\"></span>
+                                            <span class=\\"fd-side-panel__action-badge-count\\">
+                                                <span class=\\"fd-side-panel__action-badge-count-text\\">12</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Count only</span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Large count, more than 9 new\\"
+                                    title=\\"Large count, more than 9 new\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--document\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                            <span class=\\"fd-side-panel__action-badge-count\\">
+                                                <span class=\\"fd-side-panel__action-badge-count-text\\">9+</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Large count</span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"No badge\\"
+                                    title=\\"No badge\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">No badge</span>
+                                </li>
+                            </ul>
+                            <div class=\\"fd-side-panel__action-container\\">
+                                <button
+                                    type=\\"button\\"
+                                    class=\\"fd-side-panel__overflow-toggle\\"
+                                    aria-label=\\"Show more\\"
+                                    title=\\"Show more\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"sap-icon--overflow\\" aria-hidden=\\"true\\"></span>
+                                    <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                        <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                    </span>
+                                </button>
+                                <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Show more</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+"
+`;
+
 exports[`Check stories > Components/Side Panel > Story Collapsed > Should match snapshot 1`] = `
 "<div style=\\"block-size: 31rem; background: var(--sapBackgroundColor)\\">
     <div class=\\"fd-side-panel fd-side-panel--right\\">
         <div class=\\"fd-side-panel__main-container\\">
-            <p style=\\"padding: 1rem; margin: 0\\">Page content</p>
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
         </div>
         <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
             <div class=\\"fd-side-panel__action-bar\\">
@@ -55635,92 +55899,172 @@ exports[`Check stories > Components/Side Panel > Story Collapsed > Should match 
 `;
 
 exports[`Check stories > Components/Side Panel > Story Compact > Should match snapshot 1`] = `
-"<div style=\\"block-size: 31rem; background: var(--sapBackgroundColor)\\">
-    <div class=\\"fd-side-panel fd-side-panel--right is-compact\\">
-        <div class=\\"fd-side-panel__main-container\\">
-            <p style=\\"padding: 1rem; margin: 0\\">Page content</p>
-        </div>
-        <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
-            <div class=\\"fd-side-panel__action-bar\\">
-                <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
-                    <button
-                        type=\\"button\\"
-                        class=\\"fd-side-panel__nav-arrow\\"
-                        aria-expanded=\\"false\\"
-                        aria-label=\\"Expand\\"
-                        title=\\"Expand\\"
-                    >
-                        <span class=\\"sap-icon--slim-arrow-left\\" aria-hidden=\\"true\\"></span>
-                    </button>
+"<div>
+    <p style=\\"margin: 0 0 0.5rem; color: var(--sapContent_LabelColor)\\">Collapsed</p>
+    <div style=\\"block-size: 24rem; display: flex; background: var(--sapBackgroundColor)\\">
+        <div class=\\"fd-side-panel fd-side-panel--right is-compact\\">
+            <div class=\\"fd-side-panel__main-container\\">
+                <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                    <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                    <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
                 </div>
-                <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
-                    <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
-                        <li
-                            role=\\"menuitem\\"
-                            class=\\"fd-side-panel__action-container is-active\\"
-                            aria-expanded=\\"true\\"
-                            aria-label=\\"Home\\"
-                            title=\\"Home\\"
-                            tabindex=\\"0\\"
-                        >
-                            <span class=\\"fd-side-panel__action is-active\\">
-                                <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
-                            </span>
-                        </li>
-                        <li
-                            role=\\"menuitem\\"
-                            class=\\"fd-side-panel__action-container\\"
-                            aria-expanded=\\"false\\"
-                            aria-label=\\"Notifications, 5 new\\"
-                            title=\\"Notifications, 5 new\\"
-                            tabindex=\\"-1\\"
-                        >
-                            <span class=\\"fd-side-panel__action\\">
-                                <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
-                                <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
-                                    <span class=\\"fd-side-panel__action-badge-dot\\"></span>
-                                    <span class=\\"fd-side-panel__action-badge-count\\">
-                                        <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
-                                    </span>
-                                </span>
-                            </span>
-                        </li>
-                        <li
-                            role=\\"menuitem\\"
-                            class=\\"fd-side-panel__action-container\\"
-                            aria-expanded=\\"false\\"
-                            aria-label=\\"Settings\\"
-                            title=\\"Settings\\"
-                            tabindex=\\"-1\\"
-                        >
-                            <span class=\\"fd-side-panel__action\\">
-                                <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
-                            </span>
-                        </li>
-                        <li
-                            role=\\"menuitem\\"
-                            class=\\"fd-side-panel__action-container is-disabled\\"
-                            aria-expanded=\\"false\\"
-                            aria-label=\\"Add\\"
-                            aria-disabled=\\"true\\"
-                            title=\\"Add\\"
-                            tabindex=\\"-1\\"
-                        >
-                            <span class=\\"fd-side-panel__action\\">
-                                <span class=\\"fd-side-panel__action-icon sap-icon--add\\" aria-hidden=\\"true\\"></span>
-                            </span>
-                        </li>
-                    </ul>
-                    <div class=\\"fd-side-panel__action-container\\">
+            </div>
+            <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+                <div class=\\"fd-side-panel__action-bar\\">
+                    <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
                         <button
                             type=\\"button\\"
-                            class=\\"fd-side-panel__overflow-toggle\\"
-                            aria-label=\\"Show more\\"
-                            title=\\"Show more\\"
-                            tabindex=\\"-1\\"
+                            class=\\"fd-side-panel__nav-arrow\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Expand\\"
+                            title=\\"Expand\\"
                         >
-                            <span class=\\"sap-icon--overflow\\" aria-hidden=\\"true\\"></span>
+                            <span class=\\"sap-icon--slim-arrow-left\\" aria-hidden=\\"true\\"></span>
                         </button>
+                    </div>
+                    <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
+                        <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
+                            <li
+                                role=\\"menuitem\\"
+                                class=\\"fd-side-panel__action-container is-active\\"
+                                aria-expanded=\\"true\\"
+                                aria-label=\\"Home\\"
+                                title=\\"Home\\"
+                                tabindex=\\"0\\"
+                            >
+                                <span class=\\"fd-side-panel__action is-active\\">
+                                    <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                                </span>
+                            </li>
+                            <li
+                                role=\\"menuitem\\"
+                                class=\\"fd-side-panel__action-container\\"
+                                aria-expanded=\\"false\\"
+                                aria-label=\\"Notifications, 5 new\\"
+                                title=\\"Notifications, 5 new\\"
+                                tabindex=\\"-1\\"
+                            >
+                                <span class=\\"fd-side-panel__action\\">
+                                    <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                    <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                        <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge-count\\">
+                                            <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
+                                        </span>
+                                    </span>
+                                </span>
+                            </li>
+                            <li
+                                role=\\"menuitem\\"
+                                class=\\"fd-side-panel__action-container\\"
+                                aria-expanded=\\"false\\"
+                                aria-label=\\"Settings\\"
+                                title=\\"Settings\\"
+                                tabindex=\\"-1\\"
+                            >
+                                <span class=\\"fd-side-panel__action\\">
+                                    <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                                </span>
+                            </li>
+                        </ul>
+                        <div class=\\"fd-side-panel__action-container\\">
+                            <button
+                                type=\\"button\\"
+                                class=\\"fd-side-panel__overflow-toggle\\"
+                                aria-label=\\"Show more\\"
+                                title=\\"Show more\\"
+                                tabindex=\\"-1\\"
+                            >
+                                <span class=\\"sap-icon--overflow\\" aria-hidden=\\"true\\"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div style=\\"block-size: 1.5rem\\"></div>
+<div>
+    <p style=\\"margin: 0 0 0.5rem; color: var(--sapContent_LabelColor)\\">Open</p>
+    <div style=\\"block-size: 24rem; display: flex; background: var(--sapBackgroundColor)\\">
+        <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--open is-compact\\">
+            <div class=\\"fd-side-panel__main-container\\">
+                <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                    <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                    <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                </div>
+            </div>
+            <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+                <div class=\\"fd-side-panel__content-panel\\" tabindex=\\"-1\\" role=\\"region\\" aria-label=\\"Notifications\\">
+                    <div class=\\"fd-side-panel__content-panel-header\\">
+                        <span class=\\"fd-side-panel__content-panel-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                        <span class=\\"fd-side-panel__content-panel-title\\">Notifications</span>
+                        <button type=\\"button\\" class=\\"fd-side-panel__content-panel-close\\" aria-label=\\"Close\\" title=\\"Close\\">
+                            <span class=\\"sap-icon--decline\\" aria-hidden=\\"true\\"></span>
+                        </button>
+                    </div>
+                    <div class=\\"fd-side-panel__content-panel-body\\">
+                        <p style=\\"margin: 0\\">Content of the active action is displayed here.</p>
+                    </div>
+                </div>
+                <div class=\\"fd-side-panel__action-bar\\">
+                    <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                        <button
+                            type=\\"button\\"
+                            class=\\"fd-side-panel__nav-arrow\\"
+                            aria-expanded=\\"true\\"
+                            aria-label=\\"Collapse\\"
+                            title=\\"Collapse\\"
+                        >
+                            <span class=\\"sap-icon--navigation-right-arrow\\" aria-hidden=\\"true\\"></span>
+                        </button>
+                    </div>
+                    <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
+                        <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
+                            <li
+                                role=\\"menuitem\\"
+                                class=\\"fd-side-panel__action-container\\"
+                                aria-expanded=\\"false\\"
+                                aria-label=\\"Home\\"
+                                title=\\"Home\\"
+                                tabindex=\\"-1\\"
+                            >
+                                <span class=\\"fd-side-panel__action\\">
+                                    <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                                </span>
+                            </li>
+                            <li
+                                role=\\"menuitem\\"
+                                class=\\"fd-side-panel__action-container is-active\\"
+                                aria-expanded=\\"true\\"
+                                aria-label=\\"Notifications, 5 new\\"
+                                title=\\"Notifications, 5 new\\"
+                                tabindex=\\"0\\"
+                            >
+                                <span class=\\"fd-side-panel__action is-active\\">
+                                    <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                    <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                        <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge-count\\">
+                                            <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
+                                        </span>
+                                    </span>
+                                </span>
+                            </li>
+                            <li
+                                role=\\"menuitem\\"
+                                class=\\"fd-side-panel__action-container\\"
+                                aria-expanded=\\"false\\"
+                                aria-label=\\"Settings\\"
+                                title=\\"Settings\\"
+                                tabindex=\\"-1\\"
+                            >
+                                <span class=\\"fd-side-panel__action\\">
+                                    <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                                </span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -55734,7 +56078,11 @@ exports[`Check stories > Components/Side Panel > Story ContentPanel > Should mat
 "<div style=\\"block-size: 24rem; background: var(--sapBackgroundColor)\\">
     <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--open\\">
         <div class=\\"fd-side-panel__main-container\\">
-            <p style=\\"padding: 1rem; margin: 0\\">Page content</p>
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
         </div>
         <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
             <div class=\\"fd-side-panel__content-panel\\" tabindex=\\"-1\\" role=\\"region\\" aria-label=\\"Notifications\\">
@@ -55823,7 +56171,11 @@ exports[`Check stories > Components/Side Panel > Story Expanded > Should match s
 "<div style=\\"block-size: 26rem; background: var(--sapBackgroundColor)\\">
     <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--expanded\\">
         <div class=\\"fd-side-panel__main-container\\">
-            <p style=\\"padding: 1rem; margin: 0\\">Page content</p>
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
         </div>
         <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
             <div class=\\"fd-side-panel__action-bar\\">
@@ -55906,11 +56258,233 @@ exports[`Check stories > Components/Side Panel > Story Expanded > Should match s
 "
 `;
 
+exports[`Check stories > Components/Side Panel > Story ExpandedRailStates > Should match snapshot 1`] = `
+"<div style=\\"display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start\\">
+    <div>
+        <p style=\\"margin: 0 0 0.5rem; color: var(--sapContent_LabelColor)\\">Cozy, right</p>
+        <div style=\\"block-size: 38rem; inline-size: 30rem; display: flex; background: var(--sapBackgroundColor)\\">
+            <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--expanded\\">
+                <div class=\\"fd-side-panel__main-container\\">
+                    <p style=\\"padding: 1rem; margin: 0; color: var(--sapTextColor)\\">Active, hover, focus, disabled, a badge, a truncated label and the overflow row</p>
+                </div>
+                <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+                    <div class=\\"fd-side-panel__action-bar\\">
+                        <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                            <button
+                                type=\\"button\\"
+                                class=\\"fd-side-panel__nav-arrow\\"
+                                aria-expanded=\\"true\\"
+                                aria-label=\\"Collapse\\"
+                                title=\\"Collapse\\"
+                            >
+                                <span class=\\"sap-icon--navigation-right-arrow\\" aria-hidden=\\"true\\"></span>
+                            </button>
+                        </div>
+                        <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
+                            <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container is-active\\"
+                                    aria-expanded=\\"true\\"
+                                    aria-label=\\"Active\\"
+                                    title=\\"Active\\"
+                                    tabindex=\\"0\\"
+                                >
+                                    <span class=\\"fd-side-panel__action is-active\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Active</span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container is-hover\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Hover\\"
+                                    title=\\"Hover\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Hover</span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container is-focused\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Focus\\"
+                                    title=\\"Focus\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Focus</span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container is-disabled\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"Disabled\\"
+                                    title=\\"Disabled\\"
+                                    aria-disabled=\\"true\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--add\\" aria-hidden=\\"true\\"></span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Disabled</span>
+                                </li>
+                                <li
+                                    role=\\"menuitem\\"
+                                    class=\\"fd-side-panel__action-container\\"
+                                    aria-expanded=\\"false\\"
+                                    aria-label=\\"A very long action label that gets truncated, 12 new\\"
+                                    title=\\"A very long action label that gets truncated, 12 new\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"fd-side-panel__action\\">
+                                        <span class=\\"fd-side-panel__action-icon sap-icon--email\\" aria-hidden=\\"true\\"></span>
+                                        <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                            <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                            <span class=\\"fd-side-panel__action-badge-count\\">
+                                                <span class=\\"fd-side-panel__action-badge-count-text\\">12</span>
+                                            </span>
+                                        </span>
+                                    </span>
+                                    <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">A very long action label that gets truncated</span>
+                                </li>
+                            </ul>
+                            <div class=\\"fd-side-panel__action-container\\">
+                                <button
+                                    type=\\"button\\"
+                                    class=\\"fd-side-panel__overflow-toggle\\"
+                                    aria-label=\\"Show more\\"
+                                    title=\\"Show more\\"
+                                    tabindex=\\"-1\\"
+                                >
+                                    <span class=\\"sap-icon--overflow\\" aria-hidden=\\"true\\"></span>
+                                </button>
+                                <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Show more</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+"
+`;
+
+exports[`Check stories > Components/Side Panel > Story LeftSide > Should match snapshot 1`] = `
+"<div style=\\"block-size: 24rem; background: var(--sapBackgroundColor)\\">
+    <div class=\\"fd-side-panel fd-side-panel--left fd-side-panel--open\\">
+        <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+            <div class=\\"fd-side-panel__action-bar\\">
+                <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                    <button
+                        type=\\"button\\"
+                        class=\\"fd-side-panel__nav-arrow\\"
+                        aria-expanded=\\"true\\"
+                        aria-label=\\"Collapse\\"
+                        title=\\"Collapse\\"
+                    >
+                        <span class=\\"sap-icon--navigation-left-arrow\\" aria-hidden=\\"true\\"></span>
+                    </button>
+                </div>
+                <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
+                    <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Home\\"
+                            title=\\"Home\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container is-active\\"
+                            aria-expanded=\\"true\\"
+                            aria-label=\\"Notifications, 5 new\\"
+                            title=\\"Notifications, 5 new\\"
+                            tabindex=\\"0\\"
+                        >
+                            <span class=\\"fd-side-panel__action is-active\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                    <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                    <span class=\\"fd-side-panel__action-badge-count\\">
+                                        <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
+                                    </span>
+                                </span>
+                            </span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Settings\\"
+                            title=\\"Settings\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class=\\"fd-side-panel__content-panel\\" tabindex=\\"-1\\" role=\\"region\\" aria-label=\\"Notifications\\">
+                <div class=\\"fd-side-panel__content-panel-header\\">
+                    <span class=\\"fd-side-panel__content-panel-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                    <span class=\\"fd-side-panel__content-panel-title\\">Notifications</span>
+                    <button
+                        type=\\"button\\"
+                        class=\\"fd-side-panel__content-panel-close\\"
+                        aria-label=\\"Close\\"
+                        title=\\"Close\\"
+                    >
+                        <span class=\\"sap-icon--decline\\" aria-hidden=\\"true\\"></span>
+                    </button>
+                </div>
+                <div class=\\"fd-side-panel__content-panel-body\\">
+                    <p style=\\"margin: 0\\">Content of the active action is displayed here.</p>
+                </div>
+            </div>
+        </div>
+        <div class=\\"fd-side-panel__main-container\\">
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+        </div>
+    </div>
+</div>
+"
+`;
+
 exports[`Check stories > Components/Side Panel > Story Mobile > Should match snapshot 1`] = `
-"<div style=\\"block-size: 16rem; inline-size: 24rem; background: var(--sapBackgroundColor)\\">
+"<div style=\\"block-size: 48rem; inline-size: 24rem; background: var(--sapBackgroundColor)\\">
     <div class=\\"fd-side-panel fd-side-panel--mobile\\">
         <div class=\\"fd-side-panel__main-container\\">
-            <p style=\\"padding: 1rem; margin: 0\\">Page content</p>
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <ul style=\\"margin: 0; padding-inline-start: 1.25rem\\">
+                    <li>Quarterly overview</li>
+                    <li>Open tasks</li>
+                    <li>Recent activity</li>
+                </ul>
+            </div>
         </div>
         <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
             <div class=\\"fd-side-panel__action-bar\\">
@@ -55983,11 +56557,194 @@ exports[`Check stories > Components/Side Panel > Story Mobile > Should match sna
 "
 `;
 
+exports[`Check stories > Components/Side Panel > Story MobileOpen > Should match snapshot 1`] = `
+"<div style=\\"block-size: 48rem; inline-size: 24rem; background: var(--sapBackgroundColor)\\">
+    <div class=\\"fd-side-panel fd-side-panel--mobile fd-side-panel--open\\">
+        <div class=\\"fd-side-panel__main-container\\">
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <ul style=\\"margin: 0; padding-inline-start: 1.25rem\\">
+                    <li>Quarterly overview</li>
+                    <li>Open tasks</li>
+                    <li>Recent activity</li>
+                </ul>
+            </div>
+        </div>
+        <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+            <div class=\\"fd-side-panel__content-panel\\" tabindex=\\"-1\\" role=\\"region\\" aria-label=\\"Home\\">
+                <div class=\\"fd-side-panel__content-panel-header\\">
+                    <span class=\\"fd-side-panel__content-panel-title\\">Home</span>
+                    <button
+                        type=\\"button\\"
+                        class=\\"fd-side-panel__content-panel-close\\"
+                        aria-label=\\"Close\\"
+                        title=\\"Close\\"
+                    >
+                        <span class=\\"sap-icon--decline\\" aria-hidden=\\"true\\"></span>
+                    </button>
+                </div>
+                <div class=\\"fd-side-panel__content-panel-body\\">
+                    <p style=\\"margin: 0\\">Content of the active action fills the screen above the tab bar.</p>
+                </div>
+            </div>
+            <div class=\\"fd-side-panel__action-bar\\">
+                <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"horizontal\\">
+                    <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"horizontal\\" aria-label=\\"Actions\\">
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container is-active\\"
+                            aria-expanded=\\"true\\"
+                            aria-label=\\"Home\\"
+                            title=\\"Home\\"
+                            tabindex=\\"0\\"
+                        >
+                            <span class=\\"fd-side-panel__action is-active\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                            <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Home</span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Notifications, 5 new\\"
+                            title=\\"Notifications, 5 new\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                    <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                    <span class=\\"fd-side-panel__action-badge-count\\">
+                                        <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
+                                    </span>
+                                </span>
+                            </span>
+                            <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Notifications</span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Settings\\"
+                            title=\\"Settings\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                            <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Settings</span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Add\\"
+                            title=\\"Add\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--add\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                            <span class=\\"fd-side-panel__action-label\\" aria-hidden=\\"true\\">Add</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+"
+`;
+
+exports[`Check stories > Components/Side Panel > Story MobileSingleAction > Should match snapshot 1`] = `
+"<div style=\\"display: flex; gap: 2rem; flex-wrap: wrap\\">
+<div style=\\"block-size: 48rem; inline-size: 24rem; background: var(--sapBackgroundColor)\\">
+    <div class=\\"fd-side-panel fd-side-panel--mobile fd-side-panel--single-action\\">
+        <div class=\\"fd-side-panel__main-container\\">
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <ul style=\\"margin: 0; padding-inline-start: 1.25rem\\">
+                    <li>Quarterly overview</li>
+                    <li>Open tasks</li>
+                    <li>Recent activity</li>
+                </ul>
+            </div>
+        </div>
+        <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+            <div class=\\"fd-side-panel__action-bar\\">
+                <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                    <button type=\\"button\\" class=\\"fd-side-panel__nav-arrow\\" aria-expanded=\\"false\\" title=\\"Notifications\\">
+                        <span class=\\"sap-icon--navigation-up-arrow\\" aria-hidden=\\"true\\"></span>
+                        <span class=\\"fd-side-panel__action-label\\">Notifications</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div style=\\"block-size: 48rem; inline-size: 24rem; background: var(--sapBackgroundColor)\\">
+    <div class=\\"fd-side-panel fd-side-panel--mobile fd-side-panel--single-action fd-side-panel--open\\">
+        <div class=\\"fd-side-panel__main-container\\">
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <ul style=\\"margin: 0; padding-inline-start: 1.25rem\\">
+                    <li>Quarterly overview</li>
+                    <li>Open tasks</li>
+                    <li>Recent activity</li>
+                </ul>
+            </div>
+        </div>
+        <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+            <div class=\\"fd-side-panel__content-panel\\" tabindex=\\"-1\\" role=\\"region\\" aria-label=\\"Notifications\\">
+                <div
+                    class=\\"fd-side-panel__content-panel-header fd-side-panel__content-panel-header--toggle\\"
+                    role=\\"button\\"
+                    tabindex=\\"0\\"
+                    aria-expanded=\\"true\\"
+                >
+                    <span class=\\"fd-side-panel__content-panel-close fd-side-panel__content-panel-close--decorative\\">
+                        <span class=\\"sap-icon--navigation-down-arrow\\" aria-hidden=\\"true\\"></span>
+                    </span>
+                    <span class=\\"fd-side-panel__content-panel-title\\">Notifications</span>
+                </div>
+                <div class=\\"fd-side-panel__content-panel-body\\">
+                    <p style=\\"margin: 0\\">The whole header is the button that closes the panel.</p>
+                </div>
+            </div>
+            <div class=\\"fd-side-panel__action-bar\\">
+                <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                    <button type=\\"button\\" class=\\"fd-side-panel__nav-arrow\\" aria-expanded=\\"true\\" title=\\"Notifications\\">
+                        <span class=\\"sap-icon--navigation-down-arrow\\" aria-hidden=\\"true\\"></span>
+                        <span class=\\"fd-side-panel__action-label\\">Notifications</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+"
+`;
+
 exports[`Check stories > Components/Side Panel > Story OverflowMenu > Should match snapshot 1`] = `
 "<div style=\\"position: relative; block-size: 28rem; background: var(--sapBackgroundColor)\\">
     <div class=\\"fd-side-panel fd-side-panel--right\\">
         <div class=\\"fd-side-panel__main-container\\">
-            <p style=\\"padding: 1rem; margin: 0\\">Page content</p>
+            <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Page content</h2>
+                <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
         </div>
         <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
             <div class=\\"fd-side-panel__action-bar\\">
@@ -56118,6 +56875,81 @@ exports[`Check stories > Components/Side Panel > Story OverflowMenu > Should mat
                 </li>
         </ul>
     </nav>
+</div>
+"
+`;
+
+exports[`Check stories > Components/Side Panel > Story SingleAction > Should match snapshot 1`] = `
+"<div style=\\"display: flex; gap: 2rem; flex-wrap: wrap\\">
+    <div style=\\"block-size: 16rem; inline-size: 38rem; display: flex; background: var(--sapBackgroundColor)\\">
+        <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--single-action\\">
+            <div class=\\"fd-side-panel__main-container\\">
+                <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                    <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Collapsed</h2>
+                    <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </div>
+            </div>
+            <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+                <div class=\\"fd-side-panel__action-bar\\">
+                    <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                        <button
+                            type=\\"button\\"
+                            class=\\"fd-side-panel__nav-arrow\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Expand\\"
+                            title=\\"Expand\\"
+                        >
+                            <span class=\\"sap-icon--slim-arrow-left\\" aria-hidden=\\"true\\"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style=\\"block-size: 16rem; inline-size: 38rem; display: flex; background: var(--sapBackgroundColor)\\">
+        <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--single-action fd-side-panel--open\\">
+            <div class=\\"fd-side-panel__main-container\\">
+                <div style=\\"padding: 1rem; color: var(--sapTextColor)\\">
+                    <h2 style=\\"margin: 0 0 0.5rem; font-size: var(--sapFontHeader4Size); font-weight: normal\\">Open</h2>
+                    <p style=\\"margin: 0 0 0.75rem\\">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    <p style=\\"margin: 0 0 0.75rem\\">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                </div>
+            </div>
+            <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+                <div class=\\"fd-side-panel__content-panel\\" tabindex=\\"-1\\" role=\\"region\\" aria-label=\\"Notifications\\">
+                    <div class=\\"fd-side-panel__content-panel-header\\">
+                        <span class=\\"fd-side-panel__content-panel-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                        <span class=\\"fd-side-panel__content-panel-title\\">Notifications</span>
+                        <button
+                            type=\\"button\\"
+                            class=\\"fd-side-panel__content-panel-close\\"
+                            aria-label=\\"Close panel\\"
+                            title=\\"Close panel\\"
+                        >
+                            <span class=\\"sap-icon--navigation-right-arrow\\" aria-hidden=\\"true\\"></span>
+                        </button>
+                    </div>
+                    <div class=\\"fd-side-panel__content-panel-body\\">
+                        <p style=\\"margin: 0\\">The only action. The bar is hidden while it is open and the arrow moves into the header.</p>
+                    </div>
+                </div>
+                <div class=\\"fd-side-panel__action-bar\\">
+                    <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                        <button
+                            type=\\"button\\"
+                            class=\\"fd-side-panel__nav-arrow\\"
+                            aria-expanded=\\"true\\"
+                            aria-label=\\"Collapse\\"
+                            title=\\"Collapse\\"
+                        >
+                            <span class=\\"sap-icon--navigation-right-arrow\\" aria-hidden=\\"true\\"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 "
 `;
@@ -56339,6 +57171,166 @@ exports[`Check stories > Components/Side Panel > Story States > Should match sna
                             <span class=\\"sap-icon--overflow\\" aria-hidden=\\"true\\"></span>
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div style=\\"block-size: 20rem; inline-size: 32rem; display: flex\\">
+    <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--open\\">
+        <div class=\\"fd-side-panel__main-container\\">
+            <p style=\\"padding: 1rem; margin: 0; color: var(--sapTextColor)\\">Content panel: close button hover</p>
+        </div>
+        <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+            <div class=\\"fd-side-panel__content-panel\\" tabindex=\\"-1\\" role=\\"region\\" aria-label=\\"Notifications\\">
+                <div class=\\"fd-side-panel__content-panel-header\\">
+                    <span class=\\"fd-side-panel__content-panel-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                    <span class=\\"fd-side-panel__content-panel-title\\">Notifications</span>
+                    <button type=\\"button\\" class=\\"fd-side-panel__content-panel-close is-hover\\" aria-label=\\"Close\\" title=\\"Close\\">
+                        <span class=\\"sap-icon--decline\\" aria-hidden=\\"true\\"></span>
+                    </button>
+                </div>
+                <div class=\\"fd-side-panel__content-panel-body\\">
+                    <p style=\\"margin: 0\\">Content of the active action is displayed here.</p>
+                </div>
+            </div>
+            <div class=\\"fd-side-panel__action-bar\\">
+                <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                    <button
+                        type=\\"button\\"
+                        class=\\"fd-side-panel__nav-arrow\\"
+                        aria-expanded=\\"true\\"
+                        aria-label=\\"Collapse\\"
+                        title=\\"Collapse\\"
+                    >
+                        <span class=\\"sap-icon--navigation-right-arrow\\" aria-hidden=\\"true\\"></span>
+                    </button>
+                </div>
+                <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
+                    <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Home\\"
+                            title=\\"Home\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container is-active\\"
+                            aria-expanded=\\"true\\"
+                            aria-label=\\"Notifications, 5 new\\"
+                            title=\\"Notifications, 5 new\\"
+                            tabindex=\\"0\\"
+                        >
+                            <span class=\\"fd-side-panel__action is-active\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                    <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                    <span class=\\"fd-side-panel__action-badge-count\\">
+                                        <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
+                                    </span>
+                                </span>
+                            </span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Settings\\"
+                            title=\\"Settings\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div style=\\"block-size: 20rem; inline-size: 32rem; display: flex\\">
+    <div class=\\"fd-side-panel fd-side-panel--right fd-side-panel--open\\">
+        <div class=\\"fd-side-panel__main-container\\">
+            <p style=\\"padding: 1rem; margin: 0; color: var(--sapTextColor)\\">Content panel: close button focus</p>
+        </div>
+        <div class=\\"fd-side-panel__region\\" role=\\"region\\" aria-label=\\"Side panel\\">
+            <div class=\\"fd-side-panel__content-panel\\" tabindex=\\"-1\\" role=\\"region\\" aria-label=\\"Notifications\\">
+                <div class=\\"fd-side-panel__content-panel-header\\">
+                    <span class=\\"fd-side-panel__content-panel-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                    <span class=\\"fd-side-panel__content-panel-title\\">Notifications</span>
+                    <button type=\\"button\\" class=\\"fd-side-panel__content-panel-close is-focus\\" aria-label=\\"Close\\" title=\\"Close\\">
+                        <span class=\\"sap-icon--decline\\" aria-hidden=\\"true\\"></span>
+                    </button>
+                </div>
+                <div class=\\"fd-side-panel__content-panel-body\\">
+                    <p style=\\"margin: 0\\">Content of the active action is displayed here.</p>
+                </div>
+            </div>
+            <div class=\\"fd-side-panel__action-bar\\">
+                <div class=\\"fd-side-panel__action-container fd-side-panel__nav-container\\">
+                    <button
+                        type=\\"button\\"
+                        class=\\"fd-side-panel__nav-arrow\\"
+                        aria-expanded=\\"true\\"
+                        aria-label=\\"Collapse\\"
+                        title=\\"Collapse\\"
+                    >
+                        <span class=\\"sap-icon--navigation-right-arrow\\" aria-hidden=\\"true\\"></span>
+                    </button>
+                </div>
+                <div class=\\"fd-side-panel__toolbar\\" role=\\"toolbar\\" aria-orientation=\\"vertical\\">
+                    <ul class=\\"fd-side-panel__list\\" role=\\"menubar\\" aria-orientation=\\"vertical\\" aria-label=\\"Actions\\">
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Home\\"
+                            title=\\"Home\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--home\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container is-active\\"
+                            aria-expanded=\\"true\\"
+                            aria-label=\\"Notifications, 5 new\\"
+                            title=\\"Notifications, 5 new\\"
+                            tabindex=\\"0\\"
+                        >
+                            <span class=\\"fd-side-panel__action is-active\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--bell\\" aria-hidden=\\"true\\"></span>
+                                <span class=\\"fd-side-panel__action-badge\\" aria-hidden=\\"true\\">
+                                    <span class=\\"fd-side-panel__action-badge-dot\\"></span>
+                                    <span class=\\"fd-side-panel__action-badge-count\\">
+                                        <span class=\\"fd-side-panel__action-badge-count-text\\">5</span>
+                                    </span>
+                                </span>
+                            </span>
+                        </li>
+                        <li
+                            role=\\"menuitem\\"
+                            class=\\"fd-side-panel__action-container\\"
+                            aria-expanded=\\"false\\"
+                            aria-label=\\"Settings\\"
+                            title=\\"Settings\\"
+                            tabindex=\\"-1\\"
+                        >
+                            <span class=\\"fd-side-panel__action\\">
+                                <span class=\\"fd-side-panel__action-icon sap-icon--settings\\" aria-hidden=\\"true\\"></span>
+                            </span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
